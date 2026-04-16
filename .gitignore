@@ -17,3 +17,6 @@ Thumbs.db
 
 # Dependencies (if Node is introduced)
 node_modules/
+
+# Local GitHub Pages staging (CI only)
+_site/

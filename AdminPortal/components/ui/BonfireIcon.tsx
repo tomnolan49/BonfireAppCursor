@@ -40,7 +40,9 @@ export function BonfireIcon({ id, size = 18, className = "" }: BonfireIconProps)
       focusable="false"
       className={className}
     >
-      <use href={`/bonfire-icons-sprite.svg#icon-${id}`} />
+      <use
+        href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/bonfire-icons-sprite.svg#icon-${id}`}
+      />
     </svg>
   );
 }

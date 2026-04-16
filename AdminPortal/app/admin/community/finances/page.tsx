@@ -959,26 +959,30 @@ export default function FinancesAdminPage() {
   const [justPublished, setJustPublished] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
 
-  const [history, setHistory] = useState<Publication[]>(() => [
-    {
-      id: "pub-seed-2",
-      publishedAt: daysAgo(5),
-      publishedBy: ADMIN_NAME,
-      years: seed(),
-      changeSummary: { 2025: ["Updated Q2 reconciliation", "3 income categories, 3 expenses"] },
-    },
-    {
-      id: "pub-seed-1",
-      publishedAt: daysAgo(95),
-      publishedBy: "Sarah Mitchell",
-      years: (() => {
-        const s = seed();
-        delete (s as Partial<YearMap>)[2025];
-        return s;
-      })(),
-      changeSummary: { 2024: ["Year-end close for 2024"] },
-    },
-  ]);
+  const [history, setHistory] = useState<Publication[]>(() =>
+    [
+      {
+        id: "pub-seed-2",
+        publishedAt: daysAgo(5),
+        publishedBy: ADMIN_NAME,
+        years: seed(),
+        changeSummary: {
+          2025: ["Updated Q2 reconciliation", "3 income categories, 3 expenses"],
+        },
+      },
+      {
+        id: "pub-seed-1",
+        publishedAt: daysAgo(95),
+        publishedBy: "Sarah Mitchell",
+        years: (() => {
+          const s = seed();
+          delete (s as Partial<YearMap>)[2025];
+          return s;
+        })(),
+        changeSummary: { 2024: ["Year-end close for 2024"] },
+      },
+    ] as Publication[]
+  );
 
   const [integrations, setIntegrations] = useState<Record<string, IntegrationStatus>>({
     quickbooks: "disconnected",

@@ -24,13 +24,43 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: AdminPortal/package-lock.json
+
+      - name: Build admin portal (Next.js static export)
+        working-directory: AdminPortal
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}/AdminPortal
+        run: npm ci && npm run build
+
+      - name: Assemble site (MobileApp + Marketing + admin export)
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          rsync -a \
+            --exclude='.git' \
+            --exclude='_site' \
+            --exclude='AdminPortal' \
+            --exclude='.github' \
+            --exclude='.cursor' \
+            . _site/
+          # Next basePath is /{repo}/AdminPortal — that is one segment (repo) + AdminPortal.
+          # Do not nest another repo-named folder here or the live URL gets /repo/repo/AdminPortal/.
+          mkdir -p _site/AdminPortal
+          rsync -a AdminPortal/out/ _site/AdminPortal/
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment

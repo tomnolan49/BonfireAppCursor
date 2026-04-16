@@ -3,7 +3,7 @@
 This document is the single source of truth for the Bonfire data model. It reconciles
 the shapes used by:
 
-- **Admin Portal** (`BonfireAdminPortal/` — Next.js / TypeScript)
+- **Admin Portal** (`AdminPortal/` — Next.js / TypeScript)
 - **Resident App** (HTML/JS screens at repo root: `newsfeed-screen.*`, `amenities-screen.*`, etc.)
 
 Both surfaces read and write the same entities — the admin site is richer, but every
