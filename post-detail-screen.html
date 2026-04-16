@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bonfire" />
+    <meta name="theme-color" content="#d4cec7" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script src="./bonfire-pwa-standalone.js"></script>
+    <meta name="view-transition" content="same-origin" />
+    <link rel="stylesheet" href="./bonfire-view-transitions.css" />
+    <script src="./bonfire-view-transition-types.js"></script>
+    <title>Bonfire — Tom’s Post</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./post-detail-screen.css" />
+    <script src="./post-detail-screen.js" defer></script>
+  </head>
+  <body>
+    <div class="device-preview">
+      <div class="device-frame">
+        <main class="screen screen--post-detail">
+          <header class="pd-header">
+            <div class="pd-header-start">
+              <a href="./newsfeed-screen.html" class="pd-close bf-header-glyph" aria-label="Close">
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M21.8013 8.05881C22.0941 7.76605 22.5689 7.76605 22.8618 8.05881C23.1545 8.35169 23.1545 8.82653 22.8618 9.11935L16.521 15.4602L22.8618 21.801C23.1543 22.0939 23.1545 22.5688 22.8618 22.8615C22.569 23.154 22.0941 23.154 21.8013 22.8615L15.4604 16.5207L9.11963 22.8615C8.82674 23.1539 8.35183 23.1541 8.05908 22.8615C7.76635 22.5688 7.76666 22.0939 8.05908 21.801L14.3999 15.4602L8.05908 9.11935C7.76658 8.82653 7.76656 8.35162 8.05908 8.05881C8.35188 7.76601 8.82671 7.76621 9.11963 8.05881L15.4604 14.3996L21.8013 8.05881Z" fill="currentColor" />
+                </svg>
+              </a>
+              <h1 class="pd-title">Tom’s Post</h1>
+            </div>
+            <span class="pd-header-spacer" aria-hidden="true"></span>
+          </header>
+
+          <div class="pd-scroll">
+            <article class="nf-post pd-post-wrap">
+              <div class="nf-post-head">
+                <img
+                  class="pd-avatar-img"
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&face"
+                  alt=""
+                  width="40"
+                  height="40"
+                />
+                <div class="nf-post-head-main">
+                  <div class="nf-post-name-row">
+                    <span class="nf-post-name">Tom Nolan</span>
+                  </div>
+                  <p class="nf-post-meta">2 days ago</p>
+                </div>
+                <button type="button" class="nf-menu-btn" aria-label="Post options">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <circle cx="12" cy="6" r="1.75" />
+                    <circle cx="12" cy="12" r="1.75" />
+                    <circle cx="12" cy="18" r="1.75" />
+                  </svg>
+                </button>
+              </div>
+              <p class="nf-body-text">
+                I just got off with the water company and was informed that the water will shut off tomorrow during the hours of 2-3am.
+              </p>
+              <div class="nf-post-foot">
+                <div class="nf-reactions">
+                  <span class="nf-reaction-pill"><span class="nf-reaction-emoji" aria-hidden="true">👌</span> 2</span>
+                  <span class="nf-reaction-pill"><span class="nf-reaction-emoji" aria-hidden="true">❤️</span> 2</span>
+                  <span class="nf-reaction-pill"><span class="nf-reaction-emoji" aria-hidden="true">😎</span> 2</span>
+                  <button type="button" class="nf-reaction-add" aria-label="Add reaction">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <use href="#icon-add-reaction"></use>
+                    </svg>
+                  </button>
+                </div>
+                <span class="nf-comment-btn" aria-current="true" aria-label="7 comments">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <use href="#icon-comment"></use>
+                  </svg>
+                  7
+                </span>
+              </div>
+            </article>
+
+            <hr class="pd-rule" />
+
+            <h2 class="pd-comments-title">Comments</h2>
+
+            <div class="pd-comment">
+              <img
+                class="pd-avatar-img"
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&face"
+                alt=""
+                width="40"
+                height="40"
+              />
+              <div class="pd-comment-main">
+                <div class="pd-comment-head">
+                  <div>
+                    <div class="pd-comment-name-row">
+                      <span class="pd-comment-name">Tom Nolan</span>
+                    </div>
+                    <p class="pd-comment-meta">5 min ago</p>
+                  </div>
+                  <button type="button" class="nf-menu-btn" aria-label="Comment options">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <circle cx="12" cy="6" r="1.75" />
+                      <circle cx="12" cy="12" r="1.75" />
+                      <circle cx="12" cy="18" r="1.75" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="pd-comment-body">It’s annoying but also in the middle of the night</p>
+              </div>
+            </div>
+
+            <div class="pd-comment">
+              <img
+                class="pd-avatar-img"
+                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&h=120&fit=crop&face"
+                alt=""
+                width="40"
+                height="40"
+              />
+              <div class="pd-comment-main">
+                <div class="pd-comment-head">
+                  <div>
+                    <div class="pd-comment-name-row">
+                      <span class="pd-comment-name">Cem Oztas</span>
+                      <span class="nf-badge nf-badge--board">HOA Board</span>
+                    </div>
+                    <p class="pd-comment-meta">1 hr ago</p>
+                  </div>
+                  <button type="button" class="nf-menu-btn" aria-label="Comment options">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <circle cx="12" cy="6" r="1.75" />
+                      <circle cx="12" cy="12" r="1.75" />
+                      <circle cx="12" cy="18" r="1.75" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="pd-comment-body">This has been happening a lot!</p>
+              </div>
+            </div>
+
+            <div class="pd-comment">
+              <div class="pd-avatar-house" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div class="pd-comment-main">
+                <div class="pd-comment-head">
+                  <div>
+                    <div class="pd-comment-name-row">
+                      <span class="pd-comment-name">Joe Dillon</span>
+                    </div>
+                    <p class="pd-comment-meta">Yesterday</p>
+                  </div>
+                </div>
+                <p class="pd-comment-body">At least it will not be that long.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pd-compose-bar">
+            <button type="button" class="pd-add-image" aria-label="Add image">
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path
+                  d="M20.7623 12.1525V7.29996M18.336 9.72621H23.1885M22.8457 18.4905C22.8457 18.4905 20.6461 16.7308 20.3403 16.4862L18.0781 14.6764C17.772 14.4315 17.619 14.3091 17.4505 14.2659C17.3019 14.2278 17.1456 14.2327 16.9998 14.2801C16.8343 14.3338 16.6893 14.4657 16.3993 14.7293L9.3912 21.1503C9.00641 21.5001 8.81401 21.675 8.797 21.8265M12.9385 12.8502C12.9385 13.7435 12.2143 14.4677 11.321 14.4677C10.4277 14.4677 9.70347 13.7435 9.70347 12.8502C9.70347 11.9568 10.4277 11.2327 11.321 11.2327C12.2143 11.2327 12.9385 11.9568 12.9385 12.8502Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M15.3297 7L13.752 7.00006C10.6737 7.07467 9.13452 7.11197 8.0286 8.18291C6.92269 9.25385 6.89073 10.6996 6.82681 13.591C6.80626 14.5207 6.80626 15.4449 6.82682 16.3746C6.89073 19.266 6.92269 20.7117 8.02861 21.7827C9.13452 22.8536 10.6737 22.8909 13.752 22.9655C15.6492 23.0115 14.008 23.0115 15.9052 22.9655C18.9836 22.8909 20.5227 22.8536 21.6286 21.7827C22.4558 20.9816 22.7575 20.1587 22.8458 18.4903"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div class="pd-input-shell">
+              <input
+                type="text"
+                id="pd-comment-input"
+                class="pd-comment-input"
+                placeholder="Post comment"
+                enterkeyhint="send"
+                autocomplete="off"
+                aria-label="Write a comment"
+              />
+              <button type="button" class="pd-mic-btn" aria-label="Voice input" tabindex="-1">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M12 14a3 3 0 003-3V6a3 3 0 10-6 0v5a3 3 0 003 3z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="pd-keyboard" aria-hidden="true">
+            <div class="pd-keyboard-rows">
+              <div class="pd-keyboard-row">
+                <button type="button" class="pd-key" tabindex="-1">Q</button>
+                <button type="button" class="pd-key" tabindex="-1">W</button>
+                <button type="button" class="pd-key" tabindex="-1">E</button>
+                <button type="button" class="pd-key" tabindex="-1">R</button>
+                <button type="button" class="pd-key" tabindex="-1">T</button>
+                <button type="button" class="pd-key" tabindex="-1">Y</button>
+                <button type="button" class="pd-key" tabindex="-1">U</button>
+                <button type="button" class="pd-key" tabindex="-1">I</button>
+                <button type="button" class="pd-key" tabindex="-1">O</button>
+                <button type="button" class="pd-key" tabindex="-1">P</button>
+              </div>
+              <div class="pd-keyboard-row">
+                <button type="button" class="pd-key" tabindex="-1">A</button>
+                <button type="button" class="pd-key" tabindex="-1">S</button>
+                <button type="button" class="pd-key" tabindex="-1">D</button>
+                <button type="button" class="pd-key" tabindex="-1">F</button>
+                <button type="button" class="pd-key" tabindex="-1">G</button>
+                <button type="button" class="pd-key" tabindex="-1">H</button>
+                <button type="button" class="pd-key" tabindex="-1">J</button>
+                <button type="button" class="pd-key" tabindex="-1">K</button>
+                <button type="button" class="pd-key" tabindex="-1">L</button>
+              </div>
+              <div class="pd-keyboard-row">
+                <button type="button" class="pd-key pd-key--wide pd-key--system" tabindex="-1">⇧</button>
+                <button type="button" class="pd-key" tabindex="-1">Z</button>
+                <button type="button" class="pd-key" tabindex="-1">X</button>
+                <button type="button" class="pd-key" tabindex="-1">C</button>
+                <button type="button" class="pd-key" tabindex="-1">V</button>
+                <button type="button" class="pd-key" tabindex="-1">B</button>
+                <button type="button" class="pd-key" tabindex="-1">N</button>
+                <button type="button" class="pd-key" tabindex="-1">M</button>
+                <button type="button" class="pd-key pd-key--wide pd-key--system" tabindex="-1">⌫</button>
+              </div>
+              <div class="pd-keyboard-row">
+                <button type="button" class="pd-key pd-key--wide pd-key--system" tabindex="-1">😊</button>
+                <button type="button" class="pd-key pd-key--space" tabindex="-1">space</button>
+                <button type="button" class="pd-key pd-key--return" tabindex="-1">return</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="icon-comment" viewBox="0 0 16 16" fill="none">
+        <path
+          d="M13.8511 11.4052C13.0747 12.1746 11.825 12.1746 9.32553 12.1746C8.95408 12.1828 8.65823 12.2108 8.36758 12.2764C7.07563 12.5992 4.94672 14.4341 4.30128 13.9688C4.00541 13.6911 4.13599 12.4185 4.00541 12.2323C3.96198 12.1704 3.86197 12.1522 3.66196 12.1157C3.01073 11.9969 2.50704 11.7601 2.14888 11.4052C0.883723 10.1514 0.883722 4.27399 2.14888 3.02023C3.58201 1.60003 12.418 1.60003 13.8511 3.02023C15.1163 4.27398 15.1163 10.1514 13.8511 11.4052Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-add-reaction" viewBox="0 0 16 16" fill="none">
+        <path
+          d="M14.6666 7.99967C14.6666 4.31778 11.6819 1.33301 7.99998 1.33301C4.31808 1.33301 1.33331 4.31778 1.33331 7.99967C1.33331 11.6816 4.31808 14.6663 7.99998 14.6663M5.33331 9.33301C5.33331 9.33301 6.33331 10.6663 7.99998 10.6663C9.66665 10.6663 10.6666 9.33301 10.6666 9.33301M9.99998 5.99967H10.0066M5.33331 5.99967H6.66665M10.3333 5.99967C10.3333 6.18377 10.1841 6.33301 9.99998 6.33301C9.81589 6.33301 9.66665 6.18377 9.66665 5.99967C9.66665 5.81558 9.81589 5.66634 9.99998 5.66634C10.1841 5.66634 10.3333 5.81558 10.3333 5.99967Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path d="M13 15V11M11 13H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+    </svg>
+  </body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bonfire Design System - Form Inputs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./form-inputs-showcase.css" />
+  </head>
+  <body>
+    <main class="canvas">
+      <section class="column">
+        <h2>Default</h2>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input">Enter Text</div>
+        </div>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input medium">Enter Text</div>
+        </div>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input long">Enter Text</div>
+        </div>
+
+        <div class="field">
+          <div class="input with-icon">
+            <span class="muted">Enter Text</span>
+            <span class="icon">⌄</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input with-icon">
+            <span class="muted">Enter Text</span>
+            <span class="icon">📅</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="input with-icon">
+            <span class="icon left">🔍</span>
+            <span class="muted">Search</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="column">
+        <h2>Active/Filled</h2>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input active">Enter Text</div>
+        </div>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input medium active">Enter Text</div>
+        </div>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input long active">Enter Text</div>
+        </div>
+
+        <div class="field">
+          <div class="input with-icon active">
+            <span>Enter Text</span>
+            <span class="icon">⌄</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input with-icon active">
+            <span>Enter Text</span>
+            <span class="icon">📅</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="input with-icon active">
+            <span class="icon left">🔍</span>
+            <span>Search</span>
+            <span class="icon">×</span>
+          </div>
+        </div>
+
+        <div class="codes">
+          <div class="code filled">8</div>
+          <div class="code">1</div>
+          <div class="code">8</div>
+          <span class="dash">-</span>
+          <div class="code">2</div>
+          <div class="code">5</div>
+          <div class="code">0</div>
+        </div>
+      </section>
+
+      <section class="column">
+        <h2>With Sub-text</h2>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input active">Enter Text</div>
+          <small>Sub-text</small>
+        </div>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input medium active">Enter Text</div>
+          <small>Sub-text</small>
+        </div>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input long active">Enter Text</div>
+          <small>Sub-text</small>
+        </div>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input active">Enter Text</div>
+        </div>
+
+        <div class="field">
+          <div class="input with-icon">
+            <span class="icon left">💬</span>
+            <span class="muted">Enter Text</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="column">
+        <h2>With Character Count</h2>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input active">Enter Text</div>
+          <small class="count">25 characters left</small>
+        </div>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input long active">
+            <span class="muted">Enter Text</span>
+          </div>
+          <small class="count">25 characters left</small>
+        </div>
+
+        <div class="editor">
+          <div class="toolbar">B&nbsp;&nbsp;I&nbsp;&nbsp;U&nbsp;&nbsp;⋮</div>
+          <div class="editor-body">Enter Text</div>
+        </div>
+
+        <div class="message">
+          <button>🖼️</button>
+          <div class="input active">Enter Text <span class="icon">🎤</span></div>
+        </div>
+      </section>
+
+      <section class="column">
+        <h2>Error State</h2>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input active">Enter Text</div>
+          <small class="count">25 characters left</small>
+          <small class="error">Error - please fix [issue] above</small>
+        </div>
+
+        <div class="field">
+          <label>Your Full Name</label>
+          <div class="input long active">Enter Text</div>
+          <small>Sub-text</small>
+          <small class="error">Error - please fix [issue] above</small>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

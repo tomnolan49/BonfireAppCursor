@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bonfire" />
+    <meta name="theme-color" content="#d4cec7" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script src="./bonfire-pwa-standalone.js"></script>
+    <meta name="view-transition" content="same-origin" />
+    <link rel="stylesheet" href="./bonfire-view-transitions.css" />
+    <script src="./bonfire-view-transition-types.js"></script>
+    <title>Bonfire — Verified</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./auth-flow.css" />
+  </head>
+  <body>
+    <div class="device-preview">
+      <div class="device-frame">
+        <main class="screen screen--auth">
+          <div
+            class="auth-main auth-verify-success"
+            style="
+              flex: 1 1 auto;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              text-align: center;
+              min-height: 0;
+            "
+          >
+            <div class="auth-modal-icon" style="margin-bottom: 20px; width: 88px; height: 88px">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M20 6L9 17l-5-5"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+
+            <!-- Default: not yet linked to a residence (must add residence; no skip) -->
+            <div id="verify-success-unlinked">
+              <h2 class="auth-verify-success__title">You’re verified</h2>
+              <p class="auth-verify-success__body">
+                Next, add your residence so we can place you in the directory and send the right updates. This step is
+                required unless another member of your residence already added it for you.
+              </p>
+              <a class="btn-auth-primary auth-verify-success__cta" href="./auth-create-residence.html">
+                Add residence
+              </a>
+            </div>
+
+            <!-- Linked: another residence member already set up the residence on Bonfire -->
+            <div id="verify-success-linked" hidden>
+              <h2 class="auth-verify-success__title">You’re verified</h2>
+              <p class="auth-verify-success__body">
+                You’re connected to your residence — someone else at your address already set it up. You can go straight
+                into Bonfire.
+              </p>
+              <a class="btn-auth-primary auth-verify-success__cta" href="./newsfeed-screen.html">
+                Continue to Bonfire
+              </a>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var linked =
+          new URLSearchParams(location.search).get("linked") === "1" ||
+          new URLSearchParams(location.search).get("residence") === "linked";
+        document.getElementById("verify-success-unlinked").hidden = !!linked;
+        document.getElementById("verify-success-linked").hidden = !linked;
+      })();
+    </script>
+  </body>
+</html>

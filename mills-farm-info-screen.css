@@ -1,0 +1,227 @@
+@import "./community-screen.css";
+@import "./bonfire-sheets.css";
+
+.device-frame .screen.screen--mfi {
+  padding-bottom: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.screen--mfi {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+.mfi-header {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 30px 1fr 30px;
+  align-items: center;
+  min-height: 62px;
+  padding: var(--app-header-pad-top) 16px var(--bf-header-pad-y-main);
+  margin-bottom: var(--bf-header-stack-gap);
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg-base) 90%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .mfi-header {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--bg-base);
+  }
+}
+
+.mfi-header h1 {
+  margin: 0;
+  text-align: left;
+  font-size: var(--bf-header-title-main-size);
+  line-height: var(--bf-header-title-main-lh);
+  font-weight: var(--bf-header-title-main-weight);
+  letter-spacing: 0;
+}
+
+.mfi-back {
+  color: var(--text-primary);
+}
+
+.mfi-back--plain {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.mfi-spacer {
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+}
+
+.mfi-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 16px 16px;
+  padding-bottom: calc(16px + var(--tabbar-stack));
+  scroll-padding-bottom: var(--tabbar-stack);
+}
+
+.mfi-hero {
+  border-radius: var(--radius-ui);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cypress) 18%, #fff) 0%, #fff 100%);
+  border: 1px solid color-mix(in srgb, var(--cypress) 18%, var(--light-gray));
+  padding: 14px 14px 12px;
+  margin-bottom: 20px;
+}
+
+.mfi-hero__kicker {
+  margin: 0 0 4px;
+  color: var(--cypress-dark);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mfi-hero h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.mfi-hero p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.mfi-section {
+  margin-bottom: 20px;
+}
+
+.mfi-section-title {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.mfi-card {
+  border-radius: var(--radius-ui);
+  border: 1px solid var(--light-gray);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  padding: 14px 14px 12px;
+}
+
+.mfi-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.mfi-card p + p {
+  margin-top: 10px;
+}
+
+.mfi-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.mfi-list li + li {
+  margin-top: 6px;
+}
+
+.mfi-board {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.mfi-board li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.mfi-board li:first-child {
+  padding-top: 0;
+}
+
+.mfi-board li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.mfi-member-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mfi-member-role {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.mfi-dl {
+  margin: 0;
+}
+
+.mfi-dl-row {
+  display: grid;
+  gap: 4px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.mfi-dl-row:first-child {
+  padding-top: 0;
+}
+
+.mfi-dl-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.mfi-dl dt {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.mfi-dl dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.mfi-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}

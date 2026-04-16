@@ -1,0 +1,170 @@
+/**
+ * Bonfire — app bar / header patterns (Bonfire Design System — Headers, node 5:7560).
+ * Primary app bars: 23px semibold title left of center (after leading control), trailing actions 30×30, gap 10px.
+ * Subpages: 30×30 back/close (see .bf-header-glyph), 15px gap, same title scale.
+ * Sheet / overlay rows keep their own centered-title pattern in screen-specific CSS.
+ */
+
+:root {
+  --bf-header-pad-x: 16px;
+  --bf-header-pad-y: 10px;
+  --bf-header-pad-y-main: 10px;
+  /* Space between sticky app bar and first content below (scroll column) */
+  --bf-header-stack-gap: 12px;
+  --bf-header-icon: 30px;
+  --bf-header-icon-radius: 10px;
+  --bf-header-gap-actions: 10px;
+  --bf-header-gap-back-title: 15px;
+  --bf-header-title-main-size: 23px;
+  --bf-header-title-main-weight: 600;
+  --bf-header-title-main-lh: 1.1;
+  --bf-header-title-sheet-size: 19px;
+  --bf-header-title-sheet-weight: 600;
+  --bf-header-title-sheet-lh: 1.1;
+  /* Optical centering: chevron paths don’t sit at the visual center of the 30×30 artboard */
+  --bf-header-back-chevron-shift: 3px;
+  --bf-header-back-chevron-alt-shift: 1px;
+}
+
+/* Main app bar / screen title — same scale as Newsfeed .nf-header h1 & Ask AI .ai-header-title */
+.bf-header-title-main {
+  font-size: var(--bf-header-title-main-size);
+  line-height: var(--bf-header-title-main-lh);
+  font-weight: var(--bf-header-title-main-weight);
+  letter-spacing: 0;
+}
+
+/* 30×30 touch target, Figma “icons” slot */
+.bf-header-btn {
+  -webkit-tap-highlight-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--bf-header-icon);
+  height: var(--bf-header-icon);
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: var(--bf-header-icon-radius);
+  background: transparent;
+  color: var(--icon-primary);
+  cursor: pointer;
+  text-decoration: none;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.bf-header-btn:hover {
+  background: rgba(28, 25, 23, 0.06);
+}
+
+.bf-header-btn:focus-visible {
+  outline: 2px solid var(--cypress);
+  outline-offset: 2px;
+}
+
+.bf-header-btn svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.bf-header-btn--chevron svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* 30×30 header control: center glyph in the tap target (links often lacked explicit box) */
+a.bf-header-glyph,
+button.bf-header-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--bf-header-icon);
+  height: var(--bf-header-icon);
+  padding: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* Native 30×30 header artwork (back / compose / close) */
+.bf-header-glyph svg {
+  display: block;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+}
+
+/*
+ * Chevron A (path opens with M11.1932): stroke mass sits toward min-x — nudge right to optically center in target.
+ * Close / X (M21…) and chevron B (M17.9868…) are excluded via :has().
+ */
+.bf-nav-back:has(svg path[d^="M11.1932"]) svg {
+  transform: translate3d(var(--bf-header-back-chevron-shift), 0, 0);
+}
+
+/* Chevron B: alternate artboard (Approvals, Amenities, Events, Dues, Recos) — slight nudge */
+a.appr-back:has(svg path[d^="M17.9868"]) svg,
+a.msgs-back:has(svg path[d^="M17.9868"]) svg,
+a.fin-back:has(svg path[d^="M17.9868"]) svg,
+a.fh-back:has(svg path[d^="M17.9868"]) svg,
+a.dir-back:has(svg path[d^="M17.9868"]) svg,
+a.amen-back:has(svg path[d^="M17.9868"]) svg,
+button.amen-back:has(svg path[d^="M17.9868"]) svg,
+a.evt-back:has(svg path[d^="M17.9868"]) svg,
+a.dues-back:has(svg path[d^="M17.9868"]) svg,
+button.dues-back:has(svg path[d^="M17.9868"]) svg,
+.reco-create-back:has(svg path[d^="M17.9868"]) svg,
+.reco-icon-btn:has(svg path[d^="M17.9868"]) svg,
+button.ai-header-back:has(svg path[d^="M17.9868"]) svg {
+  transform: translate3d(var(--bf-header-back-chevron-alt-shift), 0, 0);
+}
+
+/* Grid / subpage backs: explicit 30×30 flex box (was inline-flex + content-sized only) */
+a.appr-back,
+a.evt-back,
+a.dues-back,
+a.amen-back,
+button.appr-back,
+button.amen-back,
+button.dues-back,
+button.evt-back,
+button.ai-header-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--bf-header-icon);
+  height: var(--bf-header-icon);
+  padding: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* Pinned top bars: content scrolls beneath frosted chrome (below in-app overlays ~ z-index 100+) */
+.nf-header,
+.ai-header,
+.msgs-header,
+.fin-header,
+.pd-header,
+.fh-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-bottom: var(--bf-header-stack-gap);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  background: color-mix(in srgb, var(--bg-base) 86%, transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nf-header,
+  .ai-header,
+  .msgs-header,
+  .fin-header,
+  .pd-header,
+  .fh-header {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--bg-base);
+  }
+}

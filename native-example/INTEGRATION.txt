@@ -1,0 +1,28 @@
+Integration (React Native / Expo)
+
+1) Dependencies
+   npm i react-native-reanimated react-native-gesture-handler react-native-safe-area-context @react-navigation/native @react-navigation/native-stack react-native-screens
+
+2) babel.config.js
+   Copy babel.config.example.js and ensure "react-native-reanimated/plugin" is LAST in plugins.
+
+3) App root (before any navigation)
+   import { GestureHandlerRootView } from 'react-native-gesture-handler';
+   import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+   export default function App() {
+     return (
+       <GestureHandlerRootView style={{ flex: 1 }}>
+         <SafeAreaProvider>
+           {/* NavigationContainer + stacks */}
+         </SafeAreaProvider>
+       </GestureHandlerRootView>
+     );
+   }
+
+4) Stack screen
+   Use createNativeStackNavigator from @react-navigation/native-stack.
+   For this screen: options={{ headerShown: false }} (custom locked header inside component).
+
+5) iOS
+   npx pod-install (or expo prebuild) after adding Reanimated.

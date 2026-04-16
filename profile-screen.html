@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bonfire" />
+    <meta name="theme-color" content="#d4cec7" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script src="./bonfire-pwa-standalone.js"></script>
+    <script src="./bonfire-tabbar-scroll.js" defer></script>
+    <meta name="view-transition" content="same-origin" />
+    <link rel="stylesheet" href="./bonfire-view-transitions.css" />
+    <script src="./bonfire-view-transition-types.js"></script>
+    <title>Bonfire — Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./profile-screen.css" />
+    <script src="./profile-screen.js" defer></script>
+  </head>
+  <body>
+    <div class="device-preview">
+      <div class="device-frame">
+        <main class="screen screen--profile">
+          <footer class="tabbar">
+            <nav class="tabbar-pill" aria-label="Main navigation">
+              <a href="newsfeed-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#icon-newsfeed"></use></svg>
+                </span>
+                <small>Newsfeed</small>
+              </a>
+              <a href="recos-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-recos"></use></svg></span>
+                <small>Recos</small>
+              </a>
+              <a href="community-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#icon-community"></use></svg>
+                </span>
+                <small>Community</small>
+              </a>
+              <a href="ask-ai-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-ask-ai"></use></svg></span>
+                <small>Ask AI</small>
+              </a>
+              <a href="profile-screen.html" class="tab active" aria-current="page">
+                <span class="tab-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-profile"></use></svg></span>
+                <small>Profile</small>
+              </a>
+            </nav>
+          </footer>
+          <div class="pr-scroll">
+            <div class="pr-header">
+              <div class="pr-header-top" aria-hidden="true"></div>
+              <div class="pr-identity">
+                <div class="pr-avatar-wrap">
+                  <img
+                    id="pr-avatar"
+                    class="pr-avatar"
+                    src="./assets/profile-avatar-tom-nolan.png"
+                    alt="Tom Nolan"
+                    width="128"
+                    height="128"
+                  />
+                  <button
+                    type="button"
+                    class="pr-edit-photo"
+                    aria-label="Edit profile photo"
+                    data-pr-photo-source="header"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path
+                        d="M3.33333 4.66602H4C4.35362 4.66602 4.69276 4.52554 4.94281 4.27549C5.19286 4.02544 5.33333 3.6863 5.33333 3.33268C5.33333 3.15587 5.40357 2.9863 5.5286 2.86128C5.65362 2.73625 5.82319 2.66602 6 2.66602H10C10.1768 2.66602 10.3464 2.73625 10.4714 2.86128C10.5964 2.9863 10.6667 3.15587 10.6667 3.33268C10.6667 3.6863 10.8071 4.02544 11.0572 4.27549C11.3072 4.52554 11.6464 4.66602 12 4.66602H12.6667C13.0203 4.66602 13.3594 4.80649 13.6095 5.05654C13.8595 5.30659 14 5.64573 14 5.99935V11.9993C14 12.353 13.8595 12.6921 13.6095 12.9422C13.3594 13.1922 13.0203 13.3327 12.6667 13.3327H3.33333C2.97971 13.3327 2.64057 13.1922 2.39052 12.9422C2.14048 12.6921 2 12.353 2 11.9993V5.99935C2 5.64573 2.14048 5.30659 2.39052 5.05654C2.64057 4.80649 2.97971 4.66602 3.33333 4.66602Z"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M6 8.66602C6 9.19645 6.21071 9.70516 6.58579 10.0802C6.96086 10.4553 7.46957 10.666 8 10.666C8.53043 10.666 9.03914 10.4553 9.41421 10.0802C9.78929 9.70516 10 9.19645 10 8.66602C10 8.13558 9.78929 7.62687 9.41421 7.2518C9.03914 6.87673 8.53043 6.66602 8 6.66602C7.46957 6.66602 6.96086 6.87673 6.58579 7.2518C6.21071 7.62687 6 8.13558 6 8.66602Z"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    Edit
+                  </button>
+                </div>
+                <h1 class="pr-name">Tom Nolan</h1>
+                <p class="pr-subtitle">Neighbor since 2019</p>
+              </div>
+            </div>
+
+            <section class="pr-section pr-section--communities" aria-labelledby="pr-communities-heading">
+              <div class="pr-section-head">
+                <h2 id="pr-communities-heading" class="pr-section-title">Communities</h2>
+                <button type="button" class="pr-section-link">Add community</button>
+              </div>
+              <div class="pr-community-hero">
+                <img
+                  class="pr-community-hero-bg"
+                  src="./assets/mills-farm-community-hero.png"
+                  alt=""
+                  width="1200"
+                  height="800"
+                />
+                <div class="pr-community-hero-overlay" aria-hidden="true"></div>
+                <div class="pr-community-hero-text">
+                  <h2>Mills Farm</h2>
+                  <p>Overland Park, KS</p>
+                </div>
+                <div class="pr-community-nested">
+                  <div class="pr-community-thumb">
+                    <img
+                      src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=120&h=120&fit=crop"
+                      alt=""
+                      width="56"
+                      height="56"
+                    />
+                  </div>
+                  <div class="pr-community-nested-main">
+                    <span class="pr-community-name">Nolan, Tom &amp; Janine</span>
+                    <span class="pr-community-address">123 Main St, Overland Park, KS</span>
+                    <span class="pr-community-kids">Kids: Kaden, Bryson &amp; Maddox</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="pr-section" aria-labelledby="pr-residence-heading">
+              <div class="pr-section-head">
+                <h2 id="pr-residence-heading" class="pr-section-title">Residence Details</h2>
+                <button type="button" class="pr-section-link" data-pr-open-sheet="residence">Edit</button>
+              </div>
+              <div class="pr-card" role="list">
+                <div class="pr-row" role="listitem">
+                  <span class="pr-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><use href="#icon-profile-row"></use></svg>
+                  </span>
+                  <span class="pr-row-text">Nolan, Tom &amp; Janine</span>
+                </div>
+                <div class="pr-row" role="listitem">
+                  <span class="pr-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><use href="#icon-map-pin"></use></svg>
+                  </span>
+                  <span class="pr-row-text">123 Main St, Overland Park, KS</span>
+                </div>
+                <div class="pr-row" role="listitem">
+                  <span class="pr-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><use href="#icon-kids"></use></svg>
+                  </span>
+                  <span class="pr-row-text">Kaden, Bryson, Maddox</span>
+                </div>
+                <div class="pr-row" role="listitem">
+                  <span class="pr-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 21"><use href="#icon-paw"></use></svg>
+                  </span>
+                  <span class="pr-row-text">Peanut</span>
+                </div>
+                <a href="profile-invite-household-screen.html" class="pr-row" role="listitem">
+                  <span class="pr-row-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M11.0743 2.03442C10.6678 2.02446 9.54297 2.03451 8.92568 2.03441C5.85398 2.10886 4.31813 2.14608 3.21459 3.21473C2.11105 4.28337 2.07916 5.72597 2.01538 8.61118C1.99487 9.53888 1.99487 10.4611 2.01538 11.3888C2.07916 14.274 2.11105 15.7166 3.21459 16.7853C4.31813 17.8539 5.85398 17.8911 8.92569 17.9656C10.8188 18.0115 9.18117 18.0115 11.0743 17.9656C14.146 17.8911 15.6819 17.8539 16.7854 16.7853C17.889 15.7166 17.9208 14.274 17.9846 11.3888C18.0051 10.4611 18.0051 10.4277 17.9846 9.49998"
+                        stroke="#1C1917"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M15.6647 7.15824V2.31616M13.2437 4.7372H18.0857"
+                        stroke="#1C1917"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M5 17C5.00021 16.504 5.00324 16.2416 5.04802 16.0208C5.24529 15.0484 6.02054 14.2882 7.01227 14.0948C7.25376 14.0477 7.54417 14.0477 8.12499 14.0477H11.875C12.4558 14.0477 12.7462 14.0477 12.9877 14.0948C13.9795 14.2882 14.7547 15.0484 14.952 16.0208C14.9968 16.2416 14.9998 16.504 15 17M12.5 9.45137C12.5 10.8052 11.3807 11.9027 10 11.9027C8.61928 11.9027 7.49999 10.8052 7.49999 9.45137C7.49999 8.09751 8.61928 7 10 7C11.3807 7 12.5 8.09751 12.5 9.45137Z"
+                        stroke="#1C1917"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span class="pr-row-text">Add someone else to this residence</span>
+                  <span class="pr-row-chevron" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><use href="#icon-chevron-right"></use></svg>
+                  </span>
+                </a>
+              </div>
+              <p class="pr-section-note">Invite another member of your residence to create a Bonfire account.</p>
+            </section>
+
+            <section class="pr-section" aria-labelledby="pr-account-heading">
+              <div class="pr-section-head">
+                <h2 id="pr-account-heading" class="pr-section-title">Account Details</h2>
+                <button type="button" class="pr-section-link" data-pr-open-sheet="account">Edit</button>
+              </div>
+              <div class="pr-card" role="list">
+                <div class="pr-row" role="listitem">
+                  <span class="pr-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><use href="#icon-profile-row"></use></svg>
+                  </span>
+                  <span class="pr-row-text">Tom Nolan</span>
+                </div>
+                <div class="pr-row" role="listitem">
+                  <span class="pr-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><use href="#icon-envelope"></use></svg>
+                  </span>
+                  <span class="pr-row-text">tomnolan@gmail.com</span>
+                </div>
+                <div class="pr-row" role="listitem">
+                  <span class="pr-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><use href="#icon-phone"></use></svg>
+                  </span>
+                  <span class="pr-row-text">(321)-554-0987</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="pr-section" aria-labelledby="pr-activity-heading">
+              <div class="pr-section-head">
+                <h2 id="pr-activity-heading" class="pr-section-title">My activity</h2>
+              </div>
+              <div class="pr-card">
+                <a href="newsfeed-screen.html" class="pr-row">
+                  <span class="pr-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <use href="#icon-post-feed"></use>
+                    </svg>
+                  </span>
+                  <span class="pr-row-text">My newsfeed posts</span>
+                  <span class="pr-row-chevron" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><use href="#icon-chevron-right"></use></svg>
+                  </span>
+                </a>
+                <a href="newsfeed-screen.html" class="pr-row">
+                  <span class="pr-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <use href="#icon-comment"></use>
+                    </svg>
+                  </span>
+                  <span class="pr-row-text">Newsfeed posts I commented on</span>
+                  <span class="pr-row-chevron" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><use href="#icon-chevron-right"></use></svg>
+                  </span>
+                </a>
+              </div>
+            </section>
+
+            <section class="pr-section" aria-labelledby="pr-app-heading">
+              <div class="pr-section-head">
+                <h2 id="pr-app-heading" class="pr-section-title">Application</h2>
+              </div>
+              <div class="pr-card" role="list">
+                <button type="button" class="pr-row" role="listitem" data-pr-open-sheet="notifications">
+                  <span class="pr-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><use href="#icon-notifications"></use></svg>
+                  </span>
+                  <span class="pr-row-text">Notification Settings</span>
+                </button>
+                <button type="button" class="pr-row" role="listitem" data-pr-open-sheet="help">
+                  <span class="pr-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><use href="#icon-help-circle"></use></svg>
+                  </span>
+                  <span class="pr-row-text">Help</span>
+                </button>
+                <button type="button" class="pr-row" role="listitem" data-pr-open-sheet="feature">
+                  <span class="pr-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><use href="#icon-lightbulb"></use></svg>
+                  </span>
+                  <span class="pr-row-text">Feature requests</span>
+                </button>
+                <button type="button" class="pr-row" role="listitem" data-pr-open-sheet="legal">
+                  <span class="pr-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><use href="#icon-scales"></use></svg>
+                  </span>
+                  <span class="pr-row-text">Bonfire Legal</span>
+                </button>
+              </div>
+            </section>
+
+            <div class="pr-actions">
+              <button type="button" class="pr-btn-outline">Log out</button>
+              <button type="button" class="pr-btn-outline" data-pr-open-sheet="leave">
+                Leave Mills Farm
+              </button>
+            </div>
+          </div>
+
+          <div class="pr-sheet-layer" id="pr-sheet-layer" aria-hidden="true">
+            <div class="pr-sheet-backdrop" tabindex="-1" aria-hidden="true"></div>
+
+            <div
+              class="pr-sheet bf-sheet--bottom"
+              id="pr-sheet-account"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="pr-sheet-account-title"
+              hidden
+            >
+              <div class="pr-sheet-handle" aria-hidden="true"></div>
+              <div class="pr-sheet-head">
+                <span class="pr-sheet-lead" aria-hidden="true"></span>
+                <h2 class="pr-sheet-title" id="pr-sheet-account-title">Account Details</h2>
+                <button type="button" class="pr-sheet-close" data-pr-sheet-close aria-label="Close">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M18 6L6 18M6 6l12 12"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="pr-sheet-body">
+                <div class="pr-photo-block" id="pr-account-photo-block">
+                  <div class="pr-photo-card pr-photo-card--has" id="pr-account-photo-has">
+                    <div class="pr-photo-card__thumb">
+                      <img
+                        id="pr-account-thumb-img"
+                        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&amp;h=200&amp;fit=crop&amp;face"
+                        alt=""
+                        width="60"
+                        height="60"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="pr-photo-card__meta">
+                      <strong>Profile.jpg</strong>
+                      <span>1.2 MB</span>
+                    </div>
+                    <button type="button" class="pr-btn-outline pr-btn-outline--inline" data-pr-photo-change="account">
+                      Change
+                    </button>
+                    <button
+                      type="button"
+                      class="pr-photo-card__del"
+                      id="pr-account-photo-del"
+                      aria-label="Remove photo"
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d="M3 6h18M8 6V4h8v2m2 0v14a2 2 0 01-2 2H8a2 2 0 01-2-2V6h12zM10 11v6M14 11v6"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="pr-photo-empty" id="pr-account-photo-empty" hidden>
+                    <button type="button" class="pr-add-photo" data-pr-photo-add="account">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <use href="#icon-add-photo"></use>
+                      </svg>
+                      Add Profile Pic
+                    </button>
+                  </div>
+                </div>
+                <div class="pr-field">
+                  <label for="pr-account-name">Your Full Name</label>
+                  <input id="pr-account-name" type="text" name="fullName" value="Tom Nolan" autocomplete="name" />
+                </div>
+                <div class="pr-field">
+                  <label for="pr-account-email">Email address</label>
+                  <input
+                    id="pr-account-email"
+                    type="email"
+                    name="email"
+                    value="tomnolan@gmail.com"
+                    autocomplete="email"
+                  />
+                </div>
+                <div class="pr-field">
+                  <label for="pr-account-phone">Mobile Phone Number</label>
+                  <input
+                    id="pr-account-phone"
+                    type="tel"
+                    name="phone"
+                    value="(321) 554-0987"
+                    autocomplete="tel"
+                  />
+                </div>
+                <button type="button" class="pr-btn-primary" data-pr-sheet-close>Save</button>
+              </div>
+            </div>
+
+            <div
+              class="pr-sheet bf-sheet--bottom pr-sheet--tall"
+              id="pr-sheet-residence"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="pr-sheet-residence-title"
+              hidden
+            >
+              <div class="pr-sheet-handle" aria-hidden="true"></div>
+              <div class="pr-sheet-head">
+                <span class="pr-sheet-lead" aria-hidden="true"></span>
+                <h2 class="pr-sheet-title" id="pr-sheet-residence-title">Residence Details</h2>
+                <button type="button" class="pr-sheet-close" data-pr-sheet-close aria-label="Close">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M18 6L6 18M6 6l12 12"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="pr-sheet-body">
+                <div class="pr-photo-block" id="pr-res-photo-block">
+                  <div class="pr-photo-card pr-photo-card--has" id="pr-res-photo-has">
+                    <div class="pr-photo-card__thumb">
+                      <img
+                        id="pr-res-thumb-img"
+                        src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=200&amp;h=200&amp;fit=crop"
+                        alt=""
+                        width="60"
+                        height="60"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="pr-photo-card__meta">
+                      <strong>Home.jpg</strong>
+                      <span>3.2 MB</span>
+                    </div>
+                    <button type="button" class="pr-btn-outline pr-btn-outline--inline" data-pr-photo-change="residence">
+                      Change
+                    </button>
+                    <button
+                      type="button"
+                      class="pr-photo-card__del"
+                      id="pr-res-photo-del"
+                      aria-label="Remove photo"
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d="M3 6h18M8 6V4h8v2m2 0v14a2 2 0 01-2 2H8a2 2 0 01-2-2V6h12zM10 11v6M14 11v6"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="pr-photo-empty" id="pr-res-photo-empty" hidden>
+                    <button type="button" class="pr-add-photo" data-pr-photo-add="residence">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <use href="#icon-add-photo"></use>
+                      </svg>
+                      Add Profile Pic
+                    </button>
+                  </div>
+                </div>
+                <div class="pr-field">
+                  <label for="pr-res-family">Family profile name</label>
+                  <input id="pr-res-family" type="text" value="Nolan, Tom &amp; Janine" />
+                </div>
+                <div class="pr-field">
+                  <label for="pr-res-address">Residence Address</label>
+                  <input id="pr-res-address" type="text" value="123 Main St, Overland Park, KS" />
+                </div>
+                <div class="pr-field">
+                  <label for="pr-res-kids">Children (optional)</label>
+                  <input id="pr-res-kids" type="text" value="Kaden, Bryson, Maddox" />
+                </div>
+                <div class="pr-field">
+                  <label for="pr-res-pets">Pets (optional)</label>
+                  <input id="pr-res-pets" type="text" value="Peanut" />
+                </div>
+                <button type="button" class="pr-btn-primary" data-pr-sheet-close>Save</button>
+              </div>
+            </div>
+
+            <div
+              class="pr-sheet bf-sheet--bottom pr-sheet--photo-source"
+              id="pr-sheet-photo-source"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="pr-sheet-photo-source-title"
+              hidden
+            >
+              <div class="pr-sheet-handle" aria-hidden="true"></div>
+              <div class="pr-sheet-head pr-sheet-head--minimal">
+                <span class="pr-sheet-lead" aria-hidden="true"></span>
+                <h2 class="pr-sheet-title" id="pr-sheet-photo-source-title">Choose a source</h2>
+                <span class="pr-sheet-trail" aria-hidden="true"></span>
+              </div>
+              <div class="pr-sheet-body pr-sheet-body--photo-source">
+                <div class="pr-photo-source-stack">
+                  <div class="pr-photo-source-card">
+                    <button type="button" class="pr-photo-source-btn" data-pr-photo-pick="camera">
+                      Take Photo
+                    </button>
+                    <button type="button" class="pr-photo-source-btn" data-pr-photo-pick="library">
+                      Use Photo from Camera Roll
+                    </button>
+                  </div>
+                  <div class="pr-photo-source-card">
+                    <button type="button" class="pr-photo-source-btn pr-photo-source-btn--solo" data-pr-sheet-close>
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <input
+              id="pr-photo-file-input"
+              class="pr-visually-hidden"
+              type="file"
+              accept="image/*"
+              tabindex="-1"
+              aria-hidden="true"
+            />
+
+            <div
+              class="pr-sheet bf-sheet--bottom pr-sheet--photo"
+              id="pr-sheet-photo"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="pr-sheet-photo-title"
+              hidden
+            >
+              <div class="pr-sheet-handle" aria-hidden="true"></div>
+              <div class="pr-sheet-head">
+                <span class="pr-sheet-lead" aria-hidden="true"></span>
+                <h2 class="pr-sheet-title" id="pr-sheet-photo-title">Account Profile Picture</h2>
+                <button type="button" class="pr-sheet-close" data-pr-sheet-close aria-label="Close">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M18 6L6 18M6 6l12 12"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="pr-sheet-body">
+                <div class="pr-photo-stage">
+                  <div class="pr-photo-crop">
+                    <img
+                      id="pr-crop-img"
+                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&amp;h=400&amp;fit=crop&amp;face"
+                      alt=""
+                      width="193"
+                      height="193"
+                      decoding="async"
+                    />
+                  </div>
+                  <p class="pr-photo-hint">
+                    <span class="pr-photo-hint-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M12 2v4M12 18v4M4 12H2M22 12h-2"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          d="M8 8l-2-2M16 16l2 2M16 8l2-2M8 16l-2 2"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                    </span>
+                    Pinch or expand to zoom
+                  </p>
+                </div>
+                <button type="button" class="pr-btn-primary" data-pr-photo-confirm>Select Photo</button>
+                <button type="button" class="pr-photo-crop-cancel" data-pr-sheet-close>Cancel</button>
+              </div>
+            </div>
+
+            <div
+              class="pr-sheet bf-sheet--bottom pr-sheet--tall"
+              id="pr-sheet-notifications"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="pr-sheet-notifications-title"
+              hidden
+            >
+              <div class="pr-sheet-handle" aria-hidden="true"></div>
+              <div class="pr-sheet-head">
+                <span class="pr-sheet-lead" aria-hidden="true"></span>
+                <h2 class="pr-sheet-title" id="pr-sheet-notifications-title">Notification Settings</h2>
+                <button type="button" class="pr-sheet-close" data-pr-sheet-close aria-label="Close">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M18 6L6 18M6 6l12 12"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="pr-sheet-body">
+                <p class="pr-notif-intro">
+                  Select how you would like to be notified for the following events
+                </p>
+                <div class="pr-notif-card">
+                  <p class="pr-notif-section-title">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#icon-notifications"></use></svg>
+                    New Newsfeed Posts
+                  </p>
+                  <div class="pr-notif-row">
+                    <span>Mobile Push Notification</span>
+                    <button type="button" class="pr-switch" role="switch" aria-checked="true" data-pr-toggle>
+                      <span class="pr-switch__thumb" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="pr-notif-row">
+                    <span>Email</span>
+                    <button type="button" class="pr-switch" role="switch" aria-checked="true" data-pr-toggle>
+                      <span class="pr-switch__thumb" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <hr class="pr-notif-sep" />
+                  <p class="pr-notif-section-title">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#icon-notifications"></use></svg>
+                    Comments on my posts
+                  </p>
+                  <div class="pr-notif-row">
+                    <span>Mobile Push Notification</span>
+                    <button type="button" class="pr-switch" role="switch" aria-checked="true" data-pr-toggle>
+                      <span class="pr-switch__thumb" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="pr-notif-row">
+                    <span>Email</span>
+                    <button type="button" class="pr-switch" role="switch" aria-checked="true" data-pr-toggle>
+                      <span class="pr-switch__thumb" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <hr class="pr-notif-sep" />
+                  <p class="pr-notif-section-title">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-events"></use></svg>
+                    Event Reminders
+                  </p>
+                  <div class="pr-notif-row">
+                    <span>Mobile Push Notification</span>
+                    <button type="button" class="pr-switch" role="switch" aria-checked="true" data-pr-toggle>
+                      <span class="pr-switch__thumb" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="pr-notif-row">
+                    <span>Email</span>
+                    <button type="button" class="pr-switch" role="switch" aria-checked="true" data-pr-toggle>
+                      <span class="pr-switch__thumb" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="pr-sheet bf-sheet--bottom pr-sheet--tall"
+              id="pr-sheet-help"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="pr-sheet-help-title"
+              hidden
+            >
+              <div class="pr-sheet-handle" aria-hidden="true"></div>
+              <div class="pr-sheet-head">
+                <span class="pr-sheet-lead" aria-hidden="true"></span>
+                <h2 class="pr-sheet-title" id="pr-sheet-help-title">Help</h2>
+                <button type="button" class="pr-sheet-close" data-pr-sheet-close aria-label="Close">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M18 6L6 18M6 6l12 12"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="pr-sheet-body">
+                <div class="pr-sheet-intro">
+                  <h3>How can we be of help?</h3>
+                  <p>
+                    Having a technical problem or issue with Bonfire? Send a message and we’ll get back to you as soon
+                    as possible. If it’s community related, please reach out to your community board members.
+                  </p>
+                </div>
+                <div class="pr-field pr-field--muted">
+                  <input type="email" name="helpEmail" value="tomnolan@gmail.com" readonly aria-label="Your email" />
+                </div>
+                <div class="pr-field">
+                  <label for="pr-help-msg">Tell us what you’re thinking</label>
+                  <textarea id="pr-help-msg" name="helpMessage" placeholder="Enter message" rows="4"></textarea>
+                </div>
+                <button type="button" class="pr-btn-primary" data-pr-sheet-close>Send</button>
+              </div>
+            </div>
+
+            <div
+              class="pr-sheet bf-sheet--bottom pr-sheet--tall"
+              id="pr-sheet-feature"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="pr-sheet-feature-title"
+              hidden
+            >
+              <div class="pr-sheet-handle" aria-hidden="true"></div>
+              <div class="pr-sheet-head">
+                <span class="pr-sheet-lead" aria-hidden="true"></span>
+                <h2 class="pr-sheet-title" id="pr-sheet-feature-title">Feature Requests</h2>
+                <button type="button" class="pr-sheet-close" data-pr-sheet-close aria-label="Close">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M18 6L6 18M6 6l12 12"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="pr-sheet-body">
+                <div class="pr-sheet-intro">
+                  <h3>We’d love to hear from you</h3>
+                  <p>
+                    Want something new? Send us a message, we’re always looking for ideas to improve the app experience
+                    and bring more functionality to users.
+                  </p>
+                </div>
+                <div class="pr-field">
+                  <label for="pr-feature-msg">Tell us what you’re thinking</label>
+                  <textarea id="pr-feature-msg" name="featureMessage" placeholder="Enter message" rows="4"></textarea>
+                </div>
+                <button type="button" class="pr-btn-primary" data-pr-sheet-close>Send</button>
+              </div>
+            </div>
+
+            <div
+              class="pr-sheet bf-sheet--bottom"
+              id="pr-sheet-legal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="pr-legal-title"
+              hidden
+            >
+              <div class="pr-sheet-handle" aria-hidden="true"></div>
+              <div class="pr-sheet-head">
+                <span class="pr-sheet-lead">
+                  <button type="button" class="pr-sheet-back" id="pr-legal-back" hidden aria-label="Back">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M15 18l-6-6 6-6"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </span>
+                <h2 class="pr-sheet-title" id="pr-legal-title">Bonfire Legal</h2>
+                <button type="button" class="pr-sheet-close" data-pr-sheet-close aria-label="Close">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M18 6L6 18M6 6l12 12"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="pr-sheet-body">
+                <div class="pr-card pr-legal-list pr-legal-panel" id="pr-legal-list">
+                  <button type="button" data-pr-legal-doc="privacy">
+                    <span class="pr-legal-list-label">Privacy Policy</span>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M10 6l6 6-6 6"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                  <button type="button" data-pr-legal-doc="terms">
+                    <span class="pr-legal-list-label">Terms and conditions</span>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M10 6l6 6-6 6"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div class="pr-legal-doc pr-legal-panel" id="pr-legal-privacy" hidden>
+                  <h3>Privacy Policy</h3>
+                  <p>
+                    This prototype summarizes how Bonfire handles your data. We collect account and community
+                    information you provide, use it to operate the service, and do not sell your personal information.
+                  </p>
+                  <p>
+                    For the full policy, contact your community administrator or visit bonfire.app/legal when available.
+                  </p>
+                </div>
+                <div class="pr-legal-doc pr-legal-panel" id="pr-legal-terms" hidden>
+                  <h3>Terms and conditions</h3>
+                  <p>
+                    By using Bonfire you agree to follow community guidelines and acceptable use rules. Features may
+                    change; continued use constitutes acceptance of updates.
+                  </p>
+                  <p>See your community’s governing documents for additional obligations.</p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="pr-sheet bf-sheet--bottom"
+              id="pr-sheet-leave"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="pr-sheet-leave-title"
+              hidden
+            >
+              <div class="pr-sheet-handle" aria-hidden="true"></div>
+              <div class="pr-sheet-head">
+                <span class="pr-sheet-lead" aria-hidden="true"></span>
+                <h2 class="pr-sheet-title" id="pr-sheet-leave-title">Leave Community</h2>
+                <button type="button" class="pr-sheet-close" data-pr-sheet-close aria-label="Close">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M18 6L6 18M6 6l12 12"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="pr-sheet-body">
+                <p class="pr-leave-text">
+                  Are you sure you would like to leave Mills Farm? This cannot be undone and you will need to be invited
+                  again to rejoin.
+                </p>
+                <button type="button" class="pr-btn-danger-solid" data-pr-sheet-close>Leave community</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="icon-post-feed" viewBox="0 0 20 20" fill="none">
+        <path
+          d="M13.8287 17.2485L11.7914 17.7878C9.90558 18.2871 8.96268 18.5367 8.22391 18.1278C7.48513 17.719 7.23898 16.8113 6.74668 14.996L5.52829 10.5034C5.03599 8.68805 4.78984 7.78039 5.22274 7.06135C5.65564 6.34231 6.59853 6.09268 8.48432 5.59344L11.8179 4.71088C13.7037 4.21163 14.6466 3.962 15.3854 4.37085C16.1242 4.7797 16.3703 5.68736 16.8626 7.50267L18.0859 12.0132C18.2952 12.7852 18.3999 13.1712 18.2849 13.5341M13.8287 17.2485C14.4554 17.0825 14.4605 17.0799 14.9479 16.6617L17.2344 14.6997C17.858 14.1646 18.1699 13.897 18.2849 13.5341M13.8287 17.2485C13.8287 17.2485 14.3188 13.4209 15.4157 12.916C16.66 12.3433 18.2849 13.5341 18.2849 13.5341"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M14.166 4.167C14.1123 3.2725 13.9638 2.70943 13.5397 2.3057C12.8901 1.68729 11.8476 1.68421 9.76271 1.67805L6.07703 1.66716C3.99209 1.661 2.94963 1.65792 2.30381 2.27249C1.65799 2.88706 1.66103 3.87929 1.66711 5.86373L1.68216 10.775C1.68825 12.7594 1.69129 13.7516 2.34088 14.37C2.99048 14.9884 4.03294 14.9915 6.11788 14.9977L6.68523 14.9993"
+          stroke="currentColor"
+          stroke-width="1.5"
+        />
+      </symbol>
+      <symbol id="icon-comment" viewBox="0 0 20 20" fill="none">
+        <path
+          d="M17.3139 14.2257C16.3433 15.1805 14.7812 15.1805 11.6569 15.1805C11.1926 15.1907 10.8228 15.2254 10.4595 15.3068C8.84452 15.7073 6.18339 17.9841 5.37659 17.4068C5.00675 17.0621 5.16997 15.4831 5.00675 15.2521C4.95246 15.1753 4.82745 15.1527 4.57743 15.1074C3.76339 14.96 3.13379 14.6661 2.68609 14.2257C1.10464 12.6701 1.10464 5.37732 2.68609 3.82165C4.47749 2.05945 15.5225 2.05945 17.3139 3.82165C18.8954 5.37732 18.8954 12.6701 17.3139 14.2257Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-community" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15.5472 4.98329C17.3665 5.79626 18.8517 7.20887 19.7548 8.98515C20.6579 10.7614 20.9241 12.7938 20.5091 14.7428C20.094 16.6917 19.0227 18.4393 17.4742 19.6934C15.9257 20.9476 13.9938 21.6324 12.0011 21.6335C10.2966 21.6335 8.62974 21.1328 7.2073 20.1938C5.78486 19.2547 4.66953 17.9185 3.99977 16.3512C3.33 14.7838 3.13529 13.0543 3.43981 11.3772C3.74432 9.70021 4.53466 8.14952 5.7127 6.91769C6.5245 8.05127 7.59569 8.97419 8.83686 9.60941C8.8586 8.2157 9.18759 6.84394 9.80036 5.59197C10.4131 4.34 11.2946 3.23865 12.3819 2.36646C13.2117 3.47942 14.2969 4.37655 15.5461 4.98223L15.5472 4.98329Z" />
+        <path d="M12.001 18.4694C13.0045 18.469 13.9703 18.0872 14.7028 17.4014C15.4354 16.7156 15.8798 15.7769 15.9462 14.7757C16.0126 13.7744 15.6959 12.7853 15.0603 12.0088C14.4247 11.2323 13.5178 10.7264 12.5231 10.5935C11.4342 11.5679 10.7166 12.8897 10.4927 14.3337C9.68023 14.1349 8.91544 13.7764 8.24295 13.2789C8.04767 13.873 7.99604 14.505 8.09231 15.1229C8.18858 15.7408 8.43 16.3271 8.79675 16.8337C9.16351 17.3402 9.64515 17.7526 10.2022 18.0369C10.7592 18.3212 11.3756 18.4694 12.001 18.4694Z" />
+      </symbol>
+      <symbol id="icon-newsfeed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16.1356 19.8289L13.9353 20.4114C11.8986 20.9506 10.8803 21.2202 10.0825 20.7786C9.28458 20.3371 9.01874 19.3568 8.48706 17.3963L7.17121 12.5443C6.63953 10.5837 6.37369 9.60348 6.84122 8.82693C7.30875 8.05037 8.32706 7.78077 10.3637 7.24159L13.964 6.28844C16.0006 5.74925 17.0189 5.47966 17.8168 5.92121C18.6147 6.36277 18.8805 7.34302 19.4122 9.30354L20.7333 14.1749C20.9594 15.0086 21.0724 15.4255 20.9482 15.8174M16.1356 19.8289C16.8124 19.6497 16.8179 19.6468 17.3443 19.1952L19.8137 17.0763C20.4872 16.4983 20.824 16.2094 20.9482 15.8174M16.1356 19.8289C16.1356 19.8289 16.6649 15.6951 17.8495 15.1499C19.1934 14.5314 20.9482 15.8174 20.9482 15.8174" />
+        <path d="M16.4998 5.70106C16.4418 4.73501 16.2814 4.12689 15.8233 3.69086C15.1218 3.023 13.9959 3.01967 11.7442 3.01302L7.76373 3.00125C5.51202 2.9946 4.38616 2.99127 3.68869 3.655C2.99121 4.31874 2.9945 5.39032 3.00106 7.5335L3.01732 12.8376C3.02389 14.9808 3.02717 16.0524 3.72873 16.7202C4.43028 17.3881 5.55614 17.3914 7.80785 17.3981L8.42058 17.3999" />
+      </symbol>
+      <symbol id="icon-recos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.7949 16.9595L12.8605 19.0251C13.0639 19.2285 13.3054 19.3899 13.5712 19.5C13.837 19.6101 14.1219 19.6668 14.4096 19.6668C14.6973 19.6668 14.9822 19.6101 15.248 19.5C15.5138 19.3899 15.7553 19.2285 15.9588 19.0251C16.1622 18.8216 16.3236 18.5801 16.4337 18.3143C16.5438 18.0485 16.6005 17.7636 16.6005 17.4759C16.6005 17.1882 16.5438 16.9033 16.4337 16.6375C16.3236 16.3717 16.1622 16.1302 15.9588 15.9268" />
+        <path d="M13.8933 13.861L16.4752 16.4429C16.8861 16.8538 17.4433 17.0846 18.0243 17.0846C18.6054 17.0846 19.1626 16.8538 19.5735 16.4429C19.9844 16.0321 20.2152 15.4748 20.2152 14.8938C20.2152 14.3127 19.9844 13.7555 19.5735 13.3446L15.5664 9.33746C14.9854 8.75725 14.1979 8.43135 13.3769 8.43135C12.5558 8.43135 11.7683 8.75725 11.1874 9.33746L10.2786 10.2463C9.86771 10.6572 9.31046 10.888 8.72941 10.888C8.14837 10.888 7.59112 10.6572 7.18026 10.2463C6.76939 9.83544 6.53857 9.27819 6.53857 8.69715C6.53857 8.1161 6.76939 7.55885 7.18026 7.14799L10.0823 4.2459C11.0245 3.30623 12.2531 2.70764 13.5738 2.5449C14.8944 2.38216 16.2316 2.66456 17.3737 3.34739L17.8591 3.63657C18.2988 3.90198 18.8217 3.99403 19.3256 3.89476L21.1227 3.53329" />
+        <path d="M21.1226 2.50103L22.1554 13.8615H20.0899M2.53277 2.50103L1.5 13.8615L8.21301 20.5745C8.62387 20.9854 9.18112 21.2162 9.76217 21.2162C10.3432 21.2162 10.9005 20.9854 11.3113 20.5745C11.7222 20.1637 11.953 19.6064 11.953 19.0254C11.953 18.4443 11.7222 17.8871 11.3113 17.4762M2.53277 3.5338H10.7949" />
+      </symbol>
+            <symbol id="icon-ask-ai" viewBox="0 0 24 24" fill="none">
+<path d="M11.9425 2.59998C13.0663 2.59998 14.1791 2.81983 15.2174 3.247C16.2557 3.67416 17.1991 4.30027 17.9938 5.08957C18.7884 5.87887 19.4188 6.8159 19.8489 7.84717C20.2789 8.87843 20.5003 9.98374 20.5003 11.1C20.5003 12.2162 20.2789 13.3215 19.8489 14.3528C19.4188 15.3841 18.7884 16.3211 17.9938 17.1104C17.1991 17.8997 16.2557 18.5258 15.2174 18.953C14.1791 19.3801 13.0663 19.6 11.9425 19.6C10.8187 19.6 9.70586 19.3801 8.66759 18.953C7.62931 18.5258 6.68591 17.8997 5.89125 17.1104C5.09658 16.3211 4.46622 15.3841 4.03616 14.3528C3.86628 13.9454 3.72897 13.5265 3.625 13.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.5 21L18.5 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.37246 3.70488L7.60208 1.7021C7.59052 1.67204 7.57012 1.64619 7.54358 1.62796C7.51703 1.60973 7.48559 1.59998 7.45339 1.59998C7.42118 1.59998 7.38974 1.60973 7.36319 1.62796C7.33665 1.64619 7.31625 1.67204 7.30469 1.7021L6.53431 3.70488C6.52631 3.72568 6.51403 3.74458 6.49826 3.76035C6.4825 3.77611 6.4636 3.78839 6.44279 3.79639L4.44001 4.56678C4.40996 4.57834 4.38411 4.59873 4.36588 4.62528C4.34765 4.65182 4.33789 4.68327 4.33789 4.71547C4.33789 4.74767 4.34765 4.77912 4.36588 4.80566C4.38411 4.83221 4.40996 4.8526 4.44001 4.86417L6.44279 5.63455C6.4636 5.64255 6.4825 5.65483 6.49826 5.67059C6.51403 5.68636 6.52631 5.70526 6.53431 5.72607L7.30469 7.72885C7.31625 7.7589 7.33665 7.78475 7.36319 7.80298C7.38974 7.82121 7.42118 7.83097 7.45339 7.83097C7.48559 7.83097 7.51703 7.82121 7.54358 7.80298C7.57012 7.78475 7.59052 7.7589 7.60208 7.72885L8.37246 5.72607C8.38046 5.70526 8.39274 5.68636 8.40851 5.67059C8.42427 5.65483 8.44317 5.64255 8.46398 5.63455L10.4668 4.86417C10.4968 4.8526 10.5227 4.83221 10.5409 4.80566C10.5591 4.77912 10.5689 4.74767 10.5689 4.71547C10.5689 4.68327 10.5591 4.65182 10.5409 4.62528C10.5227 4.59873 10.4968 4.57834 10.4668 4.56678L8.46398 3.79639C8.44317 3.78839 8.42427 3.77611 8.40851 3.76035C8.39274 3.74458 8.38046 3.72568 8.37246 3.70488Z" style="fill: currentColor; stroke: none"/>
+<path d="M4.68971 8.00324L4.17613 6.66806C4.16842 6.64802 4.15482 6.63079 4.13713 6.61863C4.11943 6.60648 4.09846 6.59998 4.077 6.59998C4.05553 6.59998 4.03456 6.60648 4.01687 6.61863C3.99917 6.63079 3.98557 6.64802 3.97787 6.66806L3.46428 8.00324C3.45894 8.01711 3.45076 8.02971 3.44025 8.04022C3.42974 8.05073 3.41714 8.05892 3.40327 8.06425L2.06808 8.57784C2.04804 8.58555 2.03081 8.59915 2.01866 8.61684C2.00651 8.63454 2 8.6555 2 8.67697C2 8.69844 2.00651 8.7194 2.01866 8.7371C2.03081 8.7548 2.04804 8.76839 2.06808 8.7761L3.40327 9.28969C3.41714 9.29502 3.42974 9.30321 3.44025 9.31372C3.45076 9.32423 3.45894 9.33683 3.46428 9.3507L3.97787 10.6859C3.98557 10.7059 3.99917 10.7232 4.01687 10.7353C4.03456 10.7475 4.05553 10.754 4.077 10.754C4.09846 10.754 4.11943 10.7475 4.13713 10.7353C4.15482 10.7232 4.16842 10.7059 4.17613 10.6859L4.68971 9.3507C4.69505 9.33683 4.70324 9.32423 4.71375 9.31372C4.72426 9.30321 4.73685 9.29502 4.75073 9.28969L6.08591 8.7761C6.10595 8.76839 6.12318 8.7548 6.13533 8.7371C6.14749 8.7194 6.15399 8.69844 6.15399 8.67697C6.15399 8.6555 6.14749 8.63454 6.13533 8.61684C6.12318 8.59915 6.10595 8.58555 6.08591 8.57784L4.75073 8.06425C4.73685 8.05892 4.72426 8.05073 4.71375 8.04022C4.70324 8.02971 4.69505 8.01711 4.68971 8.00324Z" style="fill: currentColor; stroke: none"/>
+<path d="M13.4953 9.88475L12.2931 6.75934C12.2751 6.71244 12.2432 6.6721 12.2018 6.64365C12.1604 6.6152 12.1113 6.59998 12.0611 6.59998C12.0108 6.59998 11.9617 6.6152 11.9203 6.64365C11.8789 6.6721 11.8471 6.71244 11.829 6.75934L10.6268 9.88475C10.6143 9.91722 10.5952 9.94671 10.5706 9.97131C10.546 9.99591 10.5165 10.0151 10.484 10.0276L7.35858 11.2298C7.31168 11.2478 7.27134 11.2796 7.2429 11.3211C7.21445 11.3625 7.19922 11.4116 7.19922 11.4618C7.19922 11.5121 7.21445 11.5611 7.2429 11.6026C7.27134 11.644 7.31168 11.6758 7.35858 11.6939L10.484 12.8961C10.5165 12.9086 10.546 12.9277 10.5706 12.9523C10.5952 12.9769 10.6143 13.0064 10.6268 13.0389L11.829 16.1643C11.8471 16.2112 11.8789 16.2515 11.9203 16.28C11.9617 16.3084 12.0108 16.3237 12.0611 16.3237C12.1113 16.3237 12.1604 16.3084 12.2018 16.28C12.2432 16.2515 12.2751 16.2112 12.2931 16.1643L13.4953 13.0389C13.5078 13.0064 13.527 12.9769 13.5516 12.9523C13.5762 12.9277 13.6057 12.9086 13.6381 12.8961L16.7635 11.6939C16.8104 11.6758 16.8508 11.644 16.8792 11.6026C16.9077 11.5611 16.9229 11.5121 16.9229 11.4618C16.9229 11.4116 16.9077 11.3625 16.8792 11.3211C16.8508 11.2796 16.8104 11.2478 16.7635 11.2298L13.6381 10.0276C13.6057 10.0151 13.5762 9.99591 13.5516 9.97131C13.527 9.94671 13.5078 9.91722 13.4953 9.88475Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+      <symbol id="icon-profile" viewBox="0 0 24 24">
+        <path
+          d="M12.2618 2.26074C12.4165 2.26698 12.6968 2.27622 13.2267 2.28906C14.9328 2.33042 16.292 2.36181 17.3761 2.54395C18.4912 2.73135 19.3923 3.08912 20.1554 3.82812C20.9179 4.56659 21.2927 5.43182 21.4855 6.50293C21.6714 7.53576 21.6972 8.82165 21.7325 10.4209C21.7559 11.4756 21.7559 12.5244 21.7325 13.5791C21.6972 15.1783 21.6714 16.4642 21.4855 17.4971C21.2927 18.5682 20.9179 19.4334 20.1554 20.1719C19.3923 20.9109 18.4912 21.2686 17.3761 21.4561C16.292 21.6382 14.9328 21.6696 13.2267 21.7109C12.6968 21.7238 12.4165 21.733 12.2618 21.7393C12.1394 21.7442 12.0546 21.75 12.0001 21.75C11.9457 21.75 11.8608 21.7442 11.7384 21.7393C11.5838 21.733 11.3035 21.7238 10.7736 21.7109C9.06746 21.6696 7.70825 21.6382 6.62415 21.4561C5.50901 21.2687 4.608 20.9109 3.84485 20.1719C3.08232 19.4334 2.70759 18.5682 2.51477 17.4971C2.32887 16.4642 2.30305 15.1784 2.2677 13.5791C2.24438 12.5244 2.24439 11.4756 2.2677 10.4209C2.30305 8.82164 2.32887 7.53576 2.51477 6.50293C2.70759 5.4318 3.08232 4.5666 3.84485 3.82812C4.608 3.08914 5.50901 2.73134 6.62415 2.54395C7.70825 2.36182 9.06746 2.33041 10.7736 2.28906C11.3035 2.27622 11.5838 2.26697 11.7384 2.26074C11.8608 2.2558 11.9456 2.25 12.0001 2.25C12.0546 2.25001 12.1394 2.2558 12.2618 2.26074ZM9.29993 17.25C8.09374 17.25 7.3385 17.6515 6.81848 18.1533C6.35923 18.5966 6.05422 19.1494 5.80872 19.6895C6.10897 19.8125 6.45603 19.9075 6.87317 19.9775C7.8272 20.1378 9.06042 20.1695 10.8097 20.2119C11.3439 20.2249 11.6324 20.2345 11.798 20.2412C11.8811 20.2446 11.9333 20.2464 11.9669 20.248C12.004 20.2498 12.0035 20.25 12.0001 20.25C11.9966 20.25 11.9957 20.2499 12.0333 20.248C12.067 20.2464 12.1192 20.2446 12.2023 20.2412C12.3678 20.2345 12.6564 20.2249 13.1906 20.2119C14.9398 20.1695 16.1731 20.1378 17.1271 19.9775C17.5435 19.9076 17.8897 19.8122 18.1896 19.6895C17.9443 19.1496 17.6409 18.5965 17.1818 18.1533C16.6618 17.6515 15.9065 17.2501 14.7003 17.25H9.29993ZM11.9669 3.75195C11.9333 3.75357 11.8811 3.75544 11.798 3.75879C11.6324 3.76546 11.3439 3.77514 10.8097 3.78809C9.06042 3.83048 7.8272 3.86222 6.87317 4.02246C5.95033 4.1775 5.36605 4.4422 4.88782 4.90527C4.40909 5.36894 4.14473 5.9164 3.99133 6.76855C3.83102 7.65915 3.80409 8.80767 3.7677 10.4541C3.74487 11.4867 3.74487 12.5133 3.7677 13.5459C3.8041 15.1923 3.83102 16.3409 3.99133 17.2314C4.10915 17.8859 4.29344 18.3598 4.58899 18.7549C4.85947 18.21 5.23185 17.5999 5.77649 17.0742C6.57723 16.3014 7.70647 15.75 9.29993 15.75H14.7003C16.2935 15.7501 17.4221 16.3015 18.2228 17.0742C18.7676 17.6 19.1388 18.2108 19.4093 18.7559C19.7055 18.3605 19.891 17.8867 20.0089 17.2314C20.1692 16.3409 20.1961 15.1923 20.2325 13.5459C20.2554 12.5133 20.2554 11.4867 20.2325 10.4541C20.1961 8.80769 20.1692 7.65914 20.0089 6.76855C19.8555 5.91643 19.5911 5.36893 19.1124 4.90527C18.6342 4.44218 18.0499 4.17752 17.1271 4.02246C16.1731 3.86221 14.9398 3.83049 13.1906 3.78809C12.6564 3.77514 12.3678 3.76546 12.2023 3.75879C12.1192 3.75544 12.067 3.75357 12.0333 3.75195C11.9957 3.75014 11.9966 3.75 12.0001 3.75C12.0035 3.75 12.0039 3.75017 11.9669 3.75195ZM12.0001 5.40039C14.4023 5.40055 16.3495 7.34784 16.3497 9.75C16.3497 12.1523 14.4024 14.1004 12.0001 14.1006C9.59774 14.1005 7.64954 12.1524 7.64954 9.75C7.64975 7.34778 9.59787 5.40046 12.0001 5.40039ZM12.0001 6.90039C10.4263 6.90046 9.14975 8.17621 9.14954 9.75C9.14954 11.324 10.4262 12.6005 12.0001 12.6006C13.574 12.6004 14.8497 11.3239 14.8497 9.75C14.8495 8.17626 13.5739 6.90055 12.0001 6.90039Z"
+          style="fill: currentColor; stroke: none"
+        />
+      </symbol>
+      <symbol id="icon-profile-row" viewBox="0 0 20 20" fill="none">
+        <path
+          d="M10.2237 1.75879C10.3517 1.76395 10.5844 1.77154 11.0255 1.78223C12.4433 1.81659 13.5859 1.84257 14.5001 1.99609C15.4453 2.15492 16.2232 2.46094 16.8829 3.09961C17.5419 3.73784 17.8634 4.48577 18.0274 5.39648C18.1845 6.26907 18.206 7.35275 18.2354 8.68164C18.2549 9.56225 18.2549 10.4377 18.2354 11.3184C18.206 12.6472 18.1845 13.7309 18.0274 14.6035C17.8634 15.5142 17.5419 16.2622 16.8829 16.9004C16.2232 17.5391 15.4453 17.8451 14.5001 18.0039C13.5859 18.1574 12.4433 18.1834 11.0255 18.2178C10.5844 18.2285 10.3517 18.2361 10.2237 18.2412C10.1278 18.2451 10.0486 18.25 10.0001 18.25C9.95153 18.25 9.87241 18.2451 9.77644 18.2412C9.64846 18.2361 9.41582 18.2285 8.97468 18.2178C7.55682 18.1834 6.41424 18.1574 5.50007 18.0039C4.55479 17.8451 3.77696 17.539 3.11726 16.9004C2.45818 16.2622 2.13672 15.5143 1.97273 14.6035C1.81565 13.7309 1.7941 12.6473 1.76472 11.3184C1.74526 10.4377 1.74526 9.56226 1.76472 8.68164C1.79409 7.35274 1.81565 6.26908 1.97273 5.39648C2.13672 4.48574 2.45818 3.73785 3.11726 3.09961C3.77696 2.46095 4.55479 2.15491 5.50007 1.99609C6.41424 1.84258 7.55682 1.81659 8.97468 1.78223C9.41582 1.77153 9.64846 1.76395 9.77644 1.75879C9.87241 1.75492 9.95152 1.75 10.0001 1.75C10.0486 1.75001 10.1278 1.75492 10.2237 1.75879ZM7.74909 14.5C6.77651 14.5002 6.17848 14.8222 5.76863 15.2178C5.43476 15.5401 5.19976 15.9365 5.00788 16.3398C5.2202 16.4159 5.46317 16.4765 5.74812 16.5244C6.53228 16.6561 7.5495 16.6824 9.01081 16.7178C9.45668 16.7286 9.69818 16.7366 9.83699 16.7422C9.90679 16.745 9.95054 16.7477 9.97859 16.749C10.0101 16.7505 10.0065 16.75 10.0001 16.75C10.0039 16.7499 10.0108 16.7495 10.0216 16.749C10.0496 16.7477 10.0934 16.745 10.1632 16.7422C10.302 16.7366 10.5435 16.7286 10.9893 16.7178C12.4507 16.6824 13.4679 16.6562 14.252 16.5244C14.5366 16.4766 14.7792 16.4158 14.9913 16.3398C14.7994 15.9365 14.5644 15.54 14.2305 15.2178C13.8206 14.8222 13.2221 14.5 12.2491 14.5H7.74909ZM9.97859 3.25098C9.95055 3.25233 9.90679 3.255 9.83699 3.25781C9.69818 3.26341 9.45669 3.27142 9.01081 3.28223C7.5495 3.31764 6.53228 3.34385 5.74812 3.47559C4.99515 3.60209 4.53499 3.81484 4.16023 4.17773C3.78496 4.54122 3.57383 4.97123 3.44929 5.66309C3.3179 6.39334 3.29513 7.33914 3.26472 8.71484C3.24575 9.57333 3.24575 10.4267 3.26472 11.2852C3.29513 12.6609 3.31789 13.6067 3.44929 14.3369C3.52804 14.7744 3.64107 15.1073 3.80866 15.3848C4.02887 14.973 4.322 14.5293 4.72663 14.1387C5.41719 13.4722 6.38933 13.0002 7.74909 13H12.2491C13.6092 13 14.5819 13.4721 15.2725 14.1387C15.677 14.5291 15.9693 14.9731 16.1895 15.3848C16.3574 15.1071 16.472 14.7748 16.5509 14.3369C16.6822 13.6067 16.705 12.6609 16.7354 11.2852C16.7544 10.4267 16.7544 9.57333 16.7354 8.71484C16.705 7.33914 16.6822 6.39334 16.5509 5.66309C16.4263 4.97125 16.2151 4.54121 15.8399 4.17773C15.4652 3.81483 15.005 3.6021 14.252 3.47559C13.4679 3.34384 12.4507 3.31765 10.9893 3.28223C10.5435 3.27142 10.302 3.26341 10.1632 3.25781C10.0934 3.255 10.0496 3.25233 10.0216 3.25098C10.0108 3.25046 10.0039 3.25014 10.0001 3.25C10.0064 3.24999 10.0101 3.24946 9.97859 3.25098ZM9.99909 4.375C12.0702 4.375 13.7491 6.05393 13.7491 8.125C13.7491 10.1961 12.0702 11.875 9.99909 11.875C7.9284 11.8746 6.24909 10.1958 6.24909 8.125C6.24909 6.0542 7.9284 4.37544 9.99909 4.375ZM9.99909 5.875C8.75683 5.87544 7.74909 6.88263 7.74909 8.125C7.74909 9.36737 8.75683 10.3746 9.99909 10.375C11.2417 10.375 12.2491 9.36764 12.2491 8.125C12.2491 6.88236 11.2417 5.875 9.99909 5.875Z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="icon-kids" viewBox="0 0 20 20" fill="none">
+        <path
+          d="M18.3367 10.0033C18.3367 14.6056 14.6057 18.3366 10.0034 18.3366C5.401 18.3366 1.67004 14.6056 1.67004 10.0033C1.67004 5.40088 5.401 1.66992 10.0034 1.66992C14.6057 1.66992 18.3367 5.40088 18.3367 10.0033Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+        />
+        <path
+          d="M7.67004 11.1699C7.67004 11.4461 7.44619 11.6699 7.17004 11.6699C6.8939 11.6699 6.67004 11.4461 6.67004 11.1699C6.67004 10.8938 6.8939 10.6699 7.17004 10.6699C7.44619 10.6699 7.67004 10.8938 7.67004 11.1699Z"
+          fill="currentColor"
+          stroke="currentColor"
+        />
+        <path
+          d="M13.67 11.1699C13.67 11.4461 13.4462 11.6699 13.17 11.6699C12.8939 11.6699 12.67 11.4461 12.67 11.1699C12.67 10.8938 12.8939 10.6699 13.17 10.6699C13.4462 10.6699 13.67 10.8938 13.67 11.1699Z"
+          fill="currentColor"
+          stroke="currentColor"
+        />
+        <path
+          d="M6.67004 3.66992C6.67004 4.16992 6.67004 5.16992 6.17004 7.16992C5.46294 9.99835 2.67004 8.66992 2.17004 8.66992"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+        <path
+          d="M6.67004 2.50293C6.67004 3.00293 6.44573 5.74629 8.17004 7.16992C9.98686 8.66992 16.67 7.66992 17.17 7.66992"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-notifications" viewBox="0 0 20 20" fill="none">
+        <path
+          d="M11.9579 15.0969C12.3158 16.4329 11.523 17.8061 10.1871 18.164C8.8511 18.522 7.47791 17.7292 7.11994 16.3932M9.03663 4.85112C9.29057 4.39425 9.37422 3.84206 9.22825 3.29729C8.92995 2.184 7.78562 1.52332 6.67233 1.82163C5.55903 2.11993 4.89836 3.26426 5.19666 4.37755C5.34263 4.92232 5.69117 5.35871 6.13952 5.62739M13.4979 7.94344C13.2 6.83143 12.4045 5.90153 11.2865 5.35833C10.1685 4.81512 8.81963 4.7031 7.53654 5.0469C6.25344 5.39071 5.14127 6.16217 4.44468 7.19159C3.74808 8.22101 3.52414 9.42406 3.8221 10.5361C4.31509 12.3759 4.21936 13.8438 3.90803 14.9591C3.5532 16.2303 3.37579 16.8659 3.42372 16.9936C3.47856 17.1396 3.51822 17.1797 3.66367 17.236C3.79079 17.2853 4.32485 17.1422 5.39296 16.856L15.2975 14.2021C16.3656 13.9159 16.8996 13.7728 16.9851 13.6666C17.0829 13.545 17.0972 13.4905 17.0717 13.3366C17.0494 13.2021 16.5779 12.7404 15.635 11.8169C14.8077 11.0066 13.9909 9.7833 13.4979 7.94344Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-map-pin" viewBox="0 0 20 20" fill="none">
+        <path
+          d="M15.3034 14.134L11.3256 18.0075C10.974 18.3495 10.4974 18.5417 10.0005 18.5417C9.50352 18.5417 9.02689 18.3495 8.67531 18.0075L4.69656 14.134C3.64771 13.1126 2.93344 11.8113 2.64409 10.3946C2.35473 8.97794 2.50328 7.5095 3.07094 6.17502C3.63861 4.84054 4.59991 3.69994 5.83327 2.89746C7.06662 2.09498 8.51666 1.66666 10 1.66666C11.4833 1.66666 12.9334 2.09498 14.1667 2.89746C15.4001 3.69994 16.3614 4.84054 16.9291 6.17502C17.4967 7.5095 17.6453 8.97794 17.3559 10.3946C17.0666 11.8113 16.3523 13.1126 15.3034 14.134Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M7.18771 8.81157C7.18771 9.55749 7.48403 10.2729 8.01148 10.8003C8.53892 11.3278 9.25429 11.6241 10.0002 11.6241C10.7461 11.6241 11.4615 11.3278 11.989 10.8003C12.5164 10.2729 12.8127 9.55749 12.8127 8.81157C12.8127 8.06565 12.5164 7.35027 11.989 6.82283C11.4615 6.29539 10.7461 5.99907 10.0002 5.99907C9.25429 5.99907 8.53892 6.29539 8.01148 6.82283C7.48403 7.35027 7.18771 8.06565 7.18771 8.81157Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-paw" viewBox="0 0 20 21" fill="none">
+        <path
+          d="M9.08411 3.91727H10.9174"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M16.4171 10.3333C15.8057 15.2216 14.2786 17.6663 11.834 17.6663H8.16747C5.72283 17.6663 4.19574 15.2216 3.58435 10.3333"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M9.08411 13.9994C9.08411 14.6108 9.38934 14.916 10.0007 14.916C10.6121 14.916 10.9174 14.6108 10.9174 13.9994H9.08411Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M10.0004 15.833V17.6663"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M8.16675 9.41699V9.42491"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M11.834 9.41699V9.42491"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M3.58354 2.99991L9.08328 3.88903L3.36538 10.0194C3.20476 10.1999 2.98053 10.3114 2.73964 10.3303C2.49874 10.3493 2.25984 10.2743 2.07294 10.1212C1.94619 10.018 1.85091 9.88141 1.79793 9.72683C1.74494 9.57225 1.73638 9.4059 1.77321 9.2467L3.58354 2.99991Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M16.4164 2.99991L10.9166 3.88903L16.6345 10.0194C16.9627 10.3934 17.5411 10.4392 17.927 10.1212C18.0537 10.018 18.149 9.88141 18.202 9.72683C18.255 9.57225 18.2635 9.4059 18.2267 9.2467L16.4164 2.99991Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-envelope" viewBox="0 0 20 20" fill="none">
+        <path
+          d="M5.83301 7.08301L8.28469 8.53253C9.71402 9.37761 10.2853 9.37761 11.7147 8.53253L14.1663 7.08301"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M1.67915 11.229C1.73363 13.7836 1.76087 15.061 2.70348 16.0071C3.64609 16.9533 4.95796 16.9863 7.58171 17.0522C9.19878 17.0928 10.7999 17.0928 12.417 17.0522C15.0407 16.9863 16.3526 16.9533 17.2952 16.0071C18.2378 15.061 18.2651 13.7836 18.3195 11.229C18.3371 10.4076 18.3371 9.59108 18.3195 8.76968C18.2651 6.21507 18.2378 4.93776 17.2952 3.99157C16.3526 3.04537 15.0407 3.01241 12.417 2.94649C10.7999 2.90586 9.19877 2.90586 7.5817 2.94648C4.95796 3.0124 3.64608 3.04536 2.70348 3.99155C1.76087 4.93775 1.73363 6.21505 1.67915 8.76966C1.66164 9.59107 1.66164 10.4076 1.67915 11.229Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-phone" viewBox="0 0 20 20" fill="none">
+        <path
+          d="M4.18652 7.49935C4.18652 4.74949 4.18652 3.37456 5.03779 2.52029C5.88906 1.66602 7.25916 1.66602 9.99935 1.66602C12.7395 1.66602 14.1096 1.66602 14.9609 2.52029C15.8122 3.37456 15.8122 4.74949 15.8122 7.49935V12.4993C15.8122 15.2492 15.8122 16.6241 14.9609 17.4784C14.1096 18.3327 12.7395 18.3327 9.99935 18.3327C7.25916 18.3327 5.88906 18.3327 5.03779 17.4784C4.18652 16.6241 4.18652 15.2492 4.18652 12.4993V7.49935Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+        <path
+          d="M10 15.7566H10.01"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M8.9375 4.2793H11.0618"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-help-circle" viewBox="0 0 20 20" fill="none">
+        <path
+          d="M1.75 10C1.75 11.0834 1.96339 12.1562 2.37799 13.1571C2.7926 14.1581 3.40029 15.0675 4.16637 15.8336C4.93245 16.5997 5.84193 17.2074 6.84286 17.622C7.8438 18.0366 8.91659 18.25 10 18.25C11.0834 18.25 12.1562 18.0366 13.1571 17.622C14.1581 17.2074 15.0675 16.5997 15.8336 15.8336C16.5997 15.0675 17.2074 14.1581 17.622 13.1571C18.0366 12.1562 18.25 11.0834 18.25 10C18.25 8.91659 18.0366 7.8438 17.622 6.84286C17.2074 5.84193 16.5997 4.93245 15.8336 4.16637C15.0675 3.40029 14.1581 2.7926 13.1571 2.37799C12.1562 1.96339 11.0834 1.75 10 1.75C8.91659 1.75 7.8438 1.96339 6.84286 2.37799C5.84193 2.7926 4.93245 3.40029 4.16637 4.16637C3.40029 4.93245 2.7926 5.84193 2.37799 6.84286C1.96339 7.8438 1.75 8.91659 1.75 10Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M6.51562 9.99981C6.51563 10.9237 6.88262 11.8096 7.53587 12.4629C8.18912 13.1162 9.07512 13.4831 9.99896 13.4831C10.9228 13.4831 11.8088 13.1162 12.462 12.4629C13.1153 11.8096 13.4823 10.9237 13.4823 9.99981C13.4823 9.07598 13.1153 8.18998 12.462 7.53672C11.8088 6.88347 10.9228 6.51648 9.99896 6.51648C9.07512 6.51648 8.18912 6.88347 7.53587 7.53672C6.88262 8.18998 6.51563 9.07598 6.51562 9.99981Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M12.6133 12.6123L15.5306 15.5296"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M7.38604 12.6123L4.46875 15.5296"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M4.46875 4.46973L7.38604 7.38702"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M15.5306 4.46973L12.6133 7.38702"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-lightbulb" viewBox="0 0 20 20" fill="none">
+        <path
+          d="M1.75 10H2.66667M10 1.75V2.66667M17.3333 10H18.25M4.13333 4.13333L4.775 4.775M15.8667 4.13333L15.225 4.775"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M7.24935 13.6664C6.47978 13.0892 5.91132 12.2845 5.6245 11.3663C5.33767 10.4481 5.34702 9.46294 5.65122 8.55034C5.95542 7.63774 6.53904 6.84399 7.31943 6.28152C8.09981 5.71905 9.03739 5.41638 9.99935 5.41638C10.9613 5.41638 11.8989 5.71905 12.6793 6.28152C13.4597 6.84399 14.0433 7.63774 14.3475 8.55034C14.6517 9.46294 14.661 10.4481 14.3742 11.3663C14.0874 12.2845 13.5189 13.0892 12.7493 13.6664C12.3915 14.0207 12.122 14.4542 11.9627 14.932C11.8035 15.4097 11.7589 15.9182 11.8327 16.4164C11.8327 16.9026 11.6395 17.3689 11.2957 17.7127C10.9519 18.0566 10.4856 18.2497 9.99935 18.2497C9.51312 18.2497 9.0468 18.0566 8.70299 17.7127C8.35917 17.3689 8.16602 16.9026 8.16602 16.4164C8.23977 15.9182 8.19522 15.4097 8.03597 14.932C7.87672 14.4542 7.60724 14.0207 7.24935 13.6664Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M7.89062 14.5837H12.1073"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-scales" viewBox="0 0 20 20" fill="none">
+        <path
+          d="M2.08389 10.8332H7.08389M12.9172 10.8332H17.9172M10.0006 5.83317V17.4998M10.0006 5.83317C11.1512 5.83317 12.0839 4.90043 12.0839 3.74984M10.0006 5.83317C8.84997 5.83317 7.91723 4.90043 7.91723 3.74984M3.33389 17.4998L16.6672 17.4998M3.33389 3.74984L7.91723 3.74984M7.91723 3.74984C7.91723 2.59924 8.84997 1.6665 10.0006 1.6665C11.1512 1.6665 12.0839 2.59924 12.0839 3.74984M12.0839 3.74984L16.6672 3.74984M7.40092 11.9468C7.06701 13.2253 5.93231 14.1665 4.58389 14.1665C3.23547 14.1665 2.10077 13.2253 1.76686 11.9468C1.73958 11.8423 1.72594 11.7901 1.72462 11.5814C1.72381 11.4535 1.77136 11.1585 1.81232 11.0373C1.87915 10.8395 1.95148 10.7279 2.09615 10.5047L4.58389 6.6665L7.07163 10.5047C7.2163 10.7279 7.28864 10.8395 7.35546 11.0373C7.39642 11.1585 7.44397 11.4535 7.44316 11.5814C7.44185 11.7901 7.42821 11.8423 7.40092 11.9468ZM18.2343 11.9468C17.9003 13.2253 16.7656 14.1665 15.4172 14.1665C14.0688 14.1665 12.9341 13.2253 12.6002 11.9468C12.5729 11.8423 12.5593 11.7901 12.558 11.5814C12.5571 11.4535 12.6047 11.1585 12.6457 11.0373C12.7125 10.8395 12.7848 10.7279 12.9295 10.5047L15.4172 6.6665L17.905 10.5047C18.0496 10.7279 18.122 10.8395 18.1888 11.0373C18.2298 11.1585 18.2773 11.4535 18.2765 11.5814C18.2752 11.7901 18.2615 11.8423 18.2343 11.9468Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-chevron-right" viewBox="0 0 20 20" fill="none">
+        <path
+          d="M13.082 9.52637C13.3222 9.82091 13.3048 10.2557 13.0303 10.5303L8.03027 15.5303C7.73741 15.8231 7.26263 15.8231 6.96973 15.5303C6.67683 15.2374 6.67683 14.7626 6.96973 14.4697L11.4395 10L6.96973 5.53027C6.67683 5.23738 6.67683 4.76262 6.96973 4.46973C7.26263 4.17692 7.73741 4.17686 8.03027 4.46973L13.0303 9.46973L13.082 9.52637Z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="icon-add-photo" viewBox="0 0 20 20" fill="none">
+        <path
+          d="M11.0743 2.03443C10.6678 2.02448 9.54297 2.03453 8.92568 2.03443C5.85398 2.10887 4.31813 2.1461 3.21459 3.21474C2.11105 4.28338 2.07916 5.72599 2.01538 8.61119C1.99487 9.5389 1.99487 10.4611 2.01538 11.3888C2.07916 14.274 2.11105 15.7166 3.21459 16.7853C4.31813 17.8539 5.85398 17.8911 8.92569 17.9656C10.8188 18.0115 9.18117 18.0115 11.0743 17.9656C14.146 17.8911 15.6819 17.8539 16.7854 16.7853C17.889 15.7166 17.9208 14.274 17.9846 11.3888C18.0051 10.4611 18.0051 10.4277 17.9846 9.5"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M15.6647 7.15824V2.31616M13.2437 4.7372H18.0857"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M5 17C5.00021 16.504 5.00324 16.2416 5.04802 16.0208C5.24529 15.0484 6.02054 14.2882 7.01227 14.0948C7.25376 14.0477 7.54417 14.0477 8.12499 14.0477H11.875C12.4558 14.0477 12.7462 14.0477 12.9877 14.0948C13.9795 14.2882 14.7547 15.0484 14.952 16.0208C14.9968 16.2416 14.9998 16.504 15 17M12.5 9.45137C12.5 10.8052 11.3807 11.9027 10 11.9027C8.61928 11.9027 7.49999 10.8052 7.49999 9.45137C7.49999 8.09751 8.61928 7 10 7C11.3807 7 12.5 8.09751 12.5 9.45137Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="icon-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 8h2l1.5-2h9L18 8h2a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2v-8a2 2 0 012-2z" />
+        <circle cx="12" cy="14" r="3.5" />
+      </symbol>
+      <symbol id="icon-events" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M2.93007 14.5294C3.00252 17.8068 3.03874 19.4455 4.29229 20.6594C5.54583 21.8733 7.29045 21.9155 10.7797 22.0001H13.2204C16.7096 21.9155 18.4542 21.8733 19.7078 20.6594C20.9613 19.4455 20.9975 17.8068 21.07 14.5294C21.0933 13.4756 21.0933 12.428 21.07 11.3742C20.9975 8.0968 20.9613 6.45811 19.7078 5.24421C18.4542 4.03031 16.7096 3.98802 13.2204 3.90345L10.7797 3.90344C7.29044 3.98801 5.54583 4.03029 4.29228 5.2442C3.03874 6.4581 3.00252 8.09679 2.93007 11.3742C2.90677 12.428 2.90677 13.4756 2.93007 14.5294Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+        <path d="M15.7742 2.00021V5.72839" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M8.03882 2.00021V5.72839" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M3.37854 9.45656L20.6213 9.45656" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path
+          d="M8.5 13.1627L7 13.1627M17 13.1627L15.5 13.1627M12.75 13.1627L11.25 13.1627M8.5 16.5001L7 16.5001M12.75 16.5001L11.25 16.5001"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+  </body>
+</html>

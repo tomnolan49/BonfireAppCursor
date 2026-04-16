@@ -1,0 +1,44 @@
+---
+description: Bonfire mobile sheet UI — dismissible bottom sheets vs top-locked panels (Silk-like motion)
+alwaysApply: true
+---
+
+# Bonfire sheets & overlays
+
+Use the same **Silk-like** motion and layering everywhere we show transient UI over the phone frame.
+
+**Shared tokens:** `bonfire-sheets.css` (`--bf-sheet-ease`, durations, backdrop, z-index).
+
+**Live reference:** `ask-ai-screen.css` / `ask-ai-screen.js` (classes `ai-sheet-*`).
+
+---
+
+## 1. Bottom sheet — **dismissible** (default “drawer”)
+
+- Anchors to the **bottom**; **rounded top** corners; optional **drag handle** + header row.
+- **Dismiss:** drag **down** (on handle / header — not the whole scroll body unless spec says so), **backdrop** tap, **Escape**.
+- **Motion:** `transform` + `cubic-bezier(0.32, 0.72, 0, 1)` (~0.45s sheet, ~0.38s backdrop opacity). See `--bf-sheet-*` in `bonfire-sheets.css`.
+- **JS:** While dragging, add a class that sets `transition: none` (e.g. `ai-sheet--dragging` / `bf-sheet--dragging`). Clear inline `transform` before running the close transition.
+- **Z-index:** Sheet stack **above** the floating tab bar (`--bf-sheet-z-layer` > tab bar `100`).
+- **A11y:** `role="dialog"` `aria-modal="true"`; focusable close control; lock scroll on the screen behind the sheet while open.
+- **Reduced motion:** shorten or remove transitions (`prefers-reduced-motion`).
+
+Optional hooks in CSS: `.bf-sheet-layer`, `.bf-sheet-backdrop`, `.bf-sheet--bottom`.
+
+---
+
+## 2. Top-locked panel — **not** drag-dismissed
+
+- Slides in and is **locked** (full-height or large panel). User closes with **X** in the header (and optionally backdrop / Escape if product allows).
+- **Do not** wire **drag-to-dismiss** for this variant (no handle behavior, or handle is decorative only).
+- Use the same **backdrop** + **easing** for enter/exit so it still feels consistent with dismissible sheets.
+- CSS hook: `.bf-sheet--top-lock` (slides from **top** with `translateY(-100%)` → `0`). Adjust per screen if design instead uses a full-screen push from the side.
+
+---
+
+## When adding a new sheet
+
+1. Import or reuse `--bf-sheet-*` from `bonfire-sheets.css`.
+2. Choose variant: **dismissible bottom** vs **top-locked / X-only**.
+3. Match z-index and border-radius to existing Ask AI sheets unless Figma differs.
+4. Reuse the same open/close timing and scroll-lock pattern as `ask-ai-screen.js`.

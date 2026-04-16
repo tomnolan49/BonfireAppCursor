@@ -1,0 +1,12 @@
+{
+  "id": "bonfire",
+  "name": "Bonfire",
+  "short_name": "Bonfire",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "browser"],
+  "background_color": "#d4cec7",
+  "theme_color": "#d4cec7",
+  "orientation": "portrait-primary"
+}

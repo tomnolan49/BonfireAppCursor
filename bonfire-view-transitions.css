@@ -1,0 +1,67 @@
+/**
+ * Cross-document view transitions (Chrome 126+ / same-origin MPA).
+ * Pair with: <meta name="view-transition" content="same-origin" />
+ * + bonfire-view-transition-types.js (tab pill → bf-main-tab, else bf-stack).
+ *
+ * .tabbar sets view-transition-name: bonfire-tabbar (community-screen.css) so the main nav
+ * is not part of the sliding root snapshot — behaves like a native tab shell.
+ */
+
+@view-transition {
+  navigation: auto;
+}
+
+/* Airbnb-like: light fade + tiny vertical nudge (no full-width slide) */
+@keyframes bf-vt-tab-out {
+  to {
+    opacity: 0.88;
+    transform: translateY(-3px) scale(0.995);
+  }
+}
+
+@keyframes bf-vt-tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+}
+
+/* Stack / drill-in: horizontal push (back, post detail, auth steps, etc.) */
+@keyframes bf-vt-stack-out {
+  to {
+    transform: translateX(-16%);
+    opacity: 0.9;
+  }
+}
+
+@keyframes bf-vt-stack-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Fixed tab bar: never animate — matched across tabbed screens */
+  html:active-view-transition ::view-transition-group(bonfire-tabbar),
+  html:active-view-transition ::view-transition-image-pair(bonfire-tabbar),
+  html:active-view-transition ::view-transition-old(bonfire-tabbar),
+  html:active-view-transition ::view-transition-new(bonfire-tabbar) {
+    animation: none !important;
+  }
+
+  html:active-view-transition-type(bf-main-tab)::view-transition-old(root) {
+    animation: bf-vt-tab-out 0.28s cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+
+  html:active-view-transition-type(bf-main-tab)::view-transition-new(root) {
+    animation: bf-vt-tab-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html:active-view-transition-type(bf-stack)::view-transition-old(root) {
+    animation: bf-vt-stack-out 0.36s cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+
+  html:active-view-transition-type(bf-stack)::view-transition-new(root) {
+    animation: bf-vt-stack-in 0.36s cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+}

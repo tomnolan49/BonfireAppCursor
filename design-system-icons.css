@@ -1,0 +1,165 @@
+@import "./bonfire-headers.css";
+
+:root {
+  --text-primary: #1c1917;
+  --text-secondary: #6b6560;
+  --surface: #ffffff;
+  --cypress-dark: #2c1307;
+  --border: #e8e4e0;
+  --radius-ui: 16px;
+  --radius-ui-sm: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Figtree", system-ui, sans-serif;
+  background: #f5f2ef;
+  color: var(--text-primary);
+}
+
+.ds-shell {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.ds-header h1 {
+  margin: 0 0 8px;
+  font-size: var(--bf-header-title-main-size);
+  font-weight: var(--bf-header-title-main-weight);
+  line-height: var(--bf-header-title-main-lh);
+  letter-spacing: 0;
+}
+
+.ds-header p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  max-width: 52ch;
+}
+
+.ds-header a {
+  color: #2f6f4e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ds-header a:hover {
+  text-decoration: underline;
+}
+
+.ds-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.ds-filter {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-ui-sm);
+  border: 1px solid var(--border);
+  font-family: inherit;
+  font-size: 14px;
+  background: var(--surface);
+}
+
+.ds-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.ds-msg {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: var(--radius-ui-sm);
+  background: #fff4e8;
+  color: #5c3d1a;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.ds-msg[hidden] {
+  display: none;
+}
+
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 12px;
+}
+
+.ds-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 10px;
+  background: var(--surface);
+  border-radius: var(--radius-ui-sm);
+  border: 1px solid rgba(44, 19, 7, 0.06);
+  box-shadow: 0 0 1px rgba(44, 19, 7, 0.08), 0 4px 12px rgba(44, 19, 7, 0.04);
+}
+
+.ds-icon {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--cypress-dark);
+}
+
+.ds-icon svg {
+  width: 24px;
+  height: 24px;
+  color: inherit;
+  overflow: visible;
+}
+
+/* Match community-screen stroke rules (1.5px, filled profile glyph) */
+.ds-icon svg path:not(.bf-icon-fill),
+.ds-icon svg circle:not(.bf-icon-fill),
+.ds-icon svg rect:not(.bf-icon-fill) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ds-icon svg path.bf-icon-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.ds-icon svg circle[fill="none"] {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.ds-label {
+  font-size: 11px;
+  line-height: 1.25;
+  font-weight: 400;
+  color: var(--text-secondary);
+  text-align: center;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.ds-tile[hidden] {
+  display: none;
+}

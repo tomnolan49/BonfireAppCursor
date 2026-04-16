@@ -1,0 +1,410 @@
+@import "./newsfeed-screen.css";
+
+/* Post detail: no tab bar; column layout; composer + keyboard anchored inside the screen (phone display), not the outer mock bezel */
+.screen.screen--post-detail {
+  padding-bottom: 0;
+  position: relative;
+  --pd-keyboard-h: min(268px, 42%);
+}
+
+.device-frame .screen.screen--post-detail {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* App bar: close left, title immediately after (left-aligned), trailing spacer for balance */
+.pd-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: var(--app-header-pad-top) var(--bf-header-pad-x) var(--bf-header-pad-y-main);
+}
+
+.pd-header-start {
+  display: flex;
+  align-items: center;
+  gap: var(--bf-header-gap-back-title);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pd-header-spacer {
+  width: var(--bf-header-icon);
+  height: var(--bf-header-icon);
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.pd-title {
+  margin: 0;
+  font-size: var(--bf-header-title-main-size);
+  line-height: var(--bf-header-title-main-lh);
+  font-weight: var(--bf-header-title-main-weight);
+  letter-spacing: 0;
+  text-align: left;
+  color: var(--text-primary);
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pd-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--bf-header-icon);
+  height: var(--bf-header-icon);
+  border: none;
+  border-radius: var(--bf-header-icon-radius);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+
+.pd-close:hover {
+  background: rgba(28, 25, 23, 0.06);
+}
+
+.pd-close:focus-visible {
+  outline: 2px solid var(--cypress);
+  outline-offset: 2px;
+}
+
+.pd-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 16px;
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+}
+
+.screen.screen--post-detail.pd-keyboard-open .pd-scroll {
+  padding-bottom: calc(72px + var(--pd-keyboard-h) + env(safe-area-inset-bottom, 0px));
+}
+
+.pd-post-wrap {
+  margin-bottom: 0;
+}
+
+.pd-post-wrap.nf-post {
+  margin-bottom: 0;
+}
+
+.pd-rule {
+  height: 1px;
+  margin: 16px 0 12px;
+  background: var(--light-gray);
+  border: none;
+}
+
+.pd-comments-title {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--text-primary);
+}
+
+.pd-comment {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.pd-comment:last-child {
+  margin-bottom: 8px;
+}
+
+.pd-comment-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.pd-comment-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.pd-comment-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pd-comment-name {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pd-comment-meta {
+  margin: 0;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.pd-comment-body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.pd-avatar-img {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+}
+
+.pd-avatar-house {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #93c5fd 0%, #60a5fa 100%);
+  color: #fff;
+}
+
+.pd-avatar-house svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Composer locked above keyboard — absolute within .screen so it stays inside the device display */
+.pd-compose-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--light-gray);
+  transition: bottom 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.screen.screen--post-detail.pd-keyboard-open .pd-compose-bar {
+  bottom: var(--pd-keyboard-h);
+}
+
+.pd-add-image {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pd-add-image:hover {
+  background: rgba(28, 25, 23, 0.05);
+}
+
+.pd-add-image:focus-visible {
+  outline: 2px solid var(--cypress);
+  outline-offset: 2px;
+}
+
+.pd-add-image svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+
+.pd-add-image svg path {
+  stroke: currentColor;
+}
+
+.pd-input-shell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 14px;
+  min-height: 44px;
+  background: var(--bg-light);
+  border: 1px solid var(--light-gray);
+  border-radius: 999px;
+}
+
+.pd-comment-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--text-primary);
+  padding: 8px 0;
+}
+
+.pd-comment-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.pd-comment-input:focus {
+  outline: none;
+}
+
+.pd-mic-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pd-mic-btn:hover {
+  color: var(--text-primary);
+  background: rgba(28, 25, 23, 0.05);
+}
+
+.pd-mic-btn:focus-visible {
+  outline: 2px solid var(--cypress);
+  outline-offset: 0;
+}
+
+.pd-mic-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Mock iOS keyboard — slides up when input is focused */
+@media (prefers-reduced-motion: reduce) {
+  .pd-compose-bar,
+  .pd-keyboard {
+    transition: none;
+  }
+}
+
+.pd-keyboard {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  height: var(--pd-keyboard-h);
+  display: flex;
+  flex-direction: column;
+  padding: 6px 4px 8px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  background: #d1d5db;
+  border-top: 1px solid #b8bcc4;
+  transform: translateY(100%);
+  transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.08);
+  /* Visual-only mock: don’t steal focus from the real text field */
+  pointer-events: none;
+}
+
+.screen.screen--post-detail.pd-keyboard-open .pd-keyboard {
+  transform: translateY(0);
+}
+
+.pd-keyboard-rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.pd-keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.pd-key {
+  min-width: 32px;
+  height: 42px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 0 #9ca3af;
+  font-size: 17px;
+  font-weight: 400;
+  color: #000;
+  cursor: default;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+}
+
+.pd-key--wide {
+  min-width: 36px;
+  font-size: 15px;
+}
+
+.pd-key--space {
+  flex: 1;
+  max-width: 180px;
+  font-size: 15px;
+  color: #374151;
+}
+
+.pd-key--system {
+  background: #adb3bc;
+  box-shadow: 0 1px 0 #8b9098;
+  font-size: 15px;
+}
+
+.pd-key--return {
+  min-width: 88px;
+  font-size: 15px;
+  background: #8e8e93;
+  color: #fff;
+  box-shadow: 0 1px 0 #6b6b70;
+}

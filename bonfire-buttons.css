@@ -1,0 +1,66 @@
+/*
+ * Global secondary button: 44px min-height, 16px radius, 2px dark cypress stroke.
+ * Hover + active (pressed): solid dark cypress fill, white label.
+ */
+
+.bf-btn-secondary,
+.btn-auth-secondary,
+.pr-btn-outline,
+.pr-btn-secondary {
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 24px;
+  border: 2px solid var(--cypress-dark);
+  border-radius: var(--radius-ui);
+  background: transparent;
+  color: var(--cypress-dark);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button.bf-btn-secondary,
+button.btn-auth-secondary,
+button.pr-btn-outline,
+button.pr-btn-secondary {
+  margin: 0;
+  appearance: none;
+}
+
+.bf-btn-secondary:hover,
+.btn-auth-secondary:hover,
+.pr-btn-outline:hover,
+.pr-btn-secondary:hover,
+.bf-btn-secondary:active,
+.btn-auth-secondary:active,
+.pr-btn-outline:active,
+.pr-btn-secondary:active {
+  background: var(--cypress-dark);
+  color: var(--always-white);
+}
+
+.bf-btn-secondary:focus-visible,
+.btn-auth-secondary:focus-visible,
+.pr-btn-outline:focus-visible,
+.pr-btn-secondary:focus-visible {
+  outline: 2px solid var(--cypress);
+  outline-offset: 2px;
+}
+
+.bf-btn-secondary:disabled,
+.btn-auth-secondary:disabled,
+.pr-btn-outline:disabled,
+.pr-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}

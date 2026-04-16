@@ -1,0 +1,94 @@
+/**
+ * Bonfire — shared sheet / overlay tokens & patterns (mobile-first).
+ * Spec & behavior: .cursor/rules/bonfire-sheets.mdc
+ *
+ * Reference implementation: ask-ai-screen.css / ask-ai-screen.js (ai-sheet-*).
+ */
+
+:root {
+  /* Silk-like motion (see https://silkhq.com/) */
+  --bf-sheet-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --bf-sheet-duration: 0.45s;
+  --bf-sheet-backdrop-duration: 0.38s;
+  --bf-sheet-backdrop-bg: rgba(28, 25, 23, 0.45);
+  /* Above floating tab bar (community-screen.css .tabbar z-index: 100) */
+  --bf-sheet-z-layer: 120;
+  /* Match Figma sheet header corner radius (Headers / sheet variants) */
+  --bf-sheet-radius-top: 24px;
+}
+
+/* Optional structural hooks for new screens (extend in feature CSS) */
+
+.bf-sheet-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--bf-sheet-z-layer);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bf-sheet-layer.is-active {
+  pointer-events: auto;
+}
+
+.bf-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--bf-sheet-backdrop-bg);
+  opacity: 0;
+  transition: opacity var(--bf-sheet-backdrop-duration) var(--bf-sheet-ease);
+}
+
+.bf-sheet-layer.is-active > .bf-sheet-backdrop {
+  opacity: 1;
+}
+
+/* Bottom sheet — default; slides up, translateY(100%) → 0 */
+.bf-sheet--bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: min(88vh, 640px);
+  border-radius: var(--bf-sheet-radius-top) var(--bf-sheet-radius-top) 0 0;
+  transform: translate3d(0, 100%, 0);
+  transition: transform var(--bf-sheet-duration) var(--bf-sheet-ease);
+  will-change: transform;
+}
+
+.bf-sheet-layer.is-active .bf-sheet--bottom.is-open {
+  transform: translate3d(0, 0, 0);
+}
+
+.bf-sheet--bottom.bf-sheet--dragging {
+  transition: none !important;
+}
+
+/*
+ * Top-locked full panel — slides down from top (or use full-bleed + X-only close).
+ * Do NOT attach drag-to-dismiss JS for this variant.
+ */
+.bf-sheet--top-lock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  max-height: none;
+  border-radius: 0 0 var(--bf-sheet-radius-top) var(--bf-sheet-radius-top);
+  transform: translate3d(0, -100%, 0);
+  transition: transform var(--bf-sheet-duration) var(--bf-sheet-ease);
+  will-change: transform;
+}
+
+.bf-sheet-layer.is-active .bf-sheet--top-lock.is-open {
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-sheet-backdrop,
+  .bf-sheet--bottom,
+  .bf-sheet--top-lock {
+    transition-duration: 0.01ms !important;
+  }
+}

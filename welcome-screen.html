@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bonfire" />
+    <meta name="theme-color" content="#d4cec7" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script src="./bonfire-pwa-standalone.js"></script>
+    <meta name="view-transition" content="same-origin" />
+    <link rel="stylesheet" href="./bonfire-view-transitions.css" />
+    <script src="./bonfire-view-transition-types.js"></script>
+    <title>Bonfire — Welcome</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./auth-flow.css" />
+  </head>
+  <body>
+    <div class="device-preview">
+      <div class="device-frame">
+        <main class="screen screen--auth screen--welcome" style="display: flex; flex-direction: column">
+          <div
+            style="
+              flex: 1 1 auto;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              align-items: center;
+              padding: 0 20px;
+              min-height: 0;
+            "
+          >
+            <img
+              class="welcome-mark"
+              src="https://www.figma.com/api/mcp/asset/8d9ed824-198e-4f65-9ad8-42214a0d50ab"
+              alt=""
+              width="216"
+              height="216"
+            />
+            <h1 class="welcome-title">BONFIRE</h1>
+            <p class="welcome-tagline">
+              Connecting Neighbors,<br />
+              Elevating Communities
+            </p>
+          </div>
+          <div class="welcome-actions">
+            <a class="btn-auth-primary" href="./auth-get-started.html">Get Started</a>
+            <a class="btn-auth-secondary" href="./auth-login.html">Login</a>
+          </div>
+          <div class="welcome-home-indicator" aria-hidden="true"><span></span></div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

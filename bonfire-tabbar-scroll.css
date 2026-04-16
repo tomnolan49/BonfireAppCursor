@@ -1,0 +1,14 @@
+/**
+ * Facebook-style tab bar: hides while scrolling down, returns on scroll up.
+ * Driven by html.bf-tabbar-scroll-hidden (bonfire-tabbar-scroll.js).
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .tabbar {
+    transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  html.bf-tabbar-scroll-hidden .tabbar {
+    transform: translate3d(-50%, calc(100% + 20px), 0);
+  }
+}

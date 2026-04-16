@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bonfire" />
+    <meta name="theme-color" content="#d4cec7" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script src="./bonfire-pwa-standalone.js"></script>
+    <title>Bonfire - Dues & Assessments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./dues-assessments-screen.css" />
+    <script src="./dues-assessments-screen.js" defer></script>
+  </head>
+  <body>
+    <div class="device-preview">
+      <div class="device-frame">
+        <main class="screen screen--dues">
+          <header class="dues-header">
+            <a href="community-screen.html" class="dues-back dues-back--plain" aria-label="Back to Community">
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path
+                  d="M17.9868 21.883C18.2795 22.1759 18.2796 22.6507 17.9868 22.9435C17.694 23.2362 17.2191 23.2362 16.9263 22.9435L10.0132 16.0304L9.96143 15.9738C9.72121 15.6793 9.73878 15.2445 10.0132 14.9699L16.9263 8.05679C17.2192 7.76403 17.694 7.76398 17.9868 8.05679C18.2795 8.34966 18.2796 8.82448 17.9868 9.11734L11.604 15.5002L17.9868 21.883Z"
+                  fill="#1C1917"
+                />
+              </svg>
+            </a>
+            <h1>Dues &amp; Assessments</h1>
+            <span class="dues-header-spacer" aria-hidden="true"></span>
+          </header>
+
+          <div class="dues-scroll">
+            <section class="dues-summary">
+              <article class="dues-card">
+                <p class="dues-muted">Total Balance Due</p>
+                <p id="dues-total-balance" class="dues-balance">$123.00</p>
+                <p class="dues-muted">Due on Oct 1, 2025</p>
+              </article>
+            </section>
+
+            <section>
+              <h2 class="dues-section-title">Upcoming Charges</h2>
+              <div id="dues-list" class="dues-list"></div>
+            </section>
+
+            <section>
+              <h2 class="dues-section-title">Actions</h2>
+              <div class="dues-actions">
+                <button type="button" id="dues-one-time-btn" class="dues-btn-primary">Make One-Time Payment</button>
+                <button type="button" id="dues-autopay-btn" class="dues-btn-secondary">Setup Auto-Pay</button>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="dues-modal-layer" class="dues-layer" hidden>
+      <button type="button" id="dues-modal-backdrop" class="dues-backdrop" aria-label="Close"></button>
+      <section id="dues-modal" class="dues-modal" role="dialog" aria-modal="true" aria-labelledby="dues-modal-title">
+        <header class="dues-modal-head">
+          <button type="button" id="dues-modal-back" class="dues-back dues-back--plain" aria-label="Back">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path
+                d="M17.9868 21.883C18.2795 22.1759 18.2796 22.6507 17.9868 22.9435C17.694 23.2362 17.2191 23.2362 16.9263 22.9435L10.0132 16.0304L9.96143 15.9738C9.72121 15.6793 9.73878 15.2445 10.0132 14.9699L16.9263 8.05679C17.2192 7.76403 17.694 7.76398 17.9868 8.05679C18.2795 8.34966 18.2796 8.82448 17.9868 9.11734L11.604 15.5002L17.9868 21.883Z"
+                fill="#1C1917"
+              />
+            </svg>
+          </button>
+          <h2 id="dues-modal-title">One-Time Payment</h2>
+          <button type="button" id="dues-modal-close" class="dues-back dues-back--plain" aria-label="Close">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path
+                d="M21.8013 8.05881C22.0941 7.76605 22.5689 7.76605 22.8618 8.05881C23.1545 8.35169 23.1545 8.82653 22.8618 9.11935L16.521 15.4602L22.8618 21.801C23.1543 22.0939 23.1545 22.5688 22.8618 22.8615C22.569 23.154 22.0941 23.154 21.8013 22.8615L15.4604 16.5207L9.11963 22.8615C8.82674 23.1539 8.35183 23.1541 8.05908 22.8615C7.76635 22.5688 7.76666 22.0939 8.05908 21.801L14.3999 15.4602L8.05908 9.11935C7.76658 8.82653 7.76656 8.35162 8.05908 8.05881C8.35188 7.76601 8.82671 7.76621 9.11963 8.05881L15.4604 14.3996L21.8013 8.05881Z"
+                fill="#1C1917"
+              />
+            </svg>
+          </button>
+        </header>
+        <div class="dues-modal-scroll">
+          <div id="dues-payment-view">
+            <label class="dues-field">
+              <span>Payment Type</span>
+              <select id="dues-payment-type">
+                <option value="one-time">One-time payment - $123.00</option>
+                <option value="monthly">Monthly auto-pay - $123.00</option>
+                <option value="yearly">Yearly auto-pay - $1,475.00</option>
+              </select>
+            </label>
+            <label class="dues-field">
+              <span>Select Payment Method</span>
+              <select id="dues-payment-method">
+                <option value="checking">Checking account ****4564</option>
+                <option value="card">Credit card ****2319</option>
+                <option value="new-checking">Add new checking account</option>
+                <option value="new-card">Add new credit card</option>
+              </select>
+            </label>
+            <button type="button" id="dues-pay-submit" class="dues-btn-primary">Continue</button>
+          </div>
+          <div id="dues-confirm-view" hidden>
+            <div class="dues-confirm-card">
+              <p id="dues-confirm-copy" class="dues-confirm-copy">Confirm payment details</p>
+            </div>
+            <div class="dues-actions">
+              <button type="button" id="dues-confirm-pay" class="dues-btn-primary">Pay</button>
+              <button type="button" id="dues-cancel-pay" class="dues-btn-secondary">Cancel</button>
+            </div>
+          </div>
+          <div id="dues-result-view" hidden>
+            <div id="dues-result-card" class="dues-result-card dues-result-card--success">
+              <p id="dues-result-title" class="dues-result-title">Payment successful</p>
+              <p id="dues-result-sub" class="dues-result-sub">Your payment has been processed.</p>
+            </div>
+            <button type="button" id="dues-result-done" class="dues-btn-primary">Done</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+*.swp
+*.swo
+.idea/
+.vscode/
+*.code-workspace
+
+# Logs & env (if tooling is added later)
+*.log
+.env
+.env.*
+!.env.example
+
+# Dependencies (if Node is introduced)
+node_modules/
+
+# Nested projects tracked in their own repos
+BonfireAdminPortal/
+BonfireMarketingSite/

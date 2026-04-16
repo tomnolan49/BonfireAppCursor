@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bonfire" />
+    <meta name="theme-color" content="#d4cec7" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script src="./bonfire-pwa-standalone.js"></script>
+    <script src="./bonfire-tabbar-scroll.js" defer></script>
+    <title>Bonfire — Mills Farm Info</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./mills-farm-info-screen.css" />
+  </head>
+  <body>
+    <div class="device-preview">
+      <div class="device-frame">
+        <main class="screen screen--mfi">
+          <footer class="tabbar">
+            <nav class="tabbar-pill" aria-label="Main navigation">
+              <a href="newsfeed-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <use href="assets/bonfire-icons-sprite.svg#icon-newsfeed" />
+                  </svg>
+                </span>
+                <small>Newsfeed</small>
+              </a>
+              <a href="recos-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <use href="assets/bonfire-icons-sprite.svg#icon-recos" />
+                  </svg>
+                </span>
+                <small>Recos</small>
+              </a>
+              <a href="community-screen.html" class="tab active" aria-current="page">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <use href="assets/bonfire-icons-sprite.svg#icon-community" />
+                  </svg>
+                </span>
+                <small>Community</small>
+              </a>
+              <a href="ask-ai-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <use href="assets/bonfire-icons-sprite.svg#icon-ask-ai" />
+                  </svg>
+                </span>
+                <small>Ask AI</small>
+              </a>
+              <a href="profile-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <use href="assets/bonfire-icons-sprite.svg#icon-profile" />
+                  </svg>
+                </span>
+                <small>Profile</small>
+              </a>
+            </nav>
+          </footer>
+
+          <header class="mfi-header">
+            <a href="community-screen.html" class="mfi-back mfi-back--plain" aria-label="Back to Community">
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path
+                  d="M17.9868 21.883C18.2795 22.1759 18.2796 22.6507 17.9868 22.9435C17.694 23.2362 17.2191 23.2362 16.9263 22.9435L10.0132 16.0304L9.96143 15.9738C9.72121 15.6793 9.73878 15.2445 10.0132 14.9699L16.9263 8.05679C17.2192 7.76403 17.694 7.76398 17.9868 8.05679C18.2795 8.34966 18.2796 8.82448 17.9868 9.11734L11.604 15.5002L17.9868 21.883Z"
+                  fill="#1C1917"
+                />
+              </svg>
+            </a>
+            <h1>Mills Farm Info</h1>
+            <span class="mfi-spacer" aria-hidden="true"></span>
+          </header>
+
+          <div class="mfi-scroll">
+            <section class="mfi-hero" aria-labelledby="mfi-hero-heading">
+              <p class="mfi-hero__kicker">Homeowners association</p>
+              <h2 id="mfi-hero-heading">Mills Farm HOA</h2>
+              <p>
+                Mills Farm is a residential community governed by covenants, conditions, and restrictions (CC&amp;Rs) and
+                bylaws adopted to protect property values, maintain common areas, and support a safe, welcoming
+                neighborhood.
+              </p>
+            </section>
+
+            <section class="mfi-section" aria-labelledby="mfi-at-a-glance">
+              <h3 id="mfi-at-a-glance" class="mfi-section-title">At a glance</h3>
+              <div class="mfi-card">
+                <ul class="mfi-list">
+                  <li><strong>Fiscal year:</strong> January 1 – December 31</li>
+                  <li><strong>Annual meeting:</strong> Typically held each March (notice mailed 30 days prior)</li>
+                  <li><strong>Management:</strong> Horizon Community Management</li>
+                  <li><strong>Emergencies (gates, lights, water):</strong> Use the 24-hour community hotline on your welcome packet</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="mfi-section" aria-labelledby="mfi-board-heading">
+              <h3 id="mfi-board-heading" class="mfi-section-title">Board of directors</h3>
+              <div class="mfi-card">
+                <ul class="mfi-board">
+                  <li>
+                    <span class="mfi-member-name">Sarah Chen</span>
+                    <span class="mfi-member-role">President</span>
+                  </li>
+                  <li>
+                    <span class="mfi-member-name">Marcus Webb</span>
+                    <span class="mfi-member-role">Vice president</span>
+                  </li>
+                  <li>
+                    <span class="mfi-member-name">Elena Ruiz</span>
+                    <span class="mfi-member-role">Treasurer</span>
+                  </li>
+                  <li>
+                    <span class="mfi-member-name">James Okonkwo</span>
+                    <span class="mfi-member-role">Secretary</span>
+                  </li>
+                  <li>
+                    <span class="mfi-member-name">Priya Nair</span>
+                    <span class="mfi-member-role">Director at large</span>
+                  </li>
+                </ul>
+                <p class="mfi-note">Board terms and election procedures are described in the association bylaws. Contact management to reach the board or submit a written request.</p>
+              </div>
+            </section>
+
+            <section class="mfi-section" aria-labelledby="mfi-contact-heading">
+              <h3 id="mfi-contact-heading" class="mfi-section-title">Contact &amp; office</h3>
+              <div class="mfi-card">
+                <dl class="mfi-dl">
+                  <div class="mfi-dl-row">
+                    <dt>Management company</dt>
+                    <dd>Horizon Community Management</dd>
+                  </div>
+                  <div class="mfi-dl-row">
+                    <dt>Phone</dt>
+                    <dd>(555) 014-2200</dd>
+                  </div>
+                  <div class="mfi-dl-row">
+                    <dt>Email</dt>
+                    <dd>millsfarm@horizoncm.example</dd>
+                  </div>
+                  <div class="mfi-dl-row">
+                    <dt>Mailing address</dt>
+                    <dd>Mills Farm HOA<br />c/o Horizon Community Management<br />PO Box 1840, Austin, TX 78767</dd>
+                  </div>
+                  <div class="mfi-dl-row">
+                    <dt>Office hours</dt>
+                    <dd>Monday – Friday, 9:00 a.m. – 5:00 p.m. (CT)<br />Closed weekends and observed holidays</dd>
+                  </div>
+                </dl>
+              </div>
+            </section>
+
+            <section class="mfi-section" aria-labelledby="mfi-docs-heading">
+              <h3 id="mfi-docs-heading" class="mfi-section-title">Documents &amp; requests</h3>
+              <div class="mfi-card">
+                <p>
+                  Official records—including CC&amp;Rs, bylaws, architectural guidelines, meeting minutes, and insurance
+                  certificates—are available through management or the FileHub section of this app when published for
+                  homeowners.
+                </p>
+                <p>
+                  For resale certificates, payment history letters, or violation inquiries, submit a request to management
+                  with your property address and preferred callback number.
+                </p>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

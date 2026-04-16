@@ -1,0 +1,251 @@
+@import "./community-screen.css";
+@import "./bonfire-sheets.css";
+
+/* Match Amenities: only inner column scrolls; header stays fixed */
+.device-frame .screen.screen--events {
+  padding-bottom: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.screen--events {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+.evt-header {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 30px 1fr 30px;
+  align-items: center;
+  min-height: 62px;
+  padding: var(--app-header-pad-top) 16px var(--bf-header-pad-y-main);
+  margin-bottom: var(--bf-header-stack-gap);
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg-base) 90%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .evt-header {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--bg-base);
+  }
+}
+
+.evt-header h1 {
+  margin: 0;
+  text-align: left;
+  font-size: var(--bf-header-title-main-size);
+  line-height: var(--bf-header-title-main-lh);
+  font-weight: var(--bf-header-title-main-weight);
+  letter-spacing: 0;
+}
+
+/* Bottom sheet title — matches other Bonfire sheets (19px semibold), not main app bar */
+.evt-sheet-head h2 {
+  margin: 0;
+  font-size: var(--bf-header-title-sheet-size);
+  line-height: var(--bf-header-title-sheet-lh);
+  font-weight: var(--bf-header-title-sheet-weight);
+  letter-spacing: 0;
+}
+
+.evt-back {
+  color: var(--text-primary);
+}
+
+.evt-back--plain {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.evt-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 16px 16px;
+  padding-bottom: calc(16px + var(--tabbar-stack));
+  scroll-padding-bottom: var(--tabbar-stack);
+}
+
+.evt-hero {
+  border-radius: var(--radius-ui);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cypress) 20%, #fff) 0%, #fff 100%);
+  border: 1px solid color-mix(in srgb, var(--cypress) 20%, var(--light-gray));
+  padding: 14px 14px 12px;
+  margin-bottom: 16px;
+}
+
+.evt-hero__kicker {
+  margin: 0 0 4px;
+  color: var(--cypress-dark);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.evt-hero h2 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.evt-section-title {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.evt-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.evt-card {
+  border-radius: var(--radius-ui);
+  border: 1px solid var(--light-gray);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  padding: 12px;
+}
+
+.evt-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.evt-card h4 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.evt-card__meta {
+  margin: 3px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.evt-chip {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cypress) 14%, #fff);
+  color: var(--cypress-dark);
+  font-size: 12px;
+  padding: 4px 8px;
+  font-weight: 600;
+}
+
+.evt-card__copy {
+  margin: 10px 0 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.evt-card__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.evt-btn-primary,
+.evt-btn-secondary {
+  min-height: 44px;
+  border-radius: var(--radius-ui);
+  padding: 0 14px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.evt-btn-primary {
+  border: 0;
+  background: var(--cypress-dark);
+  color: var(--always-white);
+}
+
+.evt-btn-secondary {
+  border: 2px solid var(--cypress-dark);
+  background: transparent;
+  color: var(--cypress-dark);
+}
+
+.evt-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--bf-sheet-z-layer);
+}
+
+.evt-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--surface);
+  border-radius: 24px 24px 0 0;
+  max-height: calc(100dvh - 64px);
+  transform: translate3d(0, 100%, 0);
+  transition: transform var(--bf-sheet-duration) var(--bf-sheet-ease);
+  display: flex;
+  flex-direction: column;
+}
+
+.evt-sheet.is-open {
+  transform: translate3d(0, 0, 0);
+}
+
+.evt-sheet-handle {
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: #dad2cb;
+  margin: 10px auto 8px;
+}
+
+.evt-sheet-head {
+  display: grid;
+  grid-template-columns: 30px 1fr 30px;
+  align-items: center;
+  padding: 0 16px 8px;
+}
+
+.evt-sheet-scroll {
+  overflow-y: auto;
+  padding: 2px 16px 8px;
+}
+
+.evt-detail-meta {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.evt-detail-copy {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.evt-footer {
+  padding: 10px 16px 14px;
+}
+
+.evt-footer .evt-btn-primary {
+  width: 100%;
+}

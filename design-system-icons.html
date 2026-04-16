@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bonfire — Icons (Design System)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./design-system-icons.css" />
+  </head>
+  <body>
+    <main class="ds-shell">
+      <header class="ds-header">
+        <h1>Icons</h1>
+        <p>
+          Stroke icons use a 1.5px stroke at the design size (24×24). Each <code>&lt;symbol&gt;</code> sets
+          stroke/fill in markup so <code>&lt;use&gt;</code> renders correctly. Sprite source:
+          <code>assets/bonfire-icons-sprite.svg</code> (aligned with Figma
+          <em>Icons</em>, node <code>5:11780</code>). Also see
+          <a href="./community-screen.html">Community screen</a> for inline usage.
+        </p>
+      </header>
+
+      <div class="ds-toolbar">
+        <input
+          id="ds-filter"
+          class="ds-filter"
+          type="search"
+          placeholder="Filter by id…"
+          autocomplete="off"
+          aria-label="Filter icons"
+        />
+        <span id="ds-count" class="ds-meta" aria-live="polite"></span>
+      </div>
+
+      <p id="ds-msg" class="ds-msg" hidden></p>
+
+      <div id="icon-grid" class="ds-grid" aria-label="Icon grid"></div>
+    </main>
+
+    <script src="./design-system-icons.js" defer></script>
+  </body>
+</html>
