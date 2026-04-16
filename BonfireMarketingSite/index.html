@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bonfire</title>
+  <meta content="Bonfire — The AI app to manage your community. Bringing neighbors together and simplifying life for board members and managers." name="description">
+  <meta content="Bonfire — The AI Community Management App" property="og:title">
+  <meta content="The first and only AI-powered, resident-centered community management app. Bringing neighbors together and simplifying life for board members and managers." property="og:description">
+  <meta content="Bonfire — The AI Community Management App" property="twitter:title">
+  <meta content="The first and only AI-powered, resident-centered community management app. Bringing neighbors together and simplifying life for board members and managers." property="twitter:description">
+  <meta property="og:type" content="website">
+  <meta content="summary_large_image" name="twitter:card">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <link href="css/normalize.css" rel="stylesheet" type="text/css">
+  <link href="css/webflow.css" rel="stylesheet" type="text/css">
+  <link href="css/bonfirestaging-6602aadeed5092650e672270.webflow.css" rel="stylesheet" type="text/css">
+  <!-- Shared app/marketing tokens (Figtree, cypress, surfaces). Use var(--ds-*) in custom CSS; Webflow bundle unchanged. -->
+  <link href="css/bonfire-figma-tokens.css" rel="stylesheet" type="text/css">
+  <style>
+  .hero_heading { font-size: clamp(2.8rem, 5vw, 4.6rem); }
+
+  /* Why section — remove the 300vh scroll-stack height and sticky viewport sizing */
+  .why_layout { min-height: unset; }
+  .why_header  { height: auto; position: static; padding-bottom: var(--_spacing---section-space--main, 4rem); }
+  .why_img_wrap { margin-top: 0; }
+
+  /* Stagger the two background illustrations: Visual-1 (left) sits higher, Visual-2 (right) sits lower */
+  .why_wrap { background-position: 100% 70%, 0% 20%; }
+
+  /* Cap the form modal height so it doesn't leave an empty gap on tall viewports */
+  .modal_content.u-theme-brand { max-height: 780px; }
+
+  /* Replace Webflow's default blue (#3898ec) with cypress green everywhere */
+  input[type="radio"],
+  input[type="checkbox"] {
+    accent-color: #027471;
+  }
+  .w-form-formradioinput--inputType-custom.w--redirected-checked {
+    border-color: #027471;
+  }
+  .w-form-formradioinput--inputType-custom.w--redirected-focus {
+    box-shadow: 0 0 3px 1px #027471;
+  }
+  .w-input:focus,
+  .w-select:focus {
+    border-color: #027471;
+  }
+  .w-button {
+    background-color: #027471;
+  }
+
+  /* Keep <picture> wrappers transparent to the CSS grid so <img> children
+     retain their original grid placement and sizing rules */
+  .hero_content picture { display: contents; }
+
+  /* Hero entrance animation */
+  @keyframes bf-fade-up {
+    from { opacity: 0; transform: translateY(36px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero_heading,
+  .hero_content > .c-text,
+  .hero_content > .button_main_wrap,
+  .hero_img,
+  .hero_svg.is-1,
+  .hero_svg.is-2,
+  .hero_svg.is-3 {
+    opacity: 0;
+    animation: bf-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .hero_heading                    { animation-delay: 0.1s; }
+  .hero_content > .c-text          { animation-delay: 0.25s; }
+  .hero_content > .button_main_wrap{ animation-delay: 0.4s; }
+  .hero_img                        { animation-delay: 0.35s; }
+  .hero_svg.is-1                   { animation-delay: 0.6s; }
+  .hero_svg.is-2                   { animation-delay: 0.75s; }
+  .hero_svg.is-3                   { animation-delay: 0.9s; }
+
+  /* Continuous float — each card has its own path and duration */
+  @keyframes bf-float-1 {
+    0%   { transform: translate(0px,   0px);  }
+    18%  { transform: translate(1.5px, -3px);  }
+    35%  { transform: translate(-1px,  -2px);  }
+    52%  { transform: translate(2px,   -4px);  }
+    70%  { transform: translate(-1.5px,-2.5px);}
+    85%  { transform: translate(1px,   -1px);  }
+    100% { transform: translate(0px,    0px);  }
+  }
+  @keyframes bf-float-2 {
+    0%   { transform: translate(0px,    0px);  }
+    22%  { transform: translate(-2px,  -2.5px);}
+    40%  { transform: translate(1.5px, -4px);  }
+    58%  { transform: translate(-1px,  -1.5px);}
+    75%  { transform: translate(2px,   -3.5px);}
+    90%  { transform: translate(-0.5px,-1px);  }
+    100% { transform: translate(0px,    0px);  }
+  }
+  @keyframes bf-float-3 {
+    0%   { transform: translate(0px,    0px);  }
+    15%  { transform: translate(-1.5px,-3.5px);}
+    33%  { transform: translate(2px,   -2px);  }
+    55%  { transform: translate(-2px,  -4px);  }
+    72%  { transform: translate(1px,   -1.5px);}
+    88%  { transform: translate(-1px,  -2.5px);}
+    100% { transform: translate(0px,    0px);  }
+  }
+  .hero_svg.is-1 { animation: bf-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards, bf-float-1 5.2s ease-in-out 1.35s infinite; }
+  .hero_svg.is-2 { animation: bf-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards, bf-float-2 4.1s ease-in-out 1.5s infinite; }
+  .hero_svg.is-3 { animation: bf-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards, bf-float-3 6.3s ease-in-out 1.8s infinite; }
+
+  /* Scroll-reveal */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  [data-reveal].bf-revealed {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal], .hero_heading, .hero_content > .c-text,
+    .hero_content > .button_main_wrap, .hero_img,
+    .hero_svg.is-1, .hero_svg.is-2, .hero_svg.is-3 {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+  </style>
+  <link href="images/favicon.png" rel="shortcut icon" type="image/x-icon">
+  <link href="images/webclip.png" rel="apple-touch-icon">
+</head>
+<body>
+  <div class="page_wrap">
+    <div class="u-position-fixed">
+      <div class="w-embed">
+        <style>
+:root {
+  --grid-breakout: [full-start] minmax(0, 1fr) [content-start] repeat(var(--site--column-count), minmax(0, var(--site--column-width))) [content-end] minmax(0, 1fr) [full-end];
+  --grid-breakout-single: [full-start] minmax(0, 1fr) [content-start] minmax(0, calc(100% - var(--site--margin) * 2)) [content-end] minmax(0, 1fr) [full-end];
+}
+::before, ::after {
+	box-sizing: border-box;
+}
+.w-embed:before, .w-embed:after,
+.w-richtext:before, .w-richtext:after {
+	content: unset;
+}
+html {
+	background-color: var(--_theme---background);
+}
+button {
+	background-color: unset;
+	padding: unset;
+	text-align: inherit;
+}
+button:not(:disabled) {
+	cursor: pointer;
+}
+video {
+	width: 100%;
+	object-fit: cover;
+}
+/* remove padding of empty element */
+.wf-empty {
+	padding: 0;
+}
+svg {
+	max-width: 100%;
+}
+@media (prefers-color-scheme: light) {
+	option { color: black; }
+}
+img::selection {
+	background: transparent;
+}
+/* Typography */
+body {
+	text-transform: var(--_text-style---text-transform);
+	font-smoothing: antialiased;
+	-webkit-font-smoothing: antialiased;
+}
+/* Clear Defaults */
+a:not([class]) {
+	text-decoration: underline;
+}
+h1,h2,h3,h4,h5,h6,p,blockquote,label {
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+	text-wrap: inherit;
+	margin-top: 0;
+	margin-bottom: 0;
+}
+select:has(option[value=""]:checked) {
+	color: color-mix(in lab, currentcolor 60%, transparent)
+}
+/* Selection Color */
+::selection {
+	background-color: var(--_theme---selection--background);
+	color: var(--_theme---selection--text);
+}
+/* Margin Trim */
+:is(.u-margin-trim,.u-rich-text) > :not(:not(.w-condition-invisible,.u-cover-absolute,.u-ignore-trim) ~ :not(.w-condition-invisible,.u-cover-absolute,.u-ignore-trim)),
+:is(.u-margin-trim,.u-rich-text) > :not(:not(.w-condition-invisible,.u-cover-absolute,.u-ignore-trim) ~ :not(.w-condition-invisible,.u-cover-absolute,.u-ignore-trim)).u-display-contents > :first-child {
+	margin-top: 0;
+}
+:is(.u-margin-trim,.u-rich-text) > :not(:has(~ :not(.w-condition-invisible,.u-cover-absolute,.u-ignore-trim))),
+:is(.u-margin-trim,.u-rich-text) > :not(:has(~ :not(.w-condition-invisible,.u-cover-absolute,.u-ignore-trim))).u-display-contents > :last-child {
+	margin-bottom: 0;
+}
+/* Rich Text Links */
+.w-richtext a {
+	position: relative;
+	z-index: 4;
+}
+/* Line Clamp */
+.u-line-clamp-1, .u-line-clamp-2, .u-line-clamp-3, .u-line-clamp-4 {
+	-webkit-line-clamp: 1;
+	-webkit-box-orient: vertical;
+}
+.u-line-clamp-2 { -webkit-line-clamp: 2; }
+.u-line-clamp-3 { -webkit-line-clamp: 3; }
+.u-line-clamp-4 { -webkit-line-clamp: 4; }
+/* Child Contain */
+.u-child-contain > * {
+	width: 100%;
+	max-width: inherit !important;
+  margin-inline: 0 !important;
+	margin-top: 0 !important;
+}
+/* Hide */
+.u-hide-if-empty:empty,
+.u-hide-if-empty:not(:has(> :not(.w-condition-invisible))),
+.u-hide-if-empty-cms:not(:has(.w-dyn-item)),
+.u-embed-js,
+.u-embed-css {
+	display: none !important;
+}
+/* Focus State */
+a, button, :where([tabindex]), [data-outline], input {
+	outline-offset: var(--focus--offset-outer);
+}
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+input:focus-visible {
+	outline-color: var(--_theme---text);
+	outline-width: var(--focus--width);
+	outline-style: solid;
+}
+/* Disabled */
+[data-button]:has(button:disabled) {
+	opacity: 0.5;
+  pointer-events: none;
+}
+/* Global / Clickable Component */
+.wf-design-mode .clickable_wrap {
+	z-index: 0;
+}
+.clickable_wrap a[href="#"] {
+	display: none;
+}
+.clickable_wrap a[href="#"] ~ button {
+	display: block;
+}
+/* Responsive Above */
+@container threshold-large (width >= 62em) {
+	.u-order-unset-above { order: unset !important; }
+	.u-all-unset-above { all: unset !important; }
+	.u-grid-below { display: flex !important; }
+}
+@container threshold-medium (width >= 48em) {
+	.u-order-unset-above { order: unset !important; }
+	.u-all-unset-above { all: unset !important; }
+	.u-grid-below { display: flex !important; }
+}
+@container threshold-small (width >= 30em) {
+	.u-order-unset-above { order: unset !important; }
+	.u-all-unset-above { all: unset !important; }
+	.u-grid-below { display: flex !important; }
+}
+/* Responsive Below */
+@container threshold-large (width < 62em) {
+	.u-order-unset-below { order: unset !important; }
+	.u-all-unset-below { all: unset !important; }
+	.u-grid-above { display: flex !important; }
+}
+@container threshold-medium (width < 48em) {
+	.u-order-unset-below { order: unset !important; }
+	.u-all-unset-below { all: unset !important; }
+	.u-grid-above { display: flex !important; }
+}
+@container threshold-small (width < 30em) {
+	.u-order-unset-below { order: unset !important; }
+	.u-all-unset-below { all: unset !important; }
+	.u-grid-above { display: flex !important; }
+}
+/* State Manager */
+[data-state] { --_state---true: 1; --_state---false: 0; }
+.is-active,
+[data-state~="checked"]:is(:checked, :has(:checked)),
+[data-state~="current"]:is(.w--current, :has(.w--current)),
+[data-state~="open"]:is(.w--open, :has(.w--open)),
+[data-state~="pressed"]:is([aria-pressed="true"], :has([aria-pressed="true"])),
+[data-state~="expanded"]:is([aria-expanded="true"], :has([aria-expanded="true"])),
+[data-state~="external"]:is([target="_blank"], :has([target="_blank"])) { 
+	--_state---true: 0; --_state---false: 1;
+}
+.wf-design-mode [data-trigger~="preview"],
+[data-trigger~="focus"]:is(:focus-visible, :has(:focus-visible)),
+[data-trigger~="group"]:has([data-trigger~="focus-other"]:focus-visible, [data-trigger~="focus-other"] :focus-visible)
+  [data-trigger~="focus-other"]:not(:focus-visible, :has(:focus-visible)) {
+	--_trigger---on: 0; --_trigger---off: 1;
+}
+@media (hover: hover) {
+	[data-trigger~="hover"]:hover,
+  [data-trigger~="hover-if-clickable"]:has(.clickable_wrap:not(.w-condition-invisible)):hover,
+	[data-trigger~="group"]:has([data-trigger~="hover-other"]:hover) [data-trigger~="hover-other"]:not(:hover) { 
+		--_trigger---on: 0; --_trigger---off: 1;
+	}
+	[data-trigger~="hover-other"]:hover { --_trigger---on: 1 !important; --_trigger---off: 0 !important; }
+}
+@media (hover: none) {
+  [data-trigger~="mobile"] { --_trigger---on: 0; --_trigger---off: 1; }
+}
+</style>
+      </div>
+    </div>
+    <div class="guide_wrap">
+      <div class="w-embed">
+        <style>
+html.wf-design-mode .guide_wrap {
+	display: block;
+}
+.guide_layout {
+	counter-reset: gridguides;
+}
+.guide_layout > div::before {
+  counter-increment: gridguides;
+  content: counter(gridguides);
+}
+</style>
+      </div>
+      <div data-padding-bottom="none" data-padding-top="none" class="guide_contain u-container">
+        <div class="guide_layout">
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+          <div class="guide_column"></div>
+        </div>
+      </div>
+    </div>
+    <div data-wf--nav--nav-position="default" class="nav_component">
+      <div class="u-embed-css w-embed">
+        <style>
+body:has(.nav_component .w-nav-button.w--open):not(:has(.nav_desktop_wrap:not(.w-condition-invisible))) { overflow: hidden; }
+/* on smaller screens */
+@media (width < 65em) {
+	/* disable scroll when mobile menu is open */
+	body:has(.nav_component .w-nav-button.w--open) { overflow: hidden; }
+}
+/* on larger screens */
+@container (min-width: 65em) {
+	/* show desktop nav & dropdown backdrop */
+	.nav_desktop_wrap, .nav_dropdown_backdrop { display: block; }
+	/* hide mobile nav & mobile menu backdrop */
+	.nav_desktop_wrap:not(.w-condition-invisible) ~ .nav_mobile_wrap, .nav_desktop_wrap:not(.w-condition-invisible) ~ .nav_menu_backdrop { display: none; }
+}
+/* reveal mobile menu backdrop on menu open */
+.nav_menu_backdrop {
+	transition: opacity var(--nav--menu-close-duration);
+}
+.nav_component:has(.w-nav-button.w--open) .nav_menu_backdrop {
+	opacity: 1;
+}
+/* menu animations */
+@keyframes menuOpen {
+ from { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+ to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+@keyframes menuClose {
+ from { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+ to { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+}
+/* menu open */
+.nav_component:has(.w-nav-button.w--open) .w-nav-menu {
+	animation: menuOpen var(--nav--menu-open-duration) ease-in-out forwards;
+}
+.nav_component:has(.w-nav-button.w--open) .nav_button_menu {
+	display: none;
+}
+.nav_component:has(.w-nav-button.w--open) .nav_button_menu_close {
+	display: block;
+}
+/* menu close */
+.nav_component:has(.w-nav-button:not(.w--open)) .w-nav-menu {
+	animation: menuClose var(--nav--menu-close-duration) ease-in-out forwards;  
+}
+.nav_component:has(.w-nav-button:not(.w--open)) .nav_button_menu {
+	display: block;  
+}
+.nav_component:has(.w-nav-button:not(.w--open)) .nav_button_menu_close {
+	display: none;  
+}
+/* position overflow to top of screen */
+.nav_component .w-nav-overlay {
+ top: 0;
+ min-height: 100vh;
+}
+.wf-design-mode .nav_mobile_menu_wrap {
+	width: 100%;
+}
+</style>
+      </div>
+      <header class="nav_desktop_wrap">
+        <div class="nav_desktop_contain u-container">
+          <div class="nav_desktop_layout">
+            <a aria-label="Home Page" href="index.html" aria-current="page" class="nav_desktop_logo w-inline-block w--current">
+              <div style="" class="u-max-width-full"><img src="images/Bonfire-Logo.svg" loading="lazy" alt="" class="u-svg"></div>
+            </a>
+            <nav aria-label="Main" data-wf--menu--variant="desktop" class="nav_links_component w-variant-23049969-09ac-2789-520b-3c6ae895bbc6">
+              <ul data-trigger="group" role="list" class="nav_links_wrap w-variant-23049969-09ac-2789-520b-3c6ae895bbc6 w-list-unstyled">
+                <li class="nav_links_item">
+                  <a data-trigger="hover-other focus-other" href="#features" class="nav_links_link w-variant-23049969-09ac-2789-520b-3c6ae895bbc6 w-inline-block">
+                    <div class="nav_links_text">Features</div>
+                  </a>
+                </li>
+                <li class="nav_links_item">
+                  <a data-trigger="hover-other focus-other" href="#how-to-start" class="nav_links_link w-variant-23049969-09ac-2789-520b-3c6ae895bbc6 w-inline-block">
+                    <div class="nav_links_text">How to Start</div>
+                  </a>
+                </li>
+                <li class="nav_links_item">
+                  <a data-trigger="hover-other focus-other" href="#about-us" class="nav_links_link w-variant-23049969-09ac-2789-520b-3c6ae895bbc6 w-inline-block">
+                    <div class="nav_links_text">About Us</div>
+                  </a>
+                </li>
+              </ul>
+              <ul role="list" class="nav_actions_wrap w-variant-23049969-09ac-2789-520b-3c6ae895bbc6 w-list-unstyled">
+                <li class="nav_buttons_item">
+                  <div data-wf--button-main--style="primary" data-modal-trigger="modal-form" class="button_main_wrap u-weight-bold" data-button=" " data-trigger="hover focus">
+                    <div class="clickable_wrap u-cover-absolute">
+                      <a target="" href="#" class="clickable_link w-inline-block"><span class="clickable_text u-sr-only">Request Access</span></a><button type="button" class="clickable_btn"><span class="clickable_text u-sr-only">Request Access</span></button>
+                    </div>
+                    <div class="button_main_element">
+                      <div class="button_main_icon u-hide-if-empty"></div>
+                      <div aria-hidden="true" class="button_main_text u-text-style-main u-weight-semi-bold">Request Access</div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </header>
+      <div data-animation="default" data-collapse="all" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="nav_mobile_wrap w-nav">
+        <div class="nav_mobile_contain">
+          <div class="nav_mobile_layout">
+            <a aria-label="Home Page" href="index.html" aria-current="page" class="nav_mobile_logo w-inline-block w--current">
+              <div style="" class="u-max-width-full"><img src="images/Bonfire-Logo.svg" loading="lazy" alt="" class="u-svg"></div>
+            </a>
+            <nav role="navigation" class="nav_mobile_menu_wrap w-nav-menu">
+              <div data-lenis-prevent="" class="nav_mobile_menu_scroll">
+                <nav aria-label="Main" data-wf--menu--variant="mobile" class="nav_links_component">
+                  <ul data-trigger="group" role="list" class="nav_links_wrap w-list-unstyled">
+                    <li class="nav_links_item">
+                      <a data-trigger="hover-other focus-other" href="#features" class="nav_links_link w-inline-block">
+                        <div class="nav_links_text">Features</div>
+                      </a>
+                    </li>
+                    <li class="nav_links_item">
+                      <a data-trigger="hover-other focus-other" href="#how-to-start" class="nav_links_link w-inline-block">
+                        <div class="nav_links_text">How to Start</div>
+                      </a>
+                    </li>
+                    <li class="nav_links_item">
+                      <a data-trigger="hover-other focus-other" href="#about-us" class="nav_links_link w-inline-block">
+                        <div class="nav_links_text">About Us</div>
+                      </a>
+                    </li>
+                  </ul>
+                  <ul role="list" class="nav_actions_wrap w-list-unstyled">
+                    <li class="nav_buttons_item">
+                      <div data-wf--button-main--style="primary" data-modal-trigger="modal-form" class="button_main_wrap u-weight-bold" data-button=" " data-trigger="hover focus">
+                        <div class="clickable_wrap u-cover-absolute">
+                          <a target="" href="#" class="clickable_link w-inline-block"><span class="clickable_text u-sr-only">Request Access</span></a><button type="button" class="clickable_btn"><span class="clickable_text u-sr-only">Request Access</span></button>
+                        </div>
+                        <div class="button_main_element">
+                          <div class="button_main_icon u-hide-if-empty"></div>
+                          <div aria-hidden="true" class="button_main_text u-text-style-main u-weight-semi-bold">Request Access</div>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </nav>
+            <div data-state="open" class="nav_button_wrap w-nav-button"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewbox="0 0 20 14" fill="none" class="nav_button_menu u-svg">
+                <path d="M4.5 7H15.5M1.75 1.5H18.25M7.25 12.5H12.75" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewbox="0 0 14 14" fill="none" class="nav_button_menu_close u-svg">
+                <path d="M11.9167 0.916504C12.2388 0.594451 12.7606 0.594709 13.0828 0.916504C13.4049 1.23869 13.4049 1.76034 13.0828 2.08252L8.16577 6.99951L13.0828 11.9165C13.4049 12.2387 13.4049 12.7603 13.0828 13.0825C12.7606 13.4047 12.2389 13.4047 11.9167 13.0825L6.99976 8.16553L2.08276 13.0825C1.76058 13.4047 1.23892 13.4047 0.916748 13.0825C0.594961 12.7603 0.594718 12.2386 0.916748 11.9165L5.83374 6.99951L0.916748 2.08252C0.594961 1.76031 0.594719 1.23856 0.916748 0.916504C1.2388 0.594451 1.76055 0.594709 2.08276 0.916504L6.99976 5.8335L11.9167 0.916504Z" fill="currentColor"></path>
+              </svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav_menu_backdrop"></div>
+    </div>
+    <dialog data-wf--modal--size="small" data-modal-target="modal-form" data-show-in-designer="false" class="modal_dialog">
+      <div class="u-embed-css w-embed">
+        <style>
+.modal_dialog::backdrop { opacity: 0; }
+.wf-design-mode [data-show-in-designer="true"] {
+	display: block;
+}
+.button_main_wrap.swiper-button-disabled {display: none;}
+.form_element:not(:has(.form_slider_slide:nth-child(2).swiper-slide-active))
+  .form_slider_btn {
+  display: none;
+}
+.modal_close *:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.form_success_wrap {
+  display: none;
+  padding: 1rem 0 2rem;
+  border: none;
+}
+.form_success_card {
+  background: #fff;
+  border-radius: 1.25rem;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.form_success_icon {
+  width: 64px;
+  height: 64px;
+  color: var(--swatch--brand-grass-green, #3d8c40);
+}
+.form_success_icon svg {
+  width: 100%;
+  height: 100%;
+}
+.form_success_heading {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111;
+}
+.form_success_text {
+  margin: 0;
+  font-size: 1rem;
+  color: #555;
+  max-width: 28ch;
+  line-height: 1.6;
+}
+</style>
+      </div>
+      <div class="modal_inner">
+        <div data-modal-close="" class="modal_backdrop"></div>
+        <div class="modal_content u-theme-brand">
+          <div data-lenis-prevent=" " data-modal-scroll="" class="modal_scroll">
+            <div class="modal_close">
+              <div data-wf--button-close--style="primary" data-modal-close=" " class="button_close_wrap" autofocus=" " data-button=" " data-trigger="hover focus">
+                <div class="button_close_element">
+                  <div aria-hidden="true" class="button_close_icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewbox="0 0 14 14" fill="currentcolor" aria-hidden="true" class="u-svg">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M11.917 0.916858C12.239 0.594805 12.7608 0.595064 13.083 0.916858C13.4052 1.23904 13.4052 1.76069 13.083 2.08287L8.16599 6.99987L13.083 11.9169C13.4052 12.239 13.4052 12.7607 13.083 13.0829C12.7608 13.405 12.2391 13.405 11.917 13.0829L6.99998 8.16588L2.08298 13.0829C1.7608 13.405 1.23914 13.405 0.916969 13.0829C0.595181 12.7607 0.594938 12.2389 0.916969 11.9169L5.83396 6.99987L0.916969 2.08287C0.595182 1.76067 0.594939 1.23891 0.916969 0.916858C1.23902 0.594805 1.76077 0.595063 2.08298 0.916858L6.99998 5.83385L11.917 0.916858Z" fill="currentColor"></path>
+                    </svg></div>
+                </div>
+                <div class="clickable_wrap u-cover-absolute">
+                  <a target="" href="#" class="clickable_link w-inline-block"><span class="clickable_text u-sr-only">Close</span></a><button type="button" class="clickable_btn"><span class="clickable_text u-sr-only">Close</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="form_wrap">
+              <div class="form_wrap w-form">
+                <form id="wf-form-Contact-Form" name="wf-form-Contact-Form" data-name="Contact Form" method="post" action="https://api.web3forms.com/submit" class="form_element">
+                  <input type="hidden" name="access_key" value="b587b687-8416-4379-89e2-7d91c6fa88f8">
+                  <input type="hidden" name="subject" value="New Request Access — Bonfire">
+                  <input type="hidden" name="from_name" value="Bonfire Website">
+                  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+                  <div class="form_slider">
+                    <div class="form_slider_wrap swiper-wrapper">
+                      <div class="form_slider_slide swiper-slide">
+                        <div data-wf--content-wrapper--alignment="center" class="u-content-wrapper w-variant-4f54624e-ceb1-0769-a238-365d5e220b70 u-margin-trim u-align-self-center u-width-full u-margin-bottom-6" style="">
+                          <div class="u-display-contents">
+                            <div data-reveal="" data-wf--typography-heading--font-style="h3" class="c-heading w-variant-701c4b6c-37cf-de59-d80d-80a1822c4994 w-richtext u-margin-bottom-text">
+                              <h2>Request access to Bonfire</h2>
+                            </div>
+                            <div data-wf--typography-paragraph--font-style="inherit" class="c-text w-richtext u-margin-bottom-text u-rich-text">
+                              <p>Fill in your email and community information.</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="form_slider_content u-grid-autofill u-gap-3 u-margin-bottom-4"><label data-trigger="focus" class="form_label_wrap"><span data-wf--form-label-text--variant="visible" class="form_label_text u-text-style-small u-weight-medium">Email*</span><input class="form_field w-input" autocomplete="email" maxlength="256" name="Email" data-name="Email" placeholder="Enter your email" type="email" id="Email" required=""></label><label data-trigger="focus" class="form_label_wrap"><span data-wf--form-label-text--variant="visible" class="form_label_text u-text-style-small u-weight-medium">Community Name*</span><input class="form_field w-input" maxlength="256" name="Community-Name" data-name="Community Name" placeholder="Enter your community name" type="text" id="Community-Name" required=""></label><label data-trigger="focus" class="form_label_wrap"><span data-wf--form-label-text--variant="visible" class="form_label_text u-text-style-small u-weight-medium">City*</span><input class="form_field w-input" maxlength="256" name="City" data-name="City" placeholder="Enter your city" type="text" id="City" required=""></label><label data-trigger="focus" class="form_label_wrap"><span data-wf--form-label-text--variant="visible" class="form_label_text u-text-style-small u-weight-medium">State*</span><input class="form_field w-input" maxlength="256" name="State" data-name="State" placeholder="State" type="text" id="State" required=""></label></div>
+                        <fieldset class="form_fieldset_wrap u-margin-bottom-4">
+                          <legend data-wf--form-label-text--variant="visible" class="form_label_text u-text-style-small u-weight-medium">What type of community is it?*</legend>
+                          <div class="form_fieldset_list u-gap-1"><label class="form_ui_label w-radio"><input type="radio" name="Community-Type" id="Neighborhood-of-houses-or-townhomes" data-name="Community Type" class="w-form-formradioinput form_ui_visual_wrap w-radio-input" value="Neighborhood of houses or townhomes"><span class="form_ui_text u-text-style-small w-form-label" for="Neighborhood-of-houses-or-townhomes">Neighborhood of houses or townhomes</span></label><label class="form_ui_label w-radio"><input type="radio" name="Community-Type" id="Condo-or-Co-op-Building" data-name="Community Type" class="w-form-formradioinput form_ui_visual_wrap w-radio-input" value="Condo or Co-op Building"><span class="form_ui_text u-text-style-small w-form-label" for="Condo-or-Co-op-Building">Condo or Co-op Building</span></label><label class="form_ui_label w-radio"><input type="radio" name="Community-Type" id="Apartment-complex-or-building" data-name="Community Type" class="w-form-formradioinput form_ui_visual_wrap w-radio-input" value="Apartment complex or building"><span class="form_ui_text u-text-style-small w-form-label" for="Apartment-complex-or-building">Apartment complex or building</span></label></div>
+                          <div class="u-embed-css w-embed">
+                            <style>
+@container (width < 40em) {
+	.form_fieldset_list:has(.form_fieldset_list) { display: flex; }
+}
+@container (width < 18em) {
+	.form_fieldset_list { display: flex; }
+}
+</style>
+                          </div>
+                        </fieldset>
+                      </div>
+                      <div class="form_slider_slide swiper-slide">
+                        <div data-wf--content-wrapper--alignment="center" class="u-content-wrapper w-variant-4f54624e-ceb1-0769-a238-365d5e220b70 u-margin-trim u-align-self-center u-width-full u-margin-bottom-6" style="">
+                          <div class="u-display-contents">
+                            <div data-reveal="" data-wf--typography-heading--font-style="h3" class="c-heading w-variant-701c4b6c-37cf-de59-d80d-80a1822c4994 w-richtext u-margin-bottom-text">
+                              <h2>Who manages your community?</h2>
+                            </div>
+                            <div data-wf--typography-paragraph--font-style="inherit" class="c-text w-richtext u-margin-bottom-text u-rich-text">
+                              <p>Optional, if you have the info, or just skip and request access.</p>
+                            </div>
+                          </div>
+                        </div><label data-trigger="focus" class="form_label_wrap u-margin-bottom-3"><span data-wf--form-label-text--variant="visible" class="form_label_text u-text-style-small u-weight-medium">Community Manager Name (Optional)</span><input class="form_field w-input" maxlength="256" name="Community-Manager-Name" data-name="Community Manager Name" placeholder="Enter Name" type="text" id="Community-Manager-Name"></label><label data-trigger="focus" class="form_label_wrap u-margin-bottom-3"><span data-wf--form-label-text--variant="visible" class="form_label_text u-text-style-small u-weight-medium">Community Manager Email (Optional)</span><input class="form_field w-input" maxlength="256" name="Community-Manager-Email" data-name="Community Manager Email" placeholder="Enter Email" type="email" id="Community-Manager-Email"></label><label data-trigger="focus" class="form_label_wrap u-margin-bottom-3"><span data-wf--form-label-text--variant="visible" class="form_label_text u-text-style-small u-weight-medium">Community Manager Phone (Optional)</span><input class="form_field w-input" maxlength="256" name="Community-Manager-Phone" data-name="Community Manager Phone" placeholder="Enter Phone Number" type="tel" id="Community-Manager-Phone"></label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form_btn_wrap u-grid-autofit u-gap-3">
+                    <div data-wf--button-main--style="primary" data-button-form-next="" class="button_main_wrap u-weight-bold" data-button=" " data-trigger="hover focus">
+                      <div class="clickable_wrap u-cover-absolute">
+                        <a target="" href="#" class="clickable_link w-inline-block"><span class="clickable_text u-sr-only">Next</span></a><button type="button" class="clickable_btn"><span class="clickable_text u-sr-only">Next</span></button>
+                      </div>
+                      <div class="button_main_element">
+                        <div class="button_main_icon u-hide-if-empty"></div>
+                        <div aria-hidden="true" class="button_main_text u-text-style-main u-weight-semi-bold">Next</div>
+                      </div>
+                    </div>
+                    <div data-wf--button-main--style="secondary" data-button-form-prev="" class="button_main_wrap u-weight-bold" data-button=" " data-trigger="hover focus">
+                      <div class="clickable_wrap u-cover-absolute">
+                        <a target="" href="#" class="clickable_link w-inline-block"><span class="clickable_text u-sr-only">Back</span></a><button type="button" class="clickable_btn"><span class="clickable_text u-sr-only">Back</span></button>
+                      </div>
+                      <div class="button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab">
+                        <div class="button_main_icon u-hide-if-empty"><svg data-wf--icon-arrow--direction="left" viewbox="0 0 6 12" fill="currentcolor" width="100%" height="100%" aria-hidden="true" class="u-svg">
+                            <path d="M5.72754 10.0231C5.99079 10.2867 5.99102 10.7147 5.72754 10.9781C5.46405 11.2416 5.03609 11.2414 4.77246 10.9781L0.272461 6.47815L0.186523 6.3717C0.0135892 6.10971 0.0418358 5.7537 0.272461 5.52307L4.77246 1.02307C5.03606 0.759467 5.46394 0.759467 5.72754 1.02307C5.99079 1.2867 5.99102 1.71466 5.72754 1.97815L1.70508 6.00061L5.72754 10.0231Z" fill="currentColor"></path>
+                          </svg></div>
+                        <div aria-hidden="true" class="button_main_text u-text-style-main u-weight-semi-bold">Back</div>
+                      </div>
+                    </div><input type="submit" data-wait="Please wait..." class="form_slider_btn u-column-start-2 w-button" value="Request Access">
+                  </div>
+                </form>
+                <div class="form_success_wrap w-form-done">
+                  <div class="form_success_card">
+                    <div class="form_success_icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" fill="none">
+                        <circle cx="26" cy="26" r="25" stroke="currentColor" stroke-width="2"/>
+                        <path d="M14 27l8 8 16-16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <h3 class="form_success_heading">You're on the list!</h3>
+                    <p class="form_success_text">Thank you for your interest in Bonfire. We'll be in touch soon with next steps for your community.</p>
+                  </div>
+                </div>
+                <div class="form_error_wrap w-form-fail">
+                  <div class="form_error_text">Oops! Something went wrong while submitting the form.</div>
+                </div>
+              </div>
+              <div class="u-embed-js w-embed w-script">
+                <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+                <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+                <script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".form_wrap.w-form").forEach((component) => {
+    if (component.dataset.scriptInitialized) return;
+    component.dataset.scriptInitialized = "true";
+
+    const swiper = new Swiper('.form_slider', {
+      slidesPerView: 1,
+      allowTouchMove: false,
+      navigation: {
+        nextEl: '[data-button-form-next]',
+        prevEl: '[data-button-form-prev]'
+      }
+    });
+
+    function validateActiveSlide() {
+      const activeSlide = component.querySelector('.swiper-slide-active');
+      const requiredFields = activeSlide.querySelectorAll('input[required], select[required], textarea[required]');
+      let isValid = true;
+      requiredFields.forEach(field => {
+        if (!field.checkValidity()) { field.reportValidity(); isValid = false; }
+      });
+      return isValid;
+    }
+
+    swiper.on('slideChange', function () {
+      if (swiper.previousIndex === 0 && swiper.activeIndex === 1) {
+        if (!validateActiveSlide()) { swiper.slideTo(0, 0); }
+      }
+    });
+
+    // Handle submission via fetch so we stay in-page
+    const form = component.querySelector('form');
+    const successEl = component.querySelector('.form_success_wrap');
+    const errorEl   = component.querySelector('.form_error_wrap');
+    const submitBtn = component.querySelector('.form_slider_btn');
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (form.dataset.submitting) return;
+      form.dataset.submitting = 'true';
+      submitBtn.value = 'Sending…';
+      submitBtn.disabled = true;
+
+      try {
+        const data = new FormData(form);
+        const res  = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: data
+        });
+        const json = await res.json();
+        if (json.success) {
+          form.style.display = 'none';
+          successEl.style.display = 'block';
+        } else {
+          throw new Error(json.message || 'Submission failed');
+        }
+      } catch (err) {
+        errorEl.style.display = 'block';
+        submitBtn.value = 'Request Access';
+        submitBtn.disabled = false;
+        delete form.dataset.submitting;
+      }
+    });
+  });
+});
+</script>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="u-embed-js w-embed w-script">
+        <script>
+document.addEventListener("DOMContentLoaded", function () {
+	const modalSystem = ((window.lumos ??= {}).modal ??= {
+		list: {}, open(id) { this.list[id]?.open?.(); }, closeAll() { Object.values(this.list).forEach((m) => m.close?.()); },
+	});
+	function createModals() {
+		document.querySelectorAll(".modal_dialog").forEach(function (modal) {
+		if (modal.dataset.scriptInitialized) return;
+		modal.dataset.scriptInitialized = "true";
+		const modalId = modal.getAttribute("data-modal-target");
+		let lastFocusedElement;
+		if (typeof gsap !== "undefined") {
+			gsap.context(() => {
+				let tl = gsap.timeline({ paused: true, onReverseComplete: resetModal });
+				tl.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" });
+				tl.from(".modal_content", { y: "6rem", duration: 0.3, ease: "power1.out" }, "<");
+				modal.tl = tl;
+			}, modal);
+		}
+		function resetModal() {
+			typeof lenis !== "undefined" && lenis.start ? lenis.start() : (document.body.style.overflow = "");
+			modal.close();
+ 			if (lastFocusedElement) lastFocusedElement.focus();
+			window.dispatchEvent(new CustomEvent("modal-close", { detail: { modal } }));
+		}
+		function openModal() {
+			typeof lenis !== "undefined" && lenis.stop ? lenis.stop() : (document.body.style.overflow = "hidden");
+			lastFocusedElement = document.activeElement;
+			modal.showModal();
+			if (typeof gsap !== "undefined") modal.tl.play();
+			modal.querySelectorAll("[data-modal-scroll]").forEach((el) => (el.scrollTop = 0));
+			window.dispatchEvent(new CustomEvent("modal-open", { detail: { modal } }));
+		}
+		function closeModal() {
+			typeof gsap !== "undefined" ? modal.tl.reverse() : resetModal();
+		}
+		if (new URLSearchParams(location.search).get("modal-id") === modalId) openModal(), history.replaceState({}, "", ((u) => (u.searchParams.delete("modal-id"), u))(new URL(location.href)));
+		modal.addEventListener("cancel", (e) => (e.preventDefault(), closeModal()));
+		modal.addEventListener("click", (e) => e.target.closest("[data-modal-close]") && closeModal());
+		document.addEventListener("click", (e) => e.target.closest("[data-modal-trigger='" + modalId + "']") && openModal());
+			modalSystem.list[modalId] = { open: openModal, close: closeModal };
+		});
+	}
+	createModals();
+});
+</script>
+      </div>
+    </dialog>
+    <main id="main" class="page_main">
+      <section class="hero_wrap u-theme-brand">
+        <div class="u-embed-css w-embed">
+          <style>
+
+</style>
+        </div>
+        <div data-wf--spacer--section-space="main" class="u-section-spacer w-variant-60a7ad7d-02b0-6682-95a5-2218e6fd1490 u-ignore-trim"></div>
+        <div class="hero_contain u-container">
+          <div class="hero_layout u-grid-above">
+            <div id="w-node-e6a5095f-f040-a5a7-4ccb-16f139377e03-39377dff" class="hero_content u-padding-top-large">
+              <h1 class="hero_heading u-text-style-h1 u-margin-bottom-5">The AI app to<br>manage your<br>community</h1>
+              <div data-wf--typography-paragraph--font-style="inherit" class="c-text w-richtext u-margin-bottom-5 u-rich-text u-text-wrap-balance">
+                <p>The first and only AI-powered, resident-centered community management app that brings neighbors together and simplifies life for board members and managers alike.</p>
+              </div>
+              <div data-wf--button-main--style="primary" data-modal-trigger="modal-form" class="button_main_wrap u-weight-bold" data-button=" " data-trigger="hover focus">
+                <div class="clickable_wrap u-cover-absolute">
+                  <a target="" href="#" class="clickable_link w-inline-block"><span class="clickable_text u-sr-only">Coming Soon — Request Access</span></a><button type="button" class="clickable_btn"><span class="clickable_text u-sr-only">Coming Soon — Request Access</span></button>
+                </div>
+                <div class="button_main_element">
+                  <div class="button_main_icon u-hide-if-empty"></div>
+                  <div aria-hidden="true" class="button_main_text u-text-style-main u-weight-semi-bold">Coming Soon — Request Access</div>
+                </div>
+              </div>
+            </div>
+            <div id="w-node-e6a5095f-f040-a5a7-4ccb-16f139377e0d-39377dff" class="hero_content u-grid-custom"><picture><source srcset="images/Hero-Visual.avif" type="image/avif"><img id="w-node-e6a5095f-f040-a5a7-4ccb-16f139377e0e-39377dff" fetchpriority="high" alt="Bonfire app on a phone" loading="eager" src="images/Hero-Visual.jpg" class="hero_img is-desktop"></picture><picture><source srcset="images/Hero-Visual-Mobile_1Hero-Visual-Mobile.avif" type="image/avif"><img fetchpriority="high" src="images/Hero-Visual-Mobile_1Hero-Visual-Mobile.jpg" alt="Bonfire app on a phone" loading="eager" class="hero_img is-mobile"></picture><img src="images/Hero-Posts.svg" loading="lazy" id="w-node-e6a5095f-f040-a5a7-4ccb-16f139377e0f-39377dff" alt="" class="hero_svg is-1"><img src="images/Ask-AI.svg" loading="lazy" id="w-node-e6a5095f-f040-a5a7-4ccb-16f139377e10-39377dff" alt="" class="hero_svg is-2"><img src="images/Clubhouse-Reservation.svg" loading="lazy" id="w-node-e6a5095f-f040-a5a7-4ccb-16f139377e11-39377dff" alt="" class="hero_svg is-3"></div>
+          </div>
+        </div>
+        <div data-wf--spacer--section-space="main" class="u-section-spacer w-variant-60a7ad7d-02b0-6682-95a5-2218e6fd1490 u-ignore-trim"></div>
+      </section>
+      <section id="features" class="community_wrap">
+        <div class="u-embed-css w-embed">
+          <style>
+@media (min-width: 991px) {
+  .community_grid .card_primary_wrap:nth-of-type(2n) {
+    position: relative;
+    top: 6rem;
+  }
+}
+</style>
+        </div>
+        <div data-wf--spacer--section-space="large" class="u-section-spacer w-variant-8cc18b30-4618-8767-0111-f6abfe45aaa3 u-ignore-trim"></div>
+        <div class="community_contain u-container-small u-threshold-medium">
+          <div data-reveal="heading" data-wf--typography-heading--font-style="h2" class="c-heading w-variant-433d40c6-c261-f13f-c899-61d2cadf150f w-richtext u-margin-bottom-8 u-alignment-center">
+            <h2>Everything you need to manage your community</h2>
+          </div>
+          <div class="community_grid u-grid-above">
+            <div class="card_primary_wrap stacked" style="">
+              <div data-trigger="hover-if-clickable focus" class="card_primary_group stacked-2">
+                <div class="card_primary_element stacked-3  ">
+                  <div class="card_primary_visual stacked-4">
+                    <div class="card_primary_video u-cover-absolute" data-w-id="c334905b-3f2f-dcf2-3d86-79feaf946379" data-animation-type="lottie" data-src="documents/ASK-AI-Storyboard.json" data-loop="1" data-direction="1" data-autoplay="1" data-is-ix2-target="0" data-renderer="svg" data-default-duration="0" data-duration="15"></div>
+                  </div>
+                  <div class="card_primary_content stacked-7 u-margin-trim">
+                    <h3 class="card_primary_title u-text-style-h4 stacked-8">Ask AI</h3>
+                    <div class="card_primary_text stacked-9 w-richtext">
+                      <p>Say hello to the future of community living! Ask AI will gather all your community’s documents, bylaws, and chats, making them instantly searchable with a simple, friendly conversation.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card_primary_bar stacked-10"><img src="images/Search-Icon.svg" loading="lazy" alt="" class="card_primary_block_image stacked-11">
+                  <p class="card_primary_text stacked-9 u-weight-semi-bold stacked-12">Find rules, finances, or event details in seconds.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card_primary_wrap stacked-13" style="">
+              <div data-trigger="hover-if-clickable focus" class="card_primary_group stacked-14">
+                <div class="card_primary_element stacked-15  ">
+                  <div class="card_primary_visual stacked-16">
+                    <div class="card_primary_video u-cover-absolute" data-w-id="9d6ca3eb-1879-e490-560c-6cf21557e3a3" data-animation-type="lottie" data-src="documents/Neighborly-Chatter-and-Alerts.json" data-loop="1" data-direction="1" data-autoplay="1" data-is-ix2-target="0" data-renderer="svg" data-default-duration="0" data-duration="18"></div>
+                  </div>
+                  <div class="card_primary_content stacked-19 u-margin-trim">
+                    <h3 class="card_primary_title u-text-style-h4 stacked-20">Neighborly Chatter &amp; Alerts</h3>
+                    <div class="card_primary_text stacked-21 w-richtext">
+                      <p>Bonfire’s newsfeed is your community’s digital hub, perfect for neighborhoods or apartment buildings. Share updates, create polls, plan events like block parties or tenant meetups, and gather feedback—all in one spot.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card_primary_bar stacked-22"><img src="images/Newsfeed-Icon.svg" loading="lazy" alt="" class="card_primary_block_image stacked-23">
+                  <p class="card_primary_text stacked-21 u-weight-semi-bold stacked-24">Never miss a beat—or a trash day.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card_primary_wrap stacked-25" style="">
+              <div data-trigger="hover-if-clickable focus" class="card_primary_group stacked-26">
+                <div class="card_primary_element stacked-27  ">
+                  <div class="card_primary_visual stacked-28">
+                    <div class="card_primary_video u-cover-absolute" data-w-id="2755b814-c5db-26da-d02d-c93e02ab9b39" data-animation-type="lottie" data-src="documents/Community-Central.json" data-loop="1" data-direction="1" data-autoplay="1" data-is-ix2-target="0" data-renderer="svg" data-default-duration="0" data-duration="15"></div>
+                  </div>
+                  <div class="card_primary_content stacked-31 u-margin-trim">
+                    <h3 class="card_primary_title u-text-style-h4 stacked-32">Community Central</h3>
+                    <div class="card_primary_text stacked-33 w-richtext">
+                      <p>Bonfire puts transparency front and center for every resident, whether you own a house or rent a condo. Access board details, financial snapshots, and key documents anytime, so you’re always in the know about your community’s decisions and dollars.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card_primary_bar stacked-34"><img src="images/Central-Icon.svg" loading="lazy" alt="" class="card_primary_block_image stacked-35">
+                  <p class="card_primary_text stacked-33 u-weight-semi-bold stacked-36">See the numbers, know your community.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card_primary_wrap stacked-37" style="">
+              <div data-trigger="hover-if-clickable focus" class="card_primary_group stacked-38">
+                <div class="card_primary_element stacked-39  ">
+                  <div class="card_primary_visual stacked-40">
+                    <div class="card_primary_video u-cover-absolute" data-w-id="99bde1bd-ca3a-d20d-572f-d94ff8884adf" data-animation-type="lottie" data-src="documents/Helpful-Recommendations.json" data-loop="1" data-direction="1" data-autoplay="1" data-is-ix2-target="0" data-renderer="svg" data-default-duration="0" data-duration="15"></div>
+                  </div>
+                  <div class="card_primary_content stacked-43 u-margin-trim">
+                    <h3 class="card_primary_title u-text-style-h4 stacked-44">Helpful Recommendations</h3>
+                    <div class="card_primary_text stacked-45 w-richtext">
+                      <p>Need a trusty pro? Bonfire’s recommendations feature taps into your community’s know-how, serving up a curated list of plumbers, electricians, and more—perfect for homeowners fixing a leak or renters needing a handyman. No ads or pushy sales, just honest picks from neighbors.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card_primary_bar stacked-46"><img src="images/Help-Icon.svg" loading="lazy" alt="" class="card_primary_block_image stacked-47">
+                  <p class="card_primary_text stacked-45 u-weight-semi-bold stacked-48">Find the best, from people you trust.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card_primary_wrap stacked-49" style="">
+              <div data-trigger="hover-if-clickable focus" class="card_primary_group stacked-50">
+                <div class="card_primary_element stacked-51  ">
+                  <div class="card_primary_visual stacked-52">
+                    <div class="card_primary_video u-cover-absolute" data-w-id="0e1982c0-b440-4587-6bb5-c66f02feceb8" data-animation-type="lottie" data-src="documents/Neighborhoods-or-Buildings.json" data-loop="1" data-direction="1" data-autoplay="1" data-is-ix2-target="0" data-renderer="svg" data-default-duration="0" data-duration="10"></div>
+                  </div>
+                  <div class="card_primary_content stacked-55 u-margin-trim">
+                    <h3 class="card_primary_title u-text-style-h4 stacked-56">Neigborhoods or Buildings</h3>
+                    <div class="card_primary_text stacked-57 w-richtext">
+                      <p>An app for every community—single-family homes, condo buildings or renters. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam,</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card_primary_bar stacked-58"><img src="images/Buildings-Icon.svg" loading="lazy" alt="" class="card_primary_block_image stacked-59">
+                  <p class="card_primary_text stacked-57 u-weight-semi-bold stacked-60">An app for every community—family homes, condo or renters.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card_primary_wrap stacked-61" style="">
+              <div data-trigger="hover-if-clickable focus" class="card_primary_group stacked-62">
+                <div class="card_primary_element stacked-63  ">
+                  <div class="card_primary_visual stacked-64">
+                    <div class="card_primary_video u-cover-absolute" data-w-id="7a91ec1d-980e-2546-a27d-369022612817" data-animation-type="lottie" data-src="documents/Secure-Payments.json" data-loop="1" data-direction="1" data-autoplay="1" data-is-ix2-target="0" data-renderer="svg" data-default-duration="0" data-duration="8.958333333333334"></div>
+                  </div>
+                  <div class="card_primary_content stacked-67 u-margin-trim">
+                    <h3 class="card_primary_title u-text-style-h4 stacked-68">Secure Payments</h3>
+                    <div class="card_primary_text stacked-69 w-richtext">
+                      <p>Bonfire turns dues into a no-brainer for homeowners and renters alike. Pay HOA fees or apartment assessments with a few taps, using your favorite method—credit card, bank transfer, you name it. It’s quick, secure, and beats the old-school check-in-the-mail routine.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card_primary_bar stacked-70"><img src="images/Payments-Icon.svg" loading="lazy" alt="" class="card_primary_block_image stacked-71">
+                  <p class="card_primary_text stacked-69 u-weight-semi-bold stacked-72">Pay dues the way you pay everything else.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="how-to-start" class="steps_wrap u-background-2">
+        <div data-wf--spacer--section-space="main" class="u-section-spacer w-variant-60a7ad7d-02b0-6682-95a5-2218e6fd1490 u-ignore-trim"></div>
+        <div class="steps_contain u-container">
+          <div data-reveal="heading" data-wf--typography-heading--font-style="h2" class="c-heading w-variant-433d40c6-c261-f13f-c899-61d2cadf150f w-richtext u-margin-bottom-8 u-alignment-center u-max-width-20ch u-child-contain">
+            <h2>It only takes a few minutes to get started</h2>
+          </div>
+          <div data-wf--grid--column-count="3" style="--column-width: 18; --type: auto-fill;" class="c-grid w-variant-205cb359-64f4-9613-16be-7b6ea21da130 u-gap-row-6">
+            <div class="u-display-contents">
+              <div class="u-display-contents">
+                <div class="card_secondary_wrap">
+                  <div class="c-image-wrap u-ratio-5-4 u-background-skeleton u-margin-bottom-4 u-radius-main" style=""><picture><source srcset="images/Step-1_1Step-1.avif" type="image/avif"><img src="images/Step-1_1Step-1.jpg" loading="lazy" alt="Step 1 — Download Bonfire" class="c-image"></picture></div>
+                  <p class="card_secondary_text u-text-style-small u-text-transform-uppercase u-weight-bold u-margin-bottom-1">Step one</p>
+                  <div data-reveal="" data-wf--typography-heading--font-style="h5" class="c-heading w-variant-326a9562-3263-06da-e8ef-16981fd70f1c w-richtext u-margin-bottom-2">
+                    <h3>Create your community</h3>
+                  </div>
+                  <div data-wf--typography-paragraph--font-style="inherit" class="c-text w-richtext u-rich-text">
+                    <p>Provide some key details to get started</p>
+                  </div>
+                </div>
+                <div class="card_secondary_wrap">
+                  <div class="c-image-wrap u-ratio-5-4 u-background-skeleton u-margin-bottom-4 u-radius-main" style=""><picture><source srcset="images/Step-2_1Step-2.avif" type="image/avif"><img src="images/Step-2_1Step-2.jpg" loading="lazy" alt="Step 2 — Join your community" class="c-image"></picture></div>
+                  <p class="card_secondary_text u-text-style-small u-text-transform-uppercase u-weight-bold u-margin-bottom-1">STEP TWO</p>
+                  <div data-reveal="" data-wf--typography-heading--font-style="h5" class="c-heading w-variant-326a9562-3263-06da-e8ef-16981fd70f1c w-richtext u-margin-bottom-2">
+                    <h3>Bonfire onboards itself</h3>
+                  </div>
+                  <div data-wf--typography-paragraph--font-style="inherit" class="c-text w-richtext u-rich-text">
+                    <p>Upload files, paste websites—Bonfire&#x27;s AI will do the heavy lifting</p>
+                  </div>
+                </div>
+                <div class="card_secondary_wrap">
+                  <div class="c-image-wrap u-ratio-5-4 u-background-skeleton u-margin-bottom-4 u-radius-main" style=""><picture><source srcset="images/Step-3_1Step-3.avif" type="image/avif"><img src="images/Step-3_1Step-3.jpg" loading="lazy" alt="Step 3 — Connect with neighbors" class="c-image"></picture></div>
+                  <p class="card_secondary_text u-text-style-small u-text-transform-uppercase u-weight-bold u-margin-bottom-1">STEP THREE</p>
+                  <div data-reveal="" data-wf--typography-heading--font-style="h5" class="c-heading w-variant-326a9562-3263-06da-e8ef-16981fd70f1c w-richtext u-margin-bottom-2">
+                    <h3>Effortless community management</h3>
+                  </div>
+                  <div data-wf--typography-paragraph--font-style="inherit" class="c-text w-richtext u-rich-text">
+                    <p>Let Bonfire’s smart tools and seamless communication take over</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="u-button-group u-alignment-center u-margin-top-8" style="">
+            <div class="u-display-contents">
+              <div data-wf--button-main--style="primary" data-modal-trigger="modal-form" class="button_main_wrap u-weight-bold" data-button=" " data-trigger="hover focus">
+                <div class="clickable_wrap u-cover-absolute">
+                  <a target="" href="#" class="clickable_link w-inline-block"><span class="clickable_text u-sr-only">Request Access</span></a><button type="button" class="clickable_btn"><span class="clickable_text u-sr-only">Request Access</span></button>
+                </div>
+                <div class="button_main_element">
+                  <div class="button_main_icon u-hide-if-empty"></div>
+                  <div aria-hidden="true" class="button_main_text u-text-style-main u-weight-semi-bold">Request Access</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-wf--spacer--section-space="small" class="u-section-spacer w-variant-d422cbd0-f212-c815-68df-63414354c21d u-ignore-trim"></div>
+      </section>
+
+      <section id="about-us" class="why_wrap u-theme-dark u-background-2">
+        <div class="why_contain u-container-small u-alignment-center">
+          <div class="why_layout">
+            <div class="why_header">
+              <div class="why_heading_wrap">
+                <div data-reveal="" data-wf--typography-heading--font-style="h2" class="c-heading w-variant-433d40c6-c261-f13f-c899-61d2cadf150f w-richtext u-margin-bottom-8 u-alignment-center">
+                  <h2>Why Bonfire?</h2>
+                </div>
+                <div class="why_content">
+                  <p class="why_text u-text-style-h6">We created Bonfire after many nights sitting around a bonfire – dreaming up better ways to connect our neighbors. We had pride in our neighborhood and felt it deserved a great app to effortlessly pay dues, book amenities, search community docs and converse with the people we live around. Bonfire prioritizes residents, but we think it makes the life of a community board member pretty great as well.<br><br>Our neighborhood bonfires brought together neighbors of all walks of life and we hope this Bonfire does the same for your community.</p>
+                </div>
+              </div>
+              <div class="why_img_wrap"><img src="images/Why-Svg.svg" loading="lazy" alt="" class="c-image"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="cta_wrap">
+        <div class="cta_contain u-container u-padding-6 u-radius-main u-theme-brand">
+          <div data-reveal="" data-wf--typography-heading--font-style="h2" class="c-heading w-variant-433d40c6-c261-f13f-c899-61d2cadf150f w-richtext u-margin-bottom-8 u-max-width-20ch">
+            <h2>Ready to bring Bonfire to your community?</h2>
+          </div>
+          <div data-wf--button-main--style="primary" data-modal-trigger="modal-form" class="button_main_wrap u-weight-bold" data-button=" " data-trigger="hover focus">
+            <div class="clickable_wrap u-cover-absolute">
+              <a target="" href="#" class="clickable_link w-inline-block"><span class="clickable_text u-sr-only">Request Access</span></a><button type="button" class="clickable_btn"><span class="clickable_text u-sr-only">Request Access</span></button>
+            </div>
+            <div class="button_main_element">
+              <div class="button_main_icon u-hide-if-empty"></div>
+              <div aria-hidden="true" class="button_main_text u-text-style-main u-weight-semi-bold">Request Access</div>
+            </div>
+          </div>
+          <div data-wf--spacer--section-space="large" class="u-section-spacer w-variant-8cc18b30-4618-8767-0111-f6abfe45aaa3 u-ignore-trim"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer_wrap u-theme-dark">
+      <h2 class="footer_title u-sr-only">Footer</h2>
+      <div class="footer_contain u-container">
+        <div class="footer_layout u-grid-above">
+          <div id="w-node-_29394d2f-cd0c-8059-7e15-66f9381499a4-3814999f" class="footer_content">
+            <a aria-label="Go to the homepage" id="w-node-_29394d2f-cd0c-8059-7e15-66f9381499a5-3814999f" href="index.html" aria-current="page" class="footer_logo_wrap w-inline-block w--current">
+              <div style="" class="u-max-width-full"><img src="images/Bonfire-Logo.svg" loading="lazy" alt="" class="u-svg"></div>
+            </a>
+          </div>
+          <nav aria-label="Directory" id="w-node-_29394d2f-cd0c-8059-7e15-66f9381499cd-3814999f" class="footer_nav">
+            <section data-trigger="group" class="footer_group_wrap">
+              <div role="list" class="footer_group_list">
+                <div data-trigger="hover-other focus-other" role="listitem" class="footer_group_item">
+                  <a href="#features" class="footer_link_wrap w-inline-block">
+                    <div class="footer_link_text u-weight-semi-bold">Features</div>
+                  </a>
+                </div>
+                <div data-trigger="hover-other focus-other" role="listitem" class="footer_group_item">
+                  <a href="#how-to-start" class="footer_link_wrap w-inline-block">
+                    <div class="footer_link_text u-weight-semi-bold">Get Started</div>
+                  </a>
+                </div>
+                <div data-trigger="hover-other focus-other" role="listitem" class="footer_group_item">
+                  <a href="#about-us" class="footer_link_wrap w-inline-block">
+                    <div class="footer_link_text u-weight-semi-bold">About Us</div>
+                  </a>
+                </div>
+                <div data-trigger="hover-other focus-other" role="listitem" data-modal-trigger="modal-form" class="footer_group_item">
+                  <a href="#" class="footer_link_wrap w-inline-block">
+                    <div class="footer_link_text u-weight-semi-bold">Request Access</div>
+                  </a>
+                </div>
+              </div>
+            </section>
+          </nav>
+        </div>
+      </div>
+      <div class="footer_bottom_wrap">
+        <div class="footer_bottom_contain u-container">
+          <div class="footer_bottom_layout">
+            <div data-trigger="group" role="list" class="footer_bottom_list">
+              <div data-trigger="hover-other focus-other" role="listitem" class="footer_bottom_item">
+                <div class="footer_bottom_text"><span>© </span><span data-dynamic-year=" ">{{year}}</span><span> Bonfire Together LLC. All rights reserved.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="u-embed-js w-embed w-script">
+        <script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("[data-dynamic-year]").forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+});
+</script>
+      </div>
+    </footer>
+  </div>
+  <script src="js/lottie.min.js"></script>
+  <script>
+  (function () {
+    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hasIO = ('IntersectionObserver' in window);
+
+    /* ── Lottie: initialize each animation only when it enters the viewport ── */
+    function initLottie() {
+      var lottieEls = document.querySelectorAll('[data-animation-type="lottie"]');
+      if (prefersReducedMotion) return; // skip autoplaying animations for reduced-motion users
+      function loadAnim(el) {
+        var d = el.dataset;
+        lottie.loadAnimation({
+          container: el,
+          renderer: d.renderer || "svg",
+          loop: d.loop === "1",
+          autoplay: true,
+          path: d.src
+        });
+      }
+      if (!hasIO) {
+        lottieEls.forEach(loadAnim); // no IO — load all immediately
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          loadAnim(entry.target);
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.15 });
+      lottieEls.forEach(function (el) { io.observe(el); });
+    }
+
+    /* ── Scroll-reveal: fade + slide up for [data-reveal] elements ── */
+    function initReveal() {
+      var els = document.querySelectorAll('[data-reveal]');
+      if (!els.length) return;
+      if (!hasIO) {
+        // No IntersectionObserver — reveal everything immediately so content isn't hidden
+        els.forEach(function (el) { el.classList.add('bf-revealed'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('bf-revealed');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () {
+        initLottie();
+        initReveal();
+      });
+    } else {
+      initLottie();
+      initReveal();
+    }
+  })();
+  </script>
+</body>
+</html>

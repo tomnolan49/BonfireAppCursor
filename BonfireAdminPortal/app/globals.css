@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-bg-base text-text-primary;
+  }
+
+  :root {
+    --sidebar-width: 232px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-cypress px-5 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:bg-cypress-dark active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cypress focus-visible:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-border-primary bg-white px-5 py-2.5 text-sm font-semibold text-text-primary transition-all duration-150 hover:bg-gray-lightest active:scale-[0.98] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cypress focus-visible:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-text-secondary transition-all duration-150 hover:bg-gray-lightest hover:text-text-primary active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cypress focus-visible:ring-offset-2;
+  }
+
+  .card {
+    @apply rounded-2xl border border-border-primary bg-white shadow-card;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-border-primary bg-white px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-secondary outline-none transition-all duration-150 focus:border-cypress focus:ring-2 focus:ring-cypress/20;
+  }
+
+  .label {
+    @apply block text-sm font-semibold text-text-primary mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  .skeleton {
+    @apply rounded-lg bg-gray-light;
+    background: linear-gradient(90deg, #e9e5e2 25%, #f0ece9 50%, #e9e5e2 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite linear;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-text-secondary transition-all duration-150 hover:bg-cypress/10 hover:text-cypress cursor-pointer;
+  }
+
+  .nav-item-active {
+    @apply nav-item bg-cypress/10 text-cypress font-semibold;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #d5d7da transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #d5d7da;
+    border-radius: 2px;
+  }
+}

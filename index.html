@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bonfire — Prototype hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./bonfire-figma-tokens.css" />
+    <style>
+      :root {
+        font-family: Figtree, system-ui, sans-serif;
+        color: var(--ds-text-primary);
+        background: var(--ds-bg-base);
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        line-height: 1.45;
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 32px 20px 80px;
+      }
+      h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        margin: 0 0 8px;
+      }
+      .lede {
+        color: var(--ds-text-secondary);
+        margin: 0 0 28px;
+        font-size: 1rem;
+      }
+      section {
+        margin-bottom: 28px;
+      }
+      h2 {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ds-text-secondary);
+        margin: 0 0 12px;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      a {
+        display: block;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--ds-surface);
+        border: 1px solid var(--ds-light-gray);
+        color: var(--ds-cypress-dark);
+        text-decoration: none;
+        font-weight: 600;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      a:hover {
+        border-color: var(--ds-cypress);
+        box-shadow: 0 2px 12px var(--ds-cypress-13);
+      }
+      a span {
+        display: block;
+        font-weight: 400;
+        font-size: 0.875rem;
+        color: var(--ds-text-secondary);
+        margin-top: 4px;
+      }
+      .note {
+        font-size: 0.875rem;
+        color: var(--ds-text-secondary);
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--ds-lightest-gray);
+        border: 1px dashed var(--ds-medium-gray);
+      }
+      code {
+        font-size: 0.85em;
+        background: var(--ds-lightest-gray);
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Bonfire prototypes</h1>
+      <p class="lede">
+        Static HTML/CSS/JS screens. Open any link below. When hosted on GitHub Pages, share the repo URL +
+        path (for example <code>welcome-screen.html</code> or <code>BonfireMarketingSite/index.html</code>).
+      </p>
+
+      <section>
+        <h2>Start here</h2>
+        <ul>
+          <li>
+            <a href="./welcome-screen.html">Welcome <span>App entry — auth CTAs</span></a>
+          </li>
+          <li>
+            <a href="./BonfireMarketingSite/index.html">Marketing site <span>Webflow export + tokens</span></a>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Auth</h2>
+        <ul>
+          <li><a href="./auth-get-started.html">Get started</a></li>
+          <li><a href="./auth-login.html">Login</a></li>
+          <li><a href="./auth-login-otp.html">Login — OTP</a></li>
+          <li><a href="./auth-create-account.html">Create account</a></li>
+          <li><a href="./auth-create-residence.html">Create residence</a></li>
+          <li><a href="./auth-join-code.html">Join code</a></li>
+          <li><a href="./auth-join-household.html">Join household</a></li>
+          <li><a href="./auth-verify-passcode.html">Verify passcode</a></li>
+          <li><a href="./auth-verify-success.html">Verify success</a></li>
+          <li><a href="./auth-community-found.html">Community found</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>App screens</h2>
+        <ul>
+          <li><a href="./community-screen.html">Community</a></li>
+          <li><a href="./newsfeed-screen.html">Newsfeed</a></li>
+          <li><a href="./post-detail-screen.html">Post detail</a></li>
+          <li><a href="./events-screen.html">Events</a></li>
+          <li><a href="./messages-screen.html">Messages</a></li>
+          <li><a href="./messages-compose.html">Messages — compose</a></li>
+          <li><a href="./messages-thread.html">Messages — thread</a></li>
+          <li><a href="./directory-screen.html">Directory</a></li>
+          <li><a href="./directory-detail.html">Directory — detail</a></li>
+          <li><a href="./amenities-screen.html">Amenities</a></li>
+          <li><a href="./filehub-screen.html">File hub</a></li>
+          <li><a href="./filehub-viewer.html">File hub — viewer</a></li>
+          <li><a href="./finances-screen.html">Finances</a></li>
+          <li><a href="./dues-assessments-screen.html">Dues &amp; assessments</a></li>
+          <li><a href="./approvals-screen.html">Approvals</a></li>
+          <li><a href="./recos-screen.html">Recommendations</a></li>
+          <li><a href="./profile-screen.html">Profile</a></li>
+          <li><a href="./profile-invite-household-screen.html">Profile — invite household</a></li>
+          <li><a href="./mills-farm-info-screen.html">Mills Farm info</a></li>
+          <li><a href="./ask-ai-screen.html">Ask AI</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Design system</h2>
+        <ul>
+          <li><a href="./design-system-icons.html">Icons</a></li>
+          <li><a href="./design-system-separators.html">Separators</a></li>
+          <li><a href="./form-inputs-showcase.html">Form inputs</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Admin portal</h2>
+        <p class="note">
+          The admin app under <code>BonfireAdminPortal/</code> is a Next.js project. Run it locally with
+          <code>npm install</code> and <code>npm run dev</code>. It is not part of the static GitHub Pages
+          build unless you add a static export or CI deploy.
+        </p>
+      </section>
+    </div>
+  </body>
+</html>

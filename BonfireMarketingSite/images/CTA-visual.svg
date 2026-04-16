@@ -1,0 +1,32 @@
+<svg width="640" height="365" viewBox="0 0 640 365" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2235_13501)">
+<g filter="url(#filter0_n_2235_13501)">
+<path d="M-548.211 22.7096C181.196 -797.685 482.924 -570.631 954.179 -1012.2C1155.75 -1201.07 865.989 -1371.45 822.64 -1116.98C788.033 -913.817 820.475 -743.795 704.866 -510.24C589.257 -276.686 407.427 -261.465 253.068 -119.716C120.421 2.09419 80.1515 240.195 282.717 268.028C431.521 288.473 459.966 189.527 736.772 69.3597C1057.75 -69.9839 1181.39 -29.8216 1418.92 -235.132C1656.44 -440.441 1896.98 -796.574 1704.44 -1306.38" stroke="url(#paint0_linear_2235_13501)" stroke-width="142.291" stroke-linecap="round"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_n_2235_13501" x="-619.357" y="-1377.55" width="2464.99" height="1719.41" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.46852460503578186 0.46852460503578186" stitchTiles="stitch" numOctaves="3" result="noise" seed="7005" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0, 0, 0, 0.25)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_2235_13501">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_2235_13501" x1="121.533" y1="285.581" x2="651.625" y2="80.0347" gradientUnits="userSpaceOnUse">
+<stop stop-color="#027471"/>
+<stop offset="1" stop-color="#027471" stop-opacity="0.4"/>
+</linearGradient>
+<clipPath id="clip0_2235_13501">
+<rect width="640" height="365" fill="white" transform="translate(0.000244141)"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,32 @@
+<svg width="179" height="86" viewBox="0 0 179 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2247_10028)">
+<g filter="url(#filter0_n_2247_10028)">
+<path d="M65.7637 67.6617C27.2987 83.3292 -17.1836 88.5255 -44.3454 54.6748C-56.9366 38.9829 -63.0274 17.5841 -64.2628 -7.67597C-65.5057 -33.089 -61.9403 -64.3135 -53.3103 -101.792L-12.0019 -92.2805C-20.1313 -56.9753 -22.9096 -29.8993 -21.924 -9.74671C-20.9309 10.559 -16.221 21.9917 -11.2831 28.1456C-3.38672 37.9865 14.1028 42.9331 49.7732 28.404C83.6212 14.6171 124.656 -13.6634 165.586 -50.8694C206.288 -87.8676 245.727 -132.637 276.62 -178.163C316.189 -236.475 354.901 -277.536 390.366 -303.601C425.371 -329.327 459.489 -342.047 489.027 -338.904C520.787 -335.525 542.674 -314.295 550.507 -283.858C557.953 -254.928 552.848 -218.453 536.275 -178.959C521.64 -144.082 522.298 -121.311 527.247 -109.912C529.512 -104.695 532.66 -101.7 536.327 -99.9617C540.225 -98.1134 546.303 -96.9633 555.186 -98.444C573.403 -101.481 599.88 -115.133 630.595 -145.928C660.965 -176.375 694.122 -222.263 725.852 -286.704L763.881 -267.978C730.596 -200.378 694.94 -150.413 660.608 -115.992C626.622 -81.9192 592.509 -61.6904 562.156 -56.631C546.755 -54.0637 531.554 -55.3121 518.168 -61.6584C504.55 -68.1146 494.407 -79.111 488.364 -93.0309C476.696 -119.906 480.668 -155.995 497.188 -195.361C511.769 -230.111 513.745 -256.623 509.455 -273.293C505.553 -288.456 496.89 -295.439 484.542 -296.753C469.972 -298.303 446.427 -292.195 415.47 -269.444C384.973 -247.031 349.426 -209.962 311.697 -154.361C278.799 -105.88 237.111 -58.6001 194.099 -19.502C151.316 19.3885 106.051 51.2519 65.7637 67.6617Z" fill="url(#paint0_linear_2247_10028)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_n_2247_10028" x="-64.5032" y="-339.374" width="828.384" height="419.228" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.90909087657928467 0.90909087657928467" stitchTiles="stitch" numOctaves="3" result="noise" seed="7318" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="#024644" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_2247_10028">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_2247_10028" x1="380.332" y1="-7.75836" x2="592.636" y2="-410.189" gradientUnits="userSpaceOnUse">
+<stop stop-color="#027471"/>
+<stop offset="1" stop-color="white" stop-opacity="0.4"/>
+</linearGradient>
+<clipPath id="clip0_2247_10028">
+<rect width="179" height="86" fill="white"/>
+</clipPath>
+</defs>
+</svg>

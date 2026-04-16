@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1440" height="676" viewBox="0 0 1440 676">
+  <defs>
+    <style>
+      .st0 {
+        fill: url(#linear-gradient);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="-78.78" y1="554.78" x2="89.91" y2="50.61" gradientTransform="translate(0 678) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#027471"/>
+      <stop offset="1" stop-color="#027471" stop-opacity=".3"/>
+    </linearGradient>
+    <filter id="filter_noise_why1" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.40000000596046448 0.40000000596046448" stitchTiles="stitch" numOctaves="3" result="noise" seed="4194"/>
+      <feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise"/>
+      <feComponentTransfer in="alphaNoise" result="coloredNoise1">
+        <feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+      </feComponentTransfer>
+      <feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped"/>
+      <feFlood flood-color="rgba(0, 0, 0, 0.18)" result="color1Flood"/>
+      <feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1"/>
+      <feMerge>
+        <feMergeNode in="shape"/>
+        <feMergeNode in="color1"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#filter_noise_why1)">
+    <path class="st0" d="M-264.19,644.94c-1.02,0-1.9-.72-2.1-1.72-37.85-185.11-30.35-373.93,101.95-522.4C-124.63,77.16-72,43.75-14.66,28.35c79.68-22.08,174.73,5,212.33,84,14.63,29.73,17.46,62.51,15.46,94.88-6.99,106.64-69.54,207.96-162.88,260.57-51.82,30.8-132.74,38.84-164.52-24.87-28.51-62.23,22.11-124.31,70.83-157.92,87.81-61,243.16-95.8,336.67-31.22,42.14,28.09,68.42,78.96,67.74,129.49-1.5,129.64-123.47,210.92-235.55,237.79-78.29,20.24-155.12,23.49-234.2,23.86-1.03,0-1.92-.73-2.12-1.74l-12.68-66.16c-.25-1.32.76-2.55,2.11-2.55,116.16-.12,231.74-8.64,326.18-64.53,44.13-26.81,83.37-73.88,83.38-126.44.18-39.67-24.72-70.19-62.36-82.87-76.91-26.04-203.32,9.93-256.85,70.49-1.29,1.47-3.79,4.58-4.96,6.15l-2.59,3.35c-5.53,6.66-11.1,19.97-10.3,26.13.4,8.91,8.63,10.47,16.73,10.76,11.55.31,27.62-4.45,39.14-10.35,82.87-43.06,139.89-141.97,130.4-236.09C128.96,108.08,60.79,86.74,5.2,102.85c-10.28,2.99-21.23,6.83-30.92,11.28-97.95,44.02-152.37,143.74-170.35,245.83-16.95,96.04-10.86,187.63,11.38,282.32.32,1.35-.7,2.65-2.09,2.65h-77.4Z"/>
+  </g>
+</svg>

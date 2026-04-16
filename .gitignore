@@ -17,7 +17,3 @@ Thumbs.db
 
 # Dependencies (if Node is introduced)
 node_modules/
-
-# Nested projects tracked in their own repos
-BonfireAdminPortal/
-BonfireMarketingSite/
