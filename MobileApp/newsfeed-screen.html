@@ -59,9 +59,17 @@
           <div class="newsfeed-main">
             <div class="newsfeed-scroll">
               <header class="nf-header">
-                <h1>Newsfeed</h1>
-                <div class="nf-header-actions">
-                  <button type="button" class="nf-icon-btn nf-icon-btn--search" aria-label="Search">
+                <div class="nf-header-row">
+                  <h1>Newsfeed</h1>
+                  <div class="nf-header-actions">
+                    <button
+                      type="button"
+                      class="nf-icon-btn nf-icon-btn--search"
+                      id="nf-search-open-btn"
+                      aria-label="Search newsfeed"
+                      aria-expanded="false"
+                      aria-controls="nf-search-expand"
+                    >
                     <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
                       <path
                         d="M5.5 14C5.5 15.1162 5.71986 16.2215 6.14702 17.2528C6.57419 18.2841 7.20029 19.2211 7.98959 20.0104C8.77889 20.7997 9.71592 21.4258 10.7472 21.853C11.7785 22.2801 12.8838 22.5 14 22.5C15.1162 22.5 16.2215 22.2801 17.2528 21.853C18.2841 21.4258 19.2211 20.7997 20.0104 20.0104C20.7997 19.2211 21.4258 18.2841 21.853 17.2528C22.2801 16.2215 22.5 15.1162 22.5 14C22.5 12.8838 22.2801 11.7785 21.853 10.7472C21.4258 9.71592 20.7997 8.77889 20.0104 7.98959C19.2211 7.20029 18.2841 6.57419 17.2528 6.14702C16.2215 5.71986 15.1162 5.5 14 5.5C12.8838 5.5 11.7785 5.71986 10.7472 6.14702C9.71592 6.57419 8.77889 7.20029 7.98959 7.98959C7.20029 8.77889 6.57419 9.71592 6.14702 10.7472C5.71986 11.7785 5.5 12.8838 5.5 14Z"
@@ -101,18 +109,78 @@
                       </svg>
                     </button>
                   </div>
+                  </div>
+                </div>
+                <div id="nf-search-expand" class="nf-search-expand" aria-hidden="true">
+                  <div class="nf-search-expand-inner" role="search" aria-labelledby="nf-search-title">
+                    <h2 id="nf-search-title" class="nf-compose-visually-hidden">Search newsfeed</h2>
+                    <div class="nf-search-field">
+                      <svg class="nf-search-field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path d="M15.803 15.803 21 21" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                      </svg>
+                      <input
+                        type="search"
+                        id="nf-search-input"
+                        class="nf-search-input"
+                        placeholder="Search posts"
+                        autocomplete="off"
+                        autocorrect="off"
+                        spellcheck="false"
+                        enterkeyhint="search"
+                        aria-label="Search posts in this feed"
+                        tabindex="-1"
+                      />
+                      <button type="button" id="nf-search-close" class="nf-search-close" aria-label="Close search" tabindex="-1">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                        </svg>
+                      </button>
+                    </div>
+                    <p id="nf-search-status" class="nf-compose-visually-hidden" aria-live="polite"></p>
+                  </div>
                 </div>
               </header>
 
-              <div
-                class="nf-composer"
-                role="button"
-                tabindex="0"
-                aria-label="Start a new post. Share something with others."
-              >
-                <div class="nf-avatar nf-avatar--you" aria-hidden="true">You</div>
-                <div class="nf-composer-placeholder" aria-hidden="true">Share something with others</div>
-              </div>
+              <section class="nf-composer" aria-label="Share with your community">
+                <div class="nf-composer-prompt">
+                  <div class="nf-avatar nf-avatar--you" aria-hidden="true">You</div>
+                  <span class="nf-composer-prompt-text">Share something with Sunnyside</span>
+                </div>
+                <div class="nf-composer-actions" role="group" aria-label="Create a post, poll, or event">
+                  <button type="button" class="nf-composer-action" data-nf-compose="post">
+                    <span class="nf-composer-action-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                        <path d="M5.37659 9.5416C5.37659 9.22555 5.37659 9.06753 5.41229 8.91881C5.44394 8.78697 5.49615 8.66092 5.567 8.54531C5.64691 8.41491 5.75865 8.30317 5.98213 8.07969L12.1604 1.90142C12.6956 1.36619 13.5634 1.36619 14.0986 1.90142C14.6339 2.43665 14.6339 3.30443 14.0986 3.83965L7.92038 10.0179C7.6969 10.2414 7.58516 10.3531 7.45476 10.4331C7.33915 10.5039 7.2131 10.5561 7.08126 10.5878C6.93255 10.6235 6.77452 10.6235 6.45847 10.6235H5.37659V9.5416Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M7.34997 2.8252L6.56438 2.8252C4.31821 2.87964 3.19512 2.90686 2.38816 3.6883C1.5812 4.46974 1.55788 5.52464 1.51125 7.63443C1.49625 8.31281 1.49625 8.98719 1.51125 9.66557C1.55789 11.7754 1.58121 12.8303 2.38817 13.6117C3.19512 14.3931 4.31821 14.4204 6.56438 14.4748C7.94874 14.5084 6.7512 14.5084 8.13556 14.4748C10.3817 14.4204 11.5048 14.3931 12.3118 13.6117C13.1187 12.8303 13.1421 11.7754 13.1887 9.66557C13.1962 9.32638 13.1999 8.98812 13.1999 8.64993" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    <span>Post</span>
+                  </button>
+                  <button type="button" class="nf-composer-action" data-nf-compose="poll">
+                    <span class="nf-composer-action-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                        <path d="M8.66667 6.33301V4.06634C8.66667 3.69297 8.66667 3.50629 8.594 3.36368C8.53009 3.23824 8.4281 3.13625 8.30266 3.07234C8.16005 2.99967 7.97337 2.99967 7.6 2.99967H2M11.3333 9.66634V7.39967C11.3333 7.02631 11.3333 6.83962 11.2607 6.69701C11.1968 6.57157 11.0948 6.46959 10.9693 6.40567C10.8267 6.33301 10.64 6.33301 10.2667 6.33301H2M2 1.33301L2 14.6663M2 12.9997H12.9333C13.3067 12.9997 13.4934 12.9997 13.636 12.927C13.7614 12.8631 13.8634 12.7611 13.9273 12.6357C14 12.4931 14 12.3064 14 11.933V10.733C14 10.3596 14 10.173 13.9273 10.0303C13.8634 9.90491 13.7614 9.80292 13.636 9.739C13.4934 9.66634 13.3067 9.66634 12.9333 9.66634L2 9.66634L2 12.9997Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    <span>Poll</span>
+                  </button>
+                  <button type="button" class="nf-composer-action" data-nf-compose="event">
+                    <span class="nf-composer-action-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                        <path d="M14 7.66634V5.86634C14 4.74624 14 4.18618 13.782 3.75836C13.5903 3.38204 13.2843 3.07607 12.908 2.88433C12.4802 2.66634 11.9201 2.66634 10.8 2.66634H5.2C4.0799 2.66634 3.51984 2.66634 3.09202 2.88433C2.71569 3.07607 2.40973 3.38204 2.21799 3.75836C2 4.18618 2 4.74624 2 5.86634V11.4663C2 12.5864 2 13.1465 2.21799 13.5743C2.40973 13.9506 2.71569 14.2566 3.09202 14.4484C3.51984 14.6663 4.0799 14.6663 5.2 14.6663H8.33333M14 6.66634H2M10.6667 1.33301V3.99967M5.33333 1.33301V3.99967M12 13.9997V9.99967M10 11.9997H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    <span>Event</span>
+                  </button>
+                </div>
+              </section>
 
               <!-- Image post -->
               <article class="nf-post">
@@ -149,10 +217,14 @@
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="#icon-add-reaction"></use></svg>
                     </button>
                   </div>
-                  <button type="button" class="nf-comment-btn nf-comment-btn--ghost">
+                  <a
+                    href="./post-detail-screen.html"
+                    class="nf-comment-btn nf-comment-btn--ghost"
+                    aria-label="Open post to read or add comments"
+                  >
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="#icon-comment"></use></svg>
                     Comment
-                  </button>
+                  </a>
                 </div>
               </article>
 
@@ -196,7 +268,11 @@
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="#icon-add-reaction"></use></svg>
                     </button>
                   </div>
-                  <a href="./post-detail-screen.html" class="nf-comment-btn" aria-label="7 comments">
+                  <a
+                    href="./post-detail-screen.html"
+                    class="nf-comment-btn"
+                    aria-label="Open post — 7 comments, read or add yours"
+                  >
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="#icon-comment"></use></svg>
                     7
                   </a>
@@ -259,10 +335,14 @@
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="#icon-add-reaction"></use></svg>
                     </button>
                   </div>
-                  <button type="button" class="nf-comment-btn nf-comment-btn--ghost">
+                  <a
+                    href="./post-detail-screen.html"
+                    class="nf-comment-btn nf-comment-btn--ghost"
+                    aria-label="Open post to read or add comments"
+                  >
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="#icon-comment"></use></svg>
                     Comment
-                  </button>
+                  </a>
                 </div>
               </article>
 
@@ -299,10 +379,14 @@
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="#icon-add-reaction"></use></svg>
                     </button>
                   </div>
-                  <button type="button" class="nf-comment-btn" aria-label="2 comments">
+                  <a
+                    href="./post-detail-screen.html"
+                    class="nf-comment-btn"
+                    aria-label="Open post — 2 comments, read or add yours"
+                  >
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="#icon-comment"></use></svg>
                     2
-                  </button>
+                  </a>
                 </div>
               </article>
 
@@ -326,12 +410,22 @@
                   </button>
                 </div>
                 <h2 class="nf-event-title">Halloween Block Party</h2>
-                <p class="nf-event-meta">
-                  <span class="nf-event-meta-datetime">Oct 31 · 5pm</span>
-                  <span class="nf-event-meta-sep" aria-hidden="true"> · </span>
-                  <span class="nf-event-meta-rsvp">24 Yes, 2 Maybe</span>
-                </p>
-                <p class="nf-event-loc"><span class="nf-pin" aria-hidden="true">📍</span> The Mills Farm Clubhouse</p>
+                <div class="nf-event-meta">
+                  <div class="nf-event-meta-row">
+                    <svg class="nf-event-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.75" />
+                      <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                    </svg>
+                    <span>Thu, Oct 31 · 5:00 PM</span>
+                  </div>
+                  <div class="nf-event-meta-row">
+                    <svg class="nf-event-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 21.5s7.5-5.12 7.5-11.25a7.5 7.5 0 1 0-15 0C4.5 16.38 12 21.5 12 21.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+                      <circle cx="12" cy="10.25" r="2.5" stroke="currentColor" stroke-width="1.75" />
+                    </svg>
+                    <span>The Mills Farm Clubhouse</span>
+                  </div>
+                </div>
                 <div class="nf-post-media nf-post-media--event">
                   <img
                     src="https://images.unsplash.com/photo-1509557965875-b88c97052f0e?w=800&q=80&auto=format&fit=crop"
@@ -342,20 +436,33 @@
                   />
                 </div>
                 <p class="nf-event-desc">
-                  Please join us for the annual Halloween Block Party! All kids are welcome — we will be trick-or-treating at 6pm. Post a
-                  comment to let everyone know what food you will bring.
+                  Please join us for the annual Halloween Block Party! All kids are welcome — we will be trick-or-treating at 6pm.
                 </p>
-                <p class="nf-event-rsvp"><strong>Attending</strong> <button type="button" class="nf-link">Change</button></p>
+                <div class="nf-event-my-rsvp">
+                  <div class="nf-event-my-rsvp-head">
+                    <span class="nf-event-my-rsvp-label" id="nf-event-rsvp-lbl-halloween">Your RSVP</span>
+                    <span class="nf-event-rsvp-count" aria-label="24 going, 2 maybe">24 going · 2 maybe</span>
+                  </div>
+                  <div class="nf-event-rsvp-seg" role="radiogroup" aria-labelledby="nf-event-rsvp-lbl-halloween">
+                    <button type="button" class="nf-event-rsvp-seg-btn is-selected" aria-pressed="true">Going</button>
+                    <button type="button" class="nf-event-rsvp-seg-btn" aria-pressed="false">Maybe</button>
+                    <button type="button" class="nf-event-rsvp-seg-btn" aria-pressed="false">Can’t go</button>
+                  </div>
+                </div>
                 <div class="nf-post-foot">
                   <div class="nf-reactions">
                     <button type="button" class="nf-reaction-add" aria-label="Add reaction">
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="#icon-add-reaction"></use></svg>
                     </button>
                   </div>
-                  <button type="button" class="nf-comment-btn nf-comment-btn--ghost">
+                  <a
+                    href="./post-detail-screen.html"
+                    class="nf-comment-btn nf-comment-btn--ghost"
+                    aria-label="Open post to read or add comments"
+                  >
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="#icon-comment"></use></svg>
                     Comment
-                  </button>
+                  </a>
                 </div>
               </article>
             </div>
@@ -457,10 +564,7 @@
                     </svg>
                   </button>
                   <h2 id="nf-compose-title-post" class="nf-compose-title">New Post</h2>
-                  <div class="nf-compose-head-actions">
-                    <button type="button" class="nf-compose-save">Save</button>
-                    <button type="button" class="nf-compose-submit">Post</button>
-                  </div>
+                  <button type="button" class="nf-compose-submit">Post</button>
                 </header>
                 <div class="nf-compose-user">
                   <img
@@ -518,10 +622,7 @@
                     </svg>
                   </button>
                   <h2 id="nf-compose-title-poll" class="nf-compose-title">New Poll</h2>
-                  <div class="nf-compose-head-actions">
-                    <button type="button" class="nf-compose-save">Save</button>
-                    <button type="button" class="nf-compose-submit">Post</button>
-                  </div>
+                  <button type="button" class="nf-compose-submit">Post</button>
                 </header>
                 <div class="nf-compose-user">
                   <img
@@ -657,10 +758,7 @@
                     </svg>
                   </button>
                   <h2 id="nf-compose-title-event" class="nf-compose-title">New Event</h2>
-                  <div class="nf-compose-head-actions">
-                    <button type="button" class="nf-compose-save">Save</button>
-                    <button type="button" class="nf-compose-submit">Post</button>
-                  </div>
+                  <button type="button" class="nf-compose-submit">Post</button>
                 </header>
                 <div class="nf-compose-user">
                   <img
@@ -788,16 +886,10 @@
                       <input type="number" id="nf-compose-time-minute" class="nf-compose-time-input" min="0" max="59" value="59" />
                       <span class="nf-compose-time-cap">Minute</span>
                     </label>
-                  </div>
-                  <div class="nf-compose-ampm" role="radiogroup" aria-label="AM or PM">
-                    <label class="nf-compose-ampm-opt">
-                      <input type="radio" name="nf-compose-ampm" value="AM" />
-                      <span>AM</span>
-                    </label>
-                    <label class="nf-compose-ampm-opt">
-                      <input type="radio" name="nf-compose-ampm" value="PM" checked />
-                      <span>PM</span>
-                    </label>
+                    <div class="nf-compose-ampm" role="radiogroup" aria-label="AM or PM">
+                      <button type="button" class="nf-compose-ampm-btn" role="radio" aria-checked="false" data-ampm="AM">AM</button>
+                      <button type="button" class="nf-compose-ampm-btn is-selected" role="radio" aria-checked="true" data-ampm="PM">PM</button>
+                    </div>
                   </div>
                   <div class="nf-compose-picker-footer">
                     <button type="button" class="nf-compose-picker-cancel" data-nf-picker-dismiss="time">Cancel</button>

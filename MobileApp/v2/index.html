@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bonfire mobile — V2 style preview</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 24px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left));
+        font-family: "Figtree", system-ui, sans-serif;
+        background: #f8f7f6;
+        color: #1c1917;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .lede {
+        margin: 0 0 24px;
+        max-width: 52ch;
+        line-height: 1.55;
+        color: #57534e;
+        font-size: 15px;
+      }
+
+      table {
+        width: 100%;
+        max-width: 720px;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow:
+          0 1px 2px rgba(15, 23, 42, 0.04),
+          0 4px 16px rgba(15, 23, 42, 0.06);
+        border: 1px solid #d5d7da;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 12px 16px;
+        border-bottom: 1px solid #e7e5e4;
+        font-size: 14px;
+      }
+
+      th {
+        background: #fafaf9;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #78716c;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      td:first-child {
+        font-weight: 600;
+        color: #44403c;
+      }
+
+      a {
+        color: #024644;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      code {
+        font-size: 12px;
+        background: #f5f5f4;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Mobile app — V2 stylesheet</h1>
+    <p class="lede">
+      Pages in this folder mirror the root <code>MobileApp/*.html</code> markup and add
+      <code>mobile-app-v2.css</code> for Admin-aligned radius, borders, shadows, and slightly larger
+      touch targets. Open a pair in two tabs or windows to compare.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Area</th>
+          <th scope="col">Current</th>
+          <th scope="col">V2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Get started</td>
+          <td><a href="../auth-get-started.html">auth-get-started.html</a></td>
+          <td><a href="./auth-get-started.html">auth-get-started.html</a></td>
+        </tr>
+        <tr>
+          <td>Create account</td>
+          <td><a href="../auth-create-account.html">auth-create-account.html</a></td>
+          <td><a href="./auth-create-account.html">auth-create-account.html</a></td>
+        </tr>
+        <tr>
+          <td>Create residence</td>
+          <td><a href="../auth-create-residence.html">auth-create-residence.html</a></td>
+          <td><a href="./auth-create-residence.html">auth-create-residence.html</a></td>
+        </tr>
+        <tr>
+          <td>File Hub</td>
+          <td><a href="../filehub-screen.html">filehub-screen.html</a></td>
+          <td><a href="./filehub-screen.html">filehub-screen.html</a></td>
+        </tr>
+        <tr>
+          <td>Events</td>
+          <td><a href="../events-screen.html">events-screen.html</a></td>
+          <td><a href="./events-screen.html">events-screen.html</a></td>
+        </tr>
+        <tr>
+          <td>Amenities</td>
+          <td><a href="../amenities-screen.html">amenities-screen.html</a></td>
+          <td><a href="./amenities-screen.html">amenities-screen.html</a></td>
+        </tr>
+        <tr>
+          <td>Dues</td>
+          <td><a href="../dues-assessments-screen.html">dues-assessments-screen.html</a></td>
+          <td><a href="./dues-assessments-screen.html">dues-assessments-screen.html</a></td>
+        </tr>
+        <tr>
+          <td>All V2 pages</td>
+          <td>—</td>
+          <td>34 screens (same filenames as root)</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

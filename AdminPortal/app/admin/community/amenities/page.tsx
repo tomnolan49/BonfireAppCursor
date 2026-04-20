@@ -9,7 +9,7 @@ import { BonfireToggle } from "@/components/ui/BonfireToggle";
 import {
   Plus, X, Check, Search, MoreHorizontal,
   Camera, DollarSign, Clock, CheckCircle2, XCircle,
-  AlertTriangle, Pencil, Trash2, CalendarDays, Info, ArrowRight,
+  AlertTriangle, Pencil, Trash2, CalendarDays, Info, ChevronRight,
   CalendarClock,
 } from "lucide-react";
 import {
@@ -649,35 +649,43 @@ function AmenityPanel({
 function ReservationRow({
   res,
   onClick,
+  onApprove,
+  onReject,
 }: {
   res: MockReservation;
   onClick: () => void;
+  /** When provided (pending rows), renders inline Approve / Reject buttons instead of the status pill. */
+  onApprove?: () => void;
+  onReject?: () => void;
 }) {
   const cfg = STATUS_CONFIG[res.status];
+  const hasInlineActions = res.status === "Pending" && !!onApprove && !!onReject;
 
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="w-full flex items-center gap-4 px-5 py-4 hover:bg-gray-lightest/60 transition-colors border-b border-border-primary last:border-0 text-left group"
-    >
-      <div className="w-9 h-9 rounded-xl bg-cypress/10 flex items-center justify-center flex-shrink-0">
-        <BonfireIcon id="amenities" size={16} className="text-cypress" />
-      </div>
-
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 flex-wrap">
-          <p className="text-sm font-semibold text-text-primary">{res.residentName}</p>
-          <span className="text-xs text-text-secondary">·</span>
-          <p className="text-xs text-text-secondary truncate">{res.amenityName}</p>
+    <div className="group flex items-center gap-4 px-5 py-4 hover:bg-gray-lightest/60 transition-colors border-b border-border-primary last:border-0">
+      <button
+        type="button"
+        onClick={onClick}
+        className="flex flex-1 min-w-0 items-center gap-4 text-left"
+      >
+        <div className="w-9 h-9 rounded-xl bg-cypress/10 flex items-center justify-center flex-shrink-0">
+          <BonfireIcon id="amenities" size={16} className="text-cypress" />
         </div>
-        <p className="text-xs text-text-secondary mt-0.5 truncate">{res.residentAddress}</p>
-      </div>
 
-      <div className="hidden md:block flex-shrink-0 text-right">
-        <p className="text-xs font-semibold text-text-primary">{res.date}</p>
-        <p className="text-[10px] text-text-secondary">{res.timeSlot}</p>
-      </div>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <p className="text-sm font-semibold text-text-primary">{res.residentName}</p>
+            <span className="text-xs text-text-secondary">·</span>
+            <p className="text-xs text-text-secondary truncate">{res.amenityName}</p>
+          </div>
+          <p className="text-xs text-text-secondary mt-0.5 truncate">{res.residentAddress}</p>
+        </div>
+
+        <div className="hidden md:block flex-shrink-0 text-right">
+          <p className="text-xs font-semibold text-text-primary">{res.date}</p>
+          <p className="text-[10px] text-text-secondary">{res.timeSlot}</p>
+        </div>
+      </button>
 
       {(res.feeAmount || res.depositAmount) && (
         <div className="hidden lg:flex items-center gap-1 flex-shrink-0">
@@ -689,12 +697,35 @@ function ReservationRow({
         </div>
       )}
 
-      <span className={`flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-lg border flex-shrink-0 ${cfg.bg} ${cfg.color} ${cfg.border}`}>
-        {cfg.icon} {cfg.label}
-      </span>
+      {hasInlineActions ? (
+        <div className="flex items-center gap-1.5 flex-shrink-0">
+          <button
+            type="button"
+            onClick={onApprove}
+            className="flex items-center gap-1 rounded-lg border border-cypress/30 bg-cypress/8 hover:bg-cypress/15 px-2.5 py-1 text-[11px] font-semibold text-cypress transition-colors"
+          >
+            <CheckCircle2 size={11} /> Approve
+          </button>
+          <button
+            type="button"
+            onClick={onReject}
+            className="flex items-center gap-1 rounded-lg border border-bonfire/30 bg-bonfire/8 hover:bg-bonfire/15 px-2.5 py-1 text-[11px] font-semibold text-bonfire transition-colors"
+          >
+            <XCircle size={11} /> Reject
+          </button>
+        </div>
+      ) : (
+        <span className={`flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-lg border flex-shrink-0 ${cfg.bg} ${cfg.color} ${cfg.border}`}>
+          {cfg.icon} {cfg.label}
+        </span>
+      )}
 
-      <ArrowRight size={13} className="text-text-secondary flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
-    </button>
+      <ChevronRight
+        size={14}
+        aria-hidden
+        className="text-text-secondary flex-shrink-0"
+      />
+    </div>
   );
 }
 
@@ -728,7 +759,9 @@ export default function AmenitiesPage() {
       r.id === id ? { ...r, status: "Approved" as const, approvedBy: MOCK_ADMIN, actionDate: TODAY } : r
     );
     setReservations(updated);
-    setSelectedReservation(updated.find((r) => r.id === id));
+    if (selectedReservation?.id === id) {
+      setSelectedReservation(updated.find((r) => r.id === id));
+    }
   };
 
   const rejectReservation = (id: string) => {
@@ -736,7 +769,9 @@ export default function AmenitiesPage() {
       r.id === id ? { ...r, status: "Rejected" as const, rejectedBy: MOCK_ADMIN, actionDate: TODAY } : r
     );
     setReservations(updated);
-    setSelectedReservation(updated.find((r) => r.id === id));
+    if (selectedReservation?.id === id) {
+      setSelectedReservation(updated.find((r) => r.id === id));
+    }
   };
 
   const filteredReservations = reservations.filter((r) => {
@@ -750,6 +785,20 @@ export default function AmenitiesPage() {
   });
 
   const pendingCount = reservations.filter((r) => r.status === "Pending").length;
+
+  const approveAllVisiblePending = () => {
+    const ids = new Set(filteredReservations.filter((r) => r.status === "Pending").map((r) => r.id));
+    if (ids.size === 0) return;
+    const updated = reservations.map((r) =>
+      ids.has(r.id)
+        ? { ...r, status: "Approved" as const, approvedBy: MOCK_ADMIN, actionDate: TODAY }
+        : r
+    );
+    setReservations(updated);
+    if (selectedReservation && ids.has(selectedReservation.id)) {
+      setSelectedReservation(updated.find((r) => r.id === selectedReservation.id));
+    }
+  };
 
   return (
     <div>
@@ -765,7 +814,7 @@ export default function AmenitiesPage() {
         </div>
 
         {/* Main tabs — Reservations first */}
-        <div className="flex items-center gap-1 border-b border-border-primary">
+        <div className="flex items-center gap-1 border-b border-border-primary w-fit">
           {(["reservations", "amenities"] as MainTab[]).map((t) => (
             <button
               key={t}
@@ -828,11 +877,18 @@ export default function AmenitiesPage() {
             </div>
 
             {resTab === "pending" && filteredReservations.length > 0 && (
-              <div className="flex items-center gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
+              <div className="flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
                 <AlertTriangle size={14} className="text-amber-600 flex-shrink-0" />
-                <p className="text-sm text-amber-800">
+                <p className="text-sm text-amber-800 flex-1">
                   <span className="font-semibold">{filteredReservations.length} reservation{filteredReservations.length !== 1 ? "s" : ""}</span> awaiting your approval.
                 </p>
+                <button
+                  type="button"
+                  onClick={approveAllVisiblePending}
+                  className="flex items-center gap-1.5 rounded-lg bg-cypress hover:bg-cypress/90 text-white px-3 py-1.5 text-xs font-semibold transition-colors flex-shrink-0"
+                >
+                  <CheckCircle2 size={12} /> Approve all
+                </button>
               </div>
             )}
 
@@ -846,7 +902,13 @@ export default function AmenitiesPage() {
                 </div>
               ) : (
                 filteredReservations.map((r) => (
-                  <ReservationRow key={r.id} res={r} onClick={() => setSelectedReservation(r)} />
+                  <ReservationRow
+                    key={r.id}
+                    res={r}
+                    onClick={() => setSelectedReservation(r)}
+                    onApprove={resTab === "pending" ? () => approveReservation(r.id) : undefined}
+                    onReject={resTab === "pending" ? () => rejectReservation(r.id) : undefined}
+                  />
                 ))
               )}
             </div>

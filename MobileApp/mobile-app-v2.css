@@ -1,0 +1,246 @@
+/**
+ * Bonfire mobile — V2 visual layer (load after screen CSS).
+ * Aligns radius, borders, shadows, and touch targets with AdminPortal card/input
+ * patterns while keeping markup and IA unchanged.
+ */
+
+:root {
+  /* Admin-adjacent surfaces (rounded-2xl / border-border-primary / shadow-card) */
+  --radius-ui: 18px;
+  --radius-ui-sm: 14px;
+  --shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 4px 16px rgba(15, 23, 42, 0.06);
+  --bf-header-stack-gap: 14px;
+  --bf-header-title-main-size: 24px;
+  --light-gray: var(--ds-border-primary);
+}
+
+/* —— Auth (resident onboarding) —— */
+.auth-field {
+  margin-bottom: 20px;
+}
+
+.auth-field label,
+.auth-label {
+  margin-bottom: 8px;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+
+.auth-input {
+  min-height: 52px;
+  padding: 14px 16px;
+  border: 1px solid var(--ds-border-primary);
+  border-radius: var(--radius-ui-sm);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+}
+
+.auth-input:focus {
+  outline-width: 3px;
+  box-shadow: 0 0 0 3px rgba(2, 116, 113, 0.12);
+}
+
+.auth-hint,
+.auth-foot-help {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.auth-method {
+  min-height: 52px;
+  padding: 14px 18px;
+  border-color: var(--ds-border-primary);
+  border-radius: var(--radius-ui-sm);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+}
+
+.btn-auth-primary,
+.btn-auth-secondary {
+  min-height: 52px;
+  border-radius: var(--radius-ui-sm);
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.btn-auth-secondary {
+  border-width: 1.5px;
+}
+
+.auth-header h1 {
+  letter-spacing: -0.02em;
+}
+
+/* —— File Hub —— */
+.fh-search {
+  height: 48px;
+  padding-left: 44px;
+  border-radius: var(--radius-ui-sm);
+  border-color: var(--ds-border-primary);
+  font-size: 16px;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+}
+
+.fh-file-list {
+  border-radius: var(--radius-ui);
+  border: 1px solid color-mix(in srgb, var(--ds-border-primary) 85%, transparent);
+}
+
+.fh-file-row {
+  min-height: 52px;
+  padding: 14px 16px;
+}
+
+.fh-file-name {
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.fh-file-sub {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.fh-section-title {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+/* —— Events —— */
+.evt-list {
+  gap: 12px;
+}
+
+.evt-card {
+  padding: 14px 16px;
+  border-color: var(--ds-border-primary);
+  border-radius: var(--radius-ui);
+}
+
+.evt-card h4 {
+  font-size: 16px;
+}
+
+.evt-card__meta {
+  font-size: 15px;
+}
+
+.evt-card__copy {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.evt-hero {
+  padding: 16px 16px 14px;
+  border-radius: var(--radius-ui);
+}
+
+.evt-hero h2 {
+  font-size: 18px;
+}
+
+.evt-section-title {
+  font-size: 15px;
+}
+
+.evt-btn-primary,
+.evt-btn-secondary {
+  min-height: 48px;
+  border-radius: var(--radius-ui-sm);
+}
+
+/* —— Dues —— */
+.dues-card,
+.dues-row {
+  border-radius: var(--radius-ui-sm);
+  border-color: var(--ds-border-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.dues-card {
+  padding: 16px;
+}
+
+.dues-balance {
+  font-size: 32px;
+}
+
+.dues-section-title {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.dues-list {
+  gap: 12px;
+}
+
+.dues-row {
+  min-height: 52px;
+  padding: 14px;
+}
+
+.dues-row-title {
+  font-size: 15px;
+}
+
+.dues-row-sub {
+  font-size: 13px;
+}
+
+.dues-row-amount {
+  font-size: 15px;
+}
+
+.dues-btn-primary,
+.dues-btn-secondary {
+  min-height: 50px;
+  font-size: 16px;
+}
+
+/* —— Amenities —— */
+.screen.screen--amenities .amen-scroll {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+.amen-res-card {
+  border-color: var(--ds-border-primary);
+}
+
+.amen-res-card__title {
+  font-size: 16px;
+}
+
+.amen-section-title {
+  font-size: 16px;
+}
+
+.amen-card-figma {
+  border-color: color-mix(in srgb, var(--ds-border-primary) 90%, transparent);
+}
+
+.amen-card-figma__desc {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.amen-card-figma__btn {
+  min-height: 48px;
+}
+
+/* —— Tab bar: clearer labels —— */
+.tabbar-pill .tab small {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-input:focus,
+  .fh-search:focus {
+    transition: none;
+  }
+}

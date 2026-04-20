@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { StepIndicator } from "@/components/ui/StepIndicator";
 import { Step1Basics } from "@/components/wizard/Step1Basics";
@@ -8,16 +8,23 @@ import { Step2AI } from "@/components/wizard/Step2AI";
 import { Step3Plan } from "@/components/wizard/Step3Plan";
 import { Step5Invites, type ResidentInvite } from "@/components/wizard/Step5Invites";
 import { Step5Review } from "@/components/wizard/Step5Review";
+import { OnboardingWelcomeOverlay } from "@/components/wizard/OnboardingWelcomeOverlay";
 import {
   MOCK_COMMUNITY,
   MOCK_AMENITIES,
   MOCK_VIOLATIONS,
   MOCK_RESIDENTS,
   OPTIONAL_FEATURES,
+  PLANS,
+  type MockResident,
   type ViolationCategory,
 } from "@/lib/mock-data";
+import type { RecurringPaymentMethod } from "@/lib/onboarding-types";
 
-const STEPS = ["Community", "AI Setup", "Plan & Features", "Invites", "Launch"];
+const STEPS = ["Community", "AI", "Plan", "Invites", "Launch"];
+
+/** Onboarding assumes full platform access; modules are managed later in settings. */
+const ONBOARDING_ALL_FEATURES = new Set(OPTIONAL_FEATURES.map((f) => f.id));
 
 export default function StartPage() {
   const [step, setStep] = useState(0);
@@ -27,7 +34,6 @@ export default function StartPage() {
     name: MOCK_COMMUNITY.name,
     city: MOCK_COMMUNITY.city,
     state: MOCK_COMMUNITY.state,
-    zip: MOCK_COMMUNITY.zip,
     type: MOCK_COMMUNITY.type,
     photo: null as string | null,
   });
@@ -38,28 +44,38 @@ export default function StartPage() {
   const [violations, setViolations] = useState<ViolationCategory[]>(
     MOCK_VIOLATIONS.map((v) => ({ ...v }))
   );
+  /** Set when AI analysis completes; controls plan-step recommendation line only. */
+  const [aiIdentifiedResidenceCount, setAiIdentifiedResidenceCount] = useState<number | null>(null);
 
-  // Step 3 data — plan + features combined
-  const [plan, setPlan] = useState("community");
-  const [enabledFeatures, setEnabledFeatures] = useState<Set<string>>(
-    new Set(OPTIONAL_FEATURES.filter((_, i) => i < 4).map((f) => f.id))
-  );
+  const handleAnalysisComplete = useCallback(() => {
+    setAiIdentifiedResidenceCount(MOCK_RESIDENTS.length);
+  }, []);
 
-  // Step 4 data — invites
-  const [invites, setInvites] = useState<ResidentInvite[]>(
-    MOCK_RESIDENTS.map((r) => ({
-      residentId: r.id,
-      method: r.email ? "email" : "sms",
-      role: r.role as ResidentInvite["role"],
-    }))
-  );
+  // Step 3 — plan + billing on one screen
+  const [plan, setPlan] = useState("firewood");
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">("monthly");
+  const [paymentMethod, setPaymentMethod] = useState<RecurringPaymentMethod | null>(null);
 
-  const toggleFeature = (id: string) => {
-    setEnabledFeatures((prev) => {
-      const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
+  // Invites (optional) — table empty when AI setup was skipped; seeded from mock when AI identified residents
+  const [inviteResidents, setInviteResidents] = useState<MockResident[]>([]);
+  const [invites, setInvites] = useState<ResidentInvite[]>([]);
+
+  useEffect(() => {
+    if (step !== 3) return;
+    setInviteResidents((prev) => {
+      if (prev.length > 0) return prev;
+      return aiIdentifiedResidenceCount != null ? MOCK_RESIDENTS.map((r) => ({ ...r })) : [];
     });
+  }, [step, aiIdentifiedResidenceCount]);
+
+  const handlePlanSelect = (id: string) => {
+    setPlan(id);
+    const p = PLANS.find((x) => x.id === id);
+    if (p?.priceMonthly === 0 || p?.priceMonthly == null) {
+      setPaymentMethod("none");
+    } else {
+      setPaymentMethod(null);
+    }
   };
 
   const next = () => setStep((s) => Math.min(s + 1, STEPS.length - 1));
@@ -69,9 +85,9 @@ export default function StartPage() {
     <div className="min-h-screen bg-bg-base flex flex-col">
       {/* Top bar */}
       <header className="sticky top-0 z-20 border-b border-border-primary bg-white/80 backdrop-blur-sm">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-6">
           <Logo size="lg" />
-          <div className="flex">
+          <div className="flex min-w-0 flex-1 justify-end pl-2 sm:pl-4">
             <StepIndicator steps={STEPS} current={step} />
           </div>
         </div>
@@ -96,6 +112,7 @@ export default function StartPage() {
               onDescriptionChange={setDescription}
               onAmenitiesChange={setAmenities}
               onViolationsChange={setViolations}
+              onAnalysisComplete={handleAnalysisComplete}
               onNext={next}
               onSkip={next}
             />
@@ -103,17 +120,22 @@ export default function StartPage() {
           {step === 2 && (
             <Step3Plan
               selectedPlan={plan}
-              residentCount={MOCK_RESIDENTS.length}
-              enabledFeatures={enabledFeatures}
-              onSelect={setPlan}
-              onToggle={toggleFeature}
+              billingCycle={billingCycle}
+              onBillingCycleChange={setBillingCycle}
+              residentCount={aiIdentifiedResidenceCount ?? MOCK_RESIDENTS.length}
+              aiIdentifiedResidenceCount={aiIdentifiedResidenceCount}
+              onSelect={handlePlanSelect}
+              paymentMethod={paymentMethod}
+              onPaymentMethodChange={setPaymentMethod}
               onNext={next}
               onBack={back}
             />
           )}
           {step === 3 && (
             <Step5Invites
-              residents={MOCK_RESIDENTS}
+              communityName={basics.name}
+              residents={inviteResidents}
+              onResidentsChange={setInviteResidents}
               selectedPlanId={plan}
               invites={invites}
               onInvitesChange={setInvites}
@@ -129,7 +151,10 @@ export default function StartPage() {
                 amenities,
                 violations,
                 plan,
-                features: enabledFeatures,
+                billingCycle,
+                features: ONBOARDING_ALL_FEATURES,
+                paymentMethod: paymentMethod ?? "none",
+                inviteCount: invites.length,
               }}
               onBack={back}
             />
@@ -144,6 +169,8 @@ export default function StartPage() {
           <a href="#" className="underline hover:text-text-primary">Terms of Service</a>
         </p>
       </footer>
+
+      <OnboardingWelcomeOverlay />
     </div>
   );
 }

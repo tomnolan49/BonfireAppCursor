@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bonfire" />
+    <meta name="theme-color" content="#d4cec7" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <script src="../bonfire-pwa-standalone.js"></script>
+    <meta name="view-transition" content="same-origin" />
+    <link rel="stylesheet" href="../bonfire-view-transitions.css" />
+    <script src="../bonfire-view-transition-types.js"></script>
+    <title>Bonfire — Invitation code</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../auth-flow.css" />
+    <script src="../auth-form-validate.js" defer></script>
+    <link rel="stylesheet" href="../mobile-app-v2.css" />
+  </head>
+  <body>
+    <div class="device-preview">
+      <div class="device-frame">
+        <main class="screen screen--auth">
+          <header class="auth-header">
+            <a class="auth-back bf-header-glyph bf-nav-back" href="./auth-get-started.html" aria-label="Back">
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11.1932 21.883C11.486 22.1759 11.486 22.6507 11.1932 22.9435C10.9004 23.2362 10.4255 23.2362 10.1327 22.9435L3.2196 16.0304L3.16785 15.9738C2.92763 15.6793 2.9452 15.2445 3.2196 14.9699L10.1327 8.05679C10.4256 7.76403 10.9004 7.76398 11.1932 8.05679C11.486 8.34966 11.486 8.82448 11.1932 9.11734L4.81042 15.5002L11.1932 21.883Z" fill="currentColor" /></svg>
+            </a>
+            <h1>Join your community</h1>
+          </header>
+          <div class="auth-main">
+            <p class="auth-hint" style="margin-top: 0">
+              Enter the invitation code you received from your community manager or welcome packet.
+            </p>
+            <form
+              class="auth-form--validate"
+              action="./auth-community-found.html"
+              method="get"
+              style="margin-top: 24px"
+              novalidate
+            >
+              <div class="auth-field">
+                <label for="invite-code">Invitation code</label>
+                <input
+                  id="invite-code"
+                  class="auth-input"
+                  name="code"
+                  type="text"
+                  autocomplete="one-time-code"
+                  placeholder="e.g. MILLS-4821"
+                  required
+                />
+              </div>
+              <button class="btn-auth-primary" type="submit">Continue</button>
+            </form>
+            <p class="auth-foot-help">
+              Invited by someone at your residence (not the whole community)?
+              <a href="./auth-join-household.html">Enter your residence invite code</a>
+            </p>
+
+            <p class="auth-foot-help">
+              Don’t have a code?
+              <a href="./auth-get-started.html">Go back</a>
+            </p>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

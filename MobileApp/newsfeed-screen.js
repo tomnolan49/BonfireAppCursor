@@ -66,6 +66,7 @@
   if (trigger && menu && backdrop) {
     trigger.addEventListener("click", function (e) {
       e.stopPropagation();
+      closeNewsfeedSearch();
       setOpen(!isOpen());
     });
 
@@ -87,6 +88,15 @@
       if (isOpen()) positionPostActionsMenu();
     });
   }
+
+  document.querySelectorAll(".nf-composer-action[data-nf-compose]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      var kind = btn.getAttribute("data-nf-compose");
+      closeNewsfeedSearch();
+      if (kind) openComposeSheet(kind);
+    });
+  });
 
   /* —— Compose sheets (Post / Poll / Event) —— */
   var composeLayer = document.getElementById("nf-compose-layer");
@@ -219,8 +229,8 @@
     if (m > 59) m = 59;
     if (hourEl) hourEl.value = String(h);
     if (minEl) minEl.value = String(m);
-    var ampm = document.querySelector('input[name="nf-compose-ampm"]:checked');
-    var ap = ampm ? ampm.value : "PM";
+    var ampm = document.querySelector(".nf-compose-ampm-btn.is-selected");
+    var ap = ampm ? ampm.getAttribute("data-ampm") || "PM" : "PM";
     var el = timeApplyTargetId ? document.getElementById(timeApplyTargetId) : null;
     if (el) {
       var mm = m < 10 ? "0" + m : String(m);
@@ -347,6 +357,17 @@
       timePickerRoot.addEventListener("click", function (e) {
         var d = e.target.closest("[data-nf-picker-dismiss]");
         if (d && d.getAttribute("data-nf-picker-dismiss") === "time") closeTimePicker();
+        var seg = e.target.closest(".nf-compose-ampm-btn");
+        if (seg) {
+          var group = seg.parentElement;
+          if (group) {
+            group.querySelectorAll(".nf-compose-ampm-btn").forEach(function (b) {
+              var on = b === seg;
+              b.classList.toggle("is-selected", on);
+              b.setAttribute("aria-checked", on ? "true" : "false");
+            });
+          }
+        }
       });
     }
 
@@ -581,6 +602,9 @@
   var pickerBody = document.getElementById("nf-emoji-picker-body");
   var pickerSearch = document.getElementById("nf-emoji-picker-search");
   var activeReactionsEl = null;
+  var pickerAnchorEl = null;
+  /** Horizontal anchor from the tap (clientX); null uses button center */
+  var pickerPointerClientX = null;
   var currentCategoryId = "frequent";
 
   function matchesSearch(emoji, q) {
@@ -668,26 +692,47 @@
     pickerRoot.setAttribute("aria-hidden", "true");
     if (newsfeedScreen) newsfeedScreen.classList.remove("nf-emoji-picker-open");
     activeReactionsEl = null;
+    pickerAnchorEl = null;
+    pickerPointerClientX = null;
     if (pickerSearch) pickerSearch.value = "";
   }
 
   function positionPicker() {
-    if (!pickerPanel || !newsfeedScreen) return;
-    var main = newsfeedScreen.querySelector(".newsfeed-main");
-    if (!main) return;
-    var mainRect = main.getBoundingClientRect();
-    var header = main.querySelector(".nf-header");
-    var headerBottom = header ? header.getBoundingClientRect().bottom : mainRect.top;
+    if (!pickerPanel || !pickerRoot || !pickerAnchorEl) return;
+    var rootRect = pickerRoot.getBoundingClientRect();
+    var anchorRect = pickerAnchorEl.getBoundingClientRect();
     var margin = 12;
-    var w = Math.min(288, Math.max(200, mainRect.width - margin * 2));
+    var gap = 8;
+    var rootW = rootRect.width;
+    var rootH = rootRect.height;
+
+    var w = Math.min(288, Math.max(200, rootW - margin * 2));
     pickerPanel.style.width = w + "px";
-    pickerPanel.style.left = "50%";
-    pickerPanel.style.transform = "translateX(-50%)";
-    var top = headerBottom - mainRect.top + 8;
-    var panelH = pickerPanel.offsetHeight || 320;
-    var maxTop = mainRect.height - panelH - margin;
-    if (top > maxTop) top = Math.max(margin, maxTop);
-    if (top < margin) top = margin;
+    pickerPanel.style.transform = "none";
+
+    var panelH = pickerPanel.offsetHeight || pickerPanel.getBoundingClientRect().height || 320;
+
+    var centerXRel =
+      pickerPointerClientX != null
+        ? pickerPointerClientX - rootRect.left
+        : anchorRect.left + anchorRect.width / 2 - rootRect.left;
+    var left = centerXRel - w / 2;
+    if (left < margin) left = margin;
+    if (left + w > rootW - margin) left = Math.max(margin, rootW - margin - w);
+    pickerPanel.style.left = left + "px";
+
+    var anchorBottom = anchorRect.bottom - rootRect.top;
+    var anchorTop = anchorRect.top - rootRect.top;
+    var belowTop = anchorBottom + gap;
+    var aboveTop = anchorTop - gap - panelH;
+    var top;
+    if (belowTop + panelH <= rootH - margin) {
+      top = belowTop;
+    } else if (aboveTop >= margin) {
+      top = aboveTop;
+    } else {
+      top = Math.max(margin, Math.min(belowTop, rootH - margin - panelH));
+    }
     pickerPanel.style.top = top + "px";
   }
 
@@ -748,9 +793,12 @@
     pickerTabs.style.display = "none";
   }
 
-  function openEmojiPicker(addBtn) {
+  function openEmojiPicker(addBtn, pointerClientX) {
     if (!pickerRoot || !addBtn) return;
+    closeNewsfeedSearch();
     activeReactionsEl = addBtn.closest(".nf-reactions");
+    pickerAnchorEl = addBtn;
+    pickerPointerClientX = typeof pointerClientX === "number" ? pointerClientX : null;
     pickerRoot.hidden = false;
     pickerRoot.setAttribute("aria-hidden", "false");
     if (newsfeedScreen) newsfeedScreen.classList.add("nf-emoji-picker-open");
@@ -833,9 +881,30 @@
       if (addBtn && newsfeedScroll.contains(addBtn)) {
         e.preventDefault();
         e.stopPropagation();
-        openEmojiPicker(addBtn);
+        openEmojiPicker(addBtn, e.clientX);
+        return;
+      }
+      var rsvpBtn = e.target.closest(".nf-event-rsvp-seg-btn");
+      if (rsvpBtn && newsfeedScroll.contains(rsvpBtn)) {
+        e.preventDefault();
+        var seg = rsvpBtn.closest(".nf-event-rsvp-seg");
+        if (!seg) return;
+        seg.querySelectorAll(".nf-event-rsvp-seg-btn").forEach(function (b) {
+          var on = b === rsvpBtn;
+          b.classList.toggle("is-selected", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
       }
     });
+
+    newsfeedScroll.addEventListener(
+      "scroll",
+      function () {
+        if (!isEmojiPickerOpen() || !pickerAnchorEl) return;
+        positionPicker();
+      },
+      { passive: true }
+    );
   }
 
   if (pickerRoot && pickerBackdrop && pickerBody && pickerSearch) {
@@ -862,7 +931,7 @@
       } else {
         showCategory(currentCategoryId);
       }
-      if (activeReactionsEl) positionPicker();
+      if (pickerAnchorEl) positionPicker();
     });
 
     pickerBody.addEventListener("click", function (e) {
@@ -877,8 +946,112 @@
     });
 
     window.addEventListener("resize", function () {
-      if (!isEmojiPickerOpen() || !activeReactionsEl) return;
+      if (!isEmojiPickerOpen() || !pickerAnchorEl) return;
       positionPicker();
+    });
+  }
+
+  var searchHeader = document.querySelector(".nf-header");
+  var searchExpand = document.getElementById("nf-search-expand");
+  var searchInput = document.getElementById("nf-search-input");
+  var searchClose = document.getElementById("nf-search-close");
+  var searchOpenBtn = document.getElementById("nf-search-open-btn");
+  var searchStatus = document.getElementById("nf-search-status");
+  var searchScroll = document.querySelector(".newsfeed-scroll");
+
+  function tokenizeNewsfeedSearch(q) {
+    return String(q || "")
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function applyNewsfeedSearchFilter(raw) {
+    if (!searchScroll) return;
+    var articles = searchScroll.querySelectorAll("article.nf-post");
+    var tokens = tokenizeNewsfeedSearch(raw);
+    var n = 0;
+    articles.forEach(function (article) {
+      if (!article.dataset.nfSearchBlob) {
+        article.dataset.nfSearchBlob = article.textContent.replace(/\s+/g, " ").trim().toLowerCase();
+      }
+      var blob = article.dataset.nfSearchBlob;
+      var ok = tokens.length === 0 || tokens.every(function (t) {
+        return blob.indexOf(t) !== -1;
+      });
+      article.hidden = !ok;
+      if (ok) n += 1;
+    });
+    if (!searchStatus) return;
+    if (tokens.length === 0) {
+      searchStatus.textContent = "";
+      return;
+    }
+    searchStatus.textContent = n === 0
+      ? "No posts match."
+      : n === 1 ? "1 post matches." : n + " posts match.";
+  }
+
+  function isNewsfeedSearchOpen() {
+    return !!(searchHeader && searchHeader.classList.contains("is-search-open"));
+  }
+
+  function closeNewsfeedSearch() {
+    if (!searchHeader || !searchExpand) return;
+    if (!isNewsfeedSearchOpen()) return;
+    searchHeader.classList.remove("is-search-open");
+    searchExpand.setAttribute("aria-hidden", "true");
+    if (searchOpenBtn) searchOpenBtn.setAttribute("aria-expanded", "false");
+    if (searchInput) {
+      searchInput.value = "";
+      searchInput.setAttribute("tabindex", "-1");
+      searchInput.blur();
+    }
+    if (searchClose) searchClose.setAttribute("tabindex", "-1");
+    applyNewsfeedSearchFilter("");
+    if (searchStatus) searchStatus.textContent = "";
+  }
+
+  function openNewsfeedSearch() {
+    if (!searchHeader || !searchExpand || !searchInput) return;
+    searchHeader.classList.add("is-search-open");
+    searchExpand.setAttribute("aria-hidden", "false");
+    if (searchOpenBtn) searchOpenBtn.setAttribute("aria-expanded", "true");
+    searchInput.setAttribute("tabindex", "0");
+    if (searchClose) searchClose.setAttribute("tabindex", "0");
+    applyNewsfeedSearchFilter(searchInput.value);
+    window.requestAnimationFrame(function () {
+      searchInput.focus();
+      try {
+        searchInput.select();
+      } catch (_err) {
+        /* older iOS can throw on select() for empty search inputs */
+      }
+    });
+  }
+
+  if (searchOpenBtn && searchExpand && searchInput) {
+    searchOpenBtn.addEventListener("click", function () {
+      if (isNewsfeedSearchOpen()) {
+        closeNewsfeedSearch();
+        searchOpenBtn.focus();
+      } else {
+        openNewsfeedSearch();
+      }
+    });
+  }
+
+  if (searchClose) {
+    searchClose.addEventListener("click", function () {
+      closeNewsfeedSearch();
+      if (searchOpenBtn) searchOpenBtn.focus();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      applyNewsfeedSearchFilter(searchInput.value);
     });
   }
 
@@ -889,6 +1062,12 @@
       var refocus = activeReactionsEl && activeReactionsEl.querySelector(".nf-reaction-add");
       closeEmojiPicker();
       if (refocus) refocus.focus();
+      return;
+    }
+    if (isNewsfeedSearchOpen()) {
+      e.preventDefault();
+      closeNewsfeedSearch();
+      if (searchOpenBtn) searchOpenBtn.focus();
       return;
     }
     if (trigger && menu && backdrop && isOpen()) {

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bonfire" />
+    <meta name="theme-color" content="#d4cec7" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <script src="../bonfire-pwa-standalone.js"></script>
+    <script src="../bonfire-tabbar-scroll.js" defer></script>
+    <meta name="view-transition" content="same-origin" />
+    <link rel="stylesheet" href="../bonfire-view-transitions.css" />
+    <script src="../bonfire-view-transition-types.js"></script>
+    <title>Bonfire — Invite a residence member</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../profile-invite-household-screen.css" />
+    <script src="../profile-invite-household-screen.js" defer></script>
+    <link rel="stylesheet" href="../mobile-app-v2.css" />
+  </head>
+  <body>
+    <div class="device-preview">
+      <div class="device-frame">
+        <main class="screen screen--invite-hh">
+          <footer class="tabbar">
+            <nav class="tabbar-pill" aria-label="Main navigation">
+              <a href="newsfeed-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#icon-newsfeed"></use></svg>
+                </span>
+                <small>Newsfeed</small>
+              </a>
+              <a href="recos-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-recos"></use></svg></span>
+                <small>Recos</small>
+              </a>
+              <a href="community-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#icon-community"></use></svg>
+                </span>
+                <small>Community</small>
+              </a>
+              <a href="ask-ai-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-ask-ai"></use></svg></span>
+                <small>Ask AI</small>
+              </a>
+              <a href="profile-screen.html" class="tab active" aria-current="page">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#icon-profile"></use></svg>
+                </span>
+                <small>Profile</small>
+              </a>
+            </nav>
+          </footer>
+
+          <header class="inv-header">
+            <a href="profile-screen.html" class="inv-back bf-header-glyph bf-nav-back" aria-label="Back to Profile">
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path
+                  d="M17.9868 21.883C18.2795 22.1759 18.2796 22.6507 17.9868 22.9435C17.694 23.2362 17.2191 23.2362 16.9263 22.9435L10.0132 16.0304L9.96143 15.9738C9.72121 15.6793 9.73878 15.2445 10.0132 14.9699L16.9263 8.05679C17.2192 7.76403 17.694 7.76398 17.9868 8.05679C18.2795 8.34966 18.2796 8.82448 17.9868 9.11734L11.604 15.5002L17.9868 21.883Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </a>
+            <h1>Invite a residence member</h1>
+            <span class="inv-spacer" aria-hidden="true"></span>
+          </header>
+
+          <div class="inv-scroll">
+            <div class="inv-card inv-share-card" id="inv-share-card">
+              <h2>Share Invite</h2>
+
+              <p class="inv-code-label" id="inv-code-label">Invite code</p>
+              <p class="inv-code-value" id="inv-code" aria-labelledby="inv-code-label"></p>
+
+              <div class="inv-link-wrap">
+                <p class="inv-link-label" id="inv-link-label">Invite link</p>
+                <p class="inv-link-field" id="inv-link" aria-labelledby="inv-link-label"></p>
+              </div>
+
+              <p id="inv-status" class="inv-status" role="status" aria-live="polite" aria-hidden="true"></p>
+
+              <div class="inv-actions">
+                <div class="inv-btn-row">
+                  <button type="button" class="inv-btn inv-btn--secondary" id="inv-copy-link">Copy link</button>
+                  <button type="button" class="inv-btn inv-btn--secondary" id="inv-copy-code">Copy code</button>
+                </div>
+                <a class="inv-btn inv-btn--secondary" id="inv-send-email" href="#">Send with email</a>
+                <a class="inv-btn inv-btn--secondary" id="inv-send-sms" href="#">Send with text message</a>
+              </div>
+
+              <p class="inv-foot">
+                They’ll open the link, create a Bonfire account, and enter this code when asked so they’re linked to your
+                residence. Codes are for demo in this prototype; a live app would expire them after use or time.
+              </p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="icon-newsfeed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16.1356 19.8289L13.9353 20.4114C11.8986 20.9506 10.8803 21.2202 10.0825 20.7786C9.28458 20.3371 9.01874 19.3568 8.48706 17.3963L7.17121 12.5443C6.63953 10.5837 6.37369 9.60348 6.84122 8.82693C7.30875 8.05037 8.32706 7.78077 10.3637 7.24159L13.964 6.28844C16.0006 5.74925 17.0189 5.47966 17.8168 5.92121C18.6147 6.36277 18.8805 7.34302 19.4122 9.30354L20.7333 14.1749C20.9594 15.0086 21.0724 15.4255 20.9482 15.8174M16.1356 19.8289C16.8124 19.6497 16.8179 19.6468 17.3443 19.1952L19.8137 17.0763C20.4872 16.4983 20.824 16.2094 20.9482 15.8174M16.1356 19.8289C16.1356 19.8289 16.6649 15.6951 17.8495 15.1499C19.1934 14.5314 20.9482 15.8174 20.9482 15.8174" />
+        <path d="M16.4998 5.70106C16.4418 4.73501 16.2814 4.12689 15.8233 3.69086C15.1218 3.023 13.9959 3.01967 11.7442 3.01302L7.76373 3.00125C5.51202 2.9946 4.38616 2.99127 3.68869 3.655C2.99121 4.31874 2.9945 5.39032 3.00106 7.5335L3.01732 12.8376C3.02389 14.9808 3.02717 16.0524 3.72873 16.7202C4.43028 17.3881 5.55614 17.3914 7.80785 17.3981L8.42058 17.3999" />
+      </symbol>
+      <symbol id="icon-recos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.7949 16.9595L12.8605 19.0251C13.0639 19.2285 13.3054 19.3899 13.5712 19.5C13.837 19.6101 14.1219 19.6668 14.4096 19.6668C14.6973 19.6668 14.9822 19.6101 15.248 19.5C15.5138 19.3899 15.7553 19.2285 15.9588 19.0251C16.1622 18.8216 16.3236 18.5801 16.4337 18.3143C16.5438 18.0485 16.6005 17.7636 16.6005 17.4759C16.6005 17.1882 16.5438 16.9033 16.4337 16.6375C16.3236 16.3717 16.1622 16.1302 15.9588 15.9268" />
+        <path d="M13.8933 13.861L16.4752 16.4429C16.8861 16.8538 17.4433 17.0846 18.0243 17.0846C18.6054 17.0846 19.1626 16.8538 19.5735 16.4429C19.9844 16.0321 20.2152 15.4748 20.2152 14.8938C20.2152 14.3127 19.9844 13.7555 19.5735 13.3446L15.5664 9.33746C14.9854 8.75725 14.1979 8.43135 13.3769 8.43135C12.5558 8.43135 11.7683 8.75725 11.1874 9.33746L10.2786 10.2463C9.86771 10.6572 9.31046 10.888 8.72941 10.888C8.14837 10.888 7.59112 10.6572 7.18026 10.2463C6.76939 9.83544 6.53857 9.27819 6.53857 8.69715C6.53857 8.1161 6.76939 7.55885 7.18026 7.14799L10.0823 4.2459C11.0245 3.30623 12.2531 2.70764 13.5738 2.5449C14.8944 2.38216 16.2316 2.66456 17.3737 3.34739L17.8591 3.63657C18.2988 3.90198 18.8217 3.99403 19.3256 3.89476L21.1227 3.53329" />
+        <path d="M21.1226 2.50103L22.1554 13.8615H20.0899M2.53277 2.50103L1.5 13.8615L8.21301 20.5745C8.62387 20.9854 9.18112 21.2162 9.76217 21.2162C10.3432 21.2162 10.9005 20.9854 11.3113 20.5745C11.7222 20.1637 11.953 19.6064 11.953 19.0254C11.953 18.4443 11.7222 17.8871 11.3113 17.4762M2.53277 3.5338H10.7949" />
+      </symbol>
+      <symbol id="icon-community" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15.5472 4.98329C17.3665 5.79626 18.8517 7.20887 19.7548 8.98515C20.6579 10.7614 20.9241 12.7938 20.5091 14.7428C20.094 16.6917 19.0227 18.4393 17.4742 19.6934C15.9257 20.9476 13.9938 21.6324 12.0011 21.6335C10.2966 21.6335 8.62974 21.1328 7.2073 20.1938C5.78486 19.2547 4.66953 17.9185 3.99977 16.3512C3.33 14.7838 3.13529 13.0543 3.43981 11.3772C3.74432 9.70021 4.53466 8.14952 5.7127 6.91769C6.5245 8.05127 7.59569 8.97419 8.83686 9.60941C8.8586 8.2157 9.18759 6.84394 9.80036 5.59197C10.4131 4.34 11.2946 3.23865 12.3819 2.36646C13.2117 3.47942 14.2969 4.37655 15.5461 4.98223L15.5472 4.98329Z" />
+        <path d="M12.001 18.4694C13.0045 18.469 13.9703 18.0872 14.7028 17.4014C15.4354 16.7156 15.8798 15.7769 15.9462 14.7757C16.0126 13.7744 15.6959 12.7853 15.0603 12.0088C14.4247 11.2323 13.5178 10.7264 12.5231 10.5935C11.4342 11.5679 10.7166 12.8897 10.4927 14.3337C9.68023 14.1349 8.91544 13.7764 8.24295 13.2789C8.04767 13.873 7.99604 14.505 8.09231 15.1229C8.18858 15.7408 8.43 16.3271 8.79675 16.8337C9.16351 17.3402 9.64515 17.7526 10.2022 18.0369C10.7592 18.3212 11.3756 18.4694 12.001 18.4694Z" />
+      </symbol>
+      <symbol id="icon-ask-ai" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M11.9425 2.59998C13.0663 2.59998 14.1791 2.81983 15.2174 3.247C16.2557 3.67416 17.1991 4.30027 17.9938 5.08957C18.7884 5.87887 19.4188 6.8159 19.8489 7.84717C20.2789 8.87843 20.5003 9.98374 20.5003 11.1C20.5003 12.2162 20.2789 13.3215 19.8489 14.3528C19.4188 15.3841 18.7884 16.3211 17.9938 17.1104C17.1991 17.8997 16.2557 18.5258 15.2174 18.953C14.1791 19.3801 13.0663 19.6 11.9425 19.6C10.8187 19.6 9.70586 19.3801 8.66759 18.953C7.62931 18.5258 6.68591 17.8997 5.89125 17.1104C5.09658 16.3211 4.46622 15.3841 4.03616 14.3528C3.86628 13.9454 3.72897 13.5265 3.625 13.1"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path d="M22.5 21L18.5 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-profile" viewBox="0 0 24 24">
+        <path
+          d="M12.2618 2.26074C12.4165 2.26698 12.6968 2.27622 13.2267 2.28906C14.9328 2.33042 16.292 2.36181 17.3761 2.54395C18.4912 2.73135 19.3923 3.08912 20.1554 3.82812C20.9179 4.56659 21.2927 5.43182 21.4855 6.50293C21.6714 7.53576 21.6972 8.82165 21.7325 10.4209C21.7559 11.4756 21.7559 12.5244 21.7325 13.5791C21.6972 15.1783 21.6714 16.4642 21.4855 17.4971C21.2927 18.5682 20.9179 19.4334 20.1554 20.1719C19.3923 20.9109 18.4912 21.2686 17.3761 21.4561C16.292 21.6382 14.9328 21.6696 13.2267 21.7109C12.6968 21.7238 12.4165 21.733 12.2618 21.7393C12.1394 21.7442 12.0546 21.75 12.0001 21.75C11.9457 21.75 11.8608 21.7442 11.7384 21.7393C11.5838 21.733 11.3035 21.7238 10.7736 21.7109C9.06746 21.6696 7.70825 21.6382 6.62415 21.4561C5.50901 21.2687 4.608 20.9109 3.84485 20.1719C3.08232 19.4334 2.70759 18.5682 2.51477 17.4971C2.32887 16.4642 2.30305 15.1784 2.2677 13.5791C2.24438 12.5244 2.24439 11.4756 2.2677 10.4209C2.30305 8.82164 2.32887 7.53576 2.51477 6.50293C2.70759 5.4318 3.08232 4.5666 3.84485 3.82812C4.608 3.08914 5.50901 2.73134 6.62415 2.54395C7.70825 2.36182 9.06746 2.33041 10.7736 2.28906C11.3035 2.27622 11.5838 2.26697 11.7384 2.26074C11.8608 2.2558 11.9456 2.25 12.0001 2.25C12.0546 2.25001 12.1394 2.2558 12.2618 2.26074ZM9.29993 17.25C8.09374 17.25 7.3385 17.6515 6.81848 18.1533C6.35923 18.5966 6.05422 19.1494 5.80872 19.6895C6.10897 19.8125 6.45603 19.9075 6.87317 19.9775C7.8272 20.1378 9.06042 20.1695 10.8097 20.2119C11.3439 20.2249 11.6324 20.2345 11.798 20.2412C11.8811 20.2446 11.9333 20.2464 11.9669 20.248C12.004 20.2498 12.0035 20.25 12.0001 20.25C11.9966 20.25 11.9957 20.2499 12.0333 20.248C12.067 20.2464 12.1192 20.2446 12.2023 20.2412C12.3678 20.2345 12.6564 20.2249 13.1906 20.2119C14.9398 20.1695 16.1731 20.1378 17.1271 19.9775C17.5435 19.9076 17.8897 19.8122 18.1896 19.6895C17.9443 19.1496 17.6409 18.5965 17.1818 18.1533C16.6618 17.6515 15.9065 17.2501 14.7003 17.25H9.29993Z"
+          style="fill: currentColor; stroke: none"
+        />
+      </symbol>
+    </svg>
+  </body>
+</html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bonfire" />
+    <meta name="theme-color" content="#d4cec7" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <script src="../bonfire-pwa-standalone.js"></script>
+    <script src="../bonfire-tabbar-scroll.js" defer></script>
+    <meta name="view-transition" content="same-origin" />
+    <link rel="stylesheet" href="../bonfire-view-transitions.css" />
+    <script src="../bonfire-view-transition-types.js"></script>
+    <title>Bonfire — Recos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../recos-screen.css" />
+    <script src="../recos-screen.js" defer></script>
+    <link rel="stylesheet" href="../mobile-app-v2.css" />
+  </head>
+  <body>
+    <div class="device-preview">
+      <div class="device-frame">
+        <main class="screen screen--recos">
+          <footer class="tabbar">
+            <nav class="tabbar-pill" aria-label="Main navigation">
+              <a href="newsfeed-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#icon-newsfeed"></use></svg>
+                </span>
+                <small>Newsfeed</small>
+              </a>
+              <a href="recos-screen.html" class="tab active" aria-current="page">
+                <span class="tab-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-recos"></use></svg></span>
+                <small>Recos</small>
+              </a>
+              <a href="community-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#icon-community"></use></svg>
+                </span>
+                <small>Community</small>
+              </a>
+              <a href="ask-ai-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-ask-ai"></use></svg></span>
+                <small>Ask AI</small>
+              </a>
+              <a href="profile-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-profile"></use></svg></span>
+                <small>Profile</small>
+              </a>
+            </nav>
+          </footer>
+
+          <div class="reco-shell">
+            <div class="reco-layout">
+              <header class="reco-header">
+                <h1 id="reco-main-title">Recommendations</h1>
+                <div class="reco-header-actions">
+                  <button type="button" class="reco-icon-btn reco-open-create" aria-label="Recommend a provider">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                      <path
+                        d="M11.3675 17.1346C11.3675 16.697 11.3675 16.4782 11.4169 16.2723C11.4608 16.0897 11.533 15.9152 11.6311 15.7551C11.7418 15.5746 11.8965 15.4198 12.2059 15.1104L20.7605 6.55582C21.5016 5.81473 22.7032 5.81473 23.4443 6.55582C24.1854 7.29691 24.1854 8.49845 23.4443 9.23954L14.8897 17.7941C14.5802 18.1036 14.4255 18.2583 14.245 18.3689C14.0849 18.467 13.9104 18.5393 13.7278 18.5831C13.5219 18.6326 13.3031 18.6326 12.8655 18.6326H11.3675V17.1346Z"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M14.1 7.83496L13.0123 7.83496C9.90216 7.91034 8.34711 7.94803 7.22977 9.03003C6.11244 10.112 6.08015 11.5727 6.01557 14.4939C5.99481 15.4332 5.99481 16.367 6.01557 17.3063C6.08015 20.2276 6.11244 21.6882 7.22977 22.7702C8.34711 23.8522 9.90216 23.8899 13.0123 23.9653C14.9291 24.0117 13.2709 24.0117 15.1878 23.9653C18.2979 23.8899 19.8529 23.8522 20.9702 22.7702C22.0876 21.6882 22.1199 20.2276 22.1844 17.3063C22.1948 16.8367 22.2 16.3683 22.2 15.9"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </header>
+
+              <div class="reco-scroll" id="reco-main-scroll">
+                <span id="reco-scroll-anchor" class="visually-hidden">Recommendations</span>
+
+                <section id="reco-onboarding" class="reco-onboarding" hidden>
+                  <h2 class="reco-onboarding__title">Meet Your Neighborhood Pros</h2>
+                  <p class="reco-onboarding__body">
+                    Share your favorite service providers — like plumbers or electricians — and see who your closest neighbors recommend.
+                  </p>
+                  <button type="button" class="reco-cta-primary" id="reco-onboarding-cta">Get started</button>
+                  <button type="button" class="reco-onboarding__skip" id="reco-onboarding-skip">Skip for now</button>
+                </section>
+
+                <section id="reco-categories" class="reco-categories" hidden aria-label="Browse by trade">
+                  <div id="reco-cat-list" class="reco-cat-list"></div>
+                </section>
+              </div>
+
+              <div id="reco-bottom-cta" class="reco-bottom-cta" hidden>
+                <button type="button" class="reco-cta-bottom reco-open-create" id="reco-bottom-recommend-btn">Recommend a provider</button>
+              </div>
+            </div>
+
+            <div id="reco-category-screen" class="reco-category-screen" hidden aria-hidden="true">
+              <header class="reco-cat-nav">
+                <button type="button" class="reco-icon-btn" id="reco-cat-back" aria-label="Back">
+                  <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                    <path
+                      d="M17.9868 21.883C18.2795 22.1759 18.2796 22.6507 17.9868 22.9435C17.694 23.2362 17.2191 23.2362 16.9263 22.9435L10.0132 16.0304L9.96143 15.9738C9.72121 15.6793 9.73878 15.2445 10.0132 14.9699L16.9263 8.05679C17.2192 7.76403 17.694 7.76398 17.9868 8.05679C18.2795 8.34966 18.2796 8.82448 17.9868 9.11734L11.604 15.5002L17.9868 21.883Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </button>
+                <h2 id="reco-cat-title" class="reco-cat-nav__title">Category</h2>
+              </header>
+              <div class="reco-category-screen__scroll">
+                <div id="reco-provider-list" class="reco-provider-list"></div>
+              </div>
+              <div class="reco-bottom-cta reco-bottom-cta--stacked">
+                <button type="button" class="reco-cta-bottom reco-open-create" id="reco-cat-recommend-btn">Recommend someone new</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Create recommendation -->
+    <div id="reco-create" class="reco-create" hidden>
+      <header class="reco-create-head">
+        <button type="button" class="reco-create-back" id="reco-create-back" aria-label="Back">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path
+              d="M17.9868 21.883C18.2795 22.1759 18.2796 22.6507 17.9868 22.9435C17.694 23.2362 17.2191 23.2362 16.9263 22.9435L10.0132 16.0304L9.96143 15.9738C9.72121 15.6793 9.73878 15.2445 10.0132 14.9699L16.9263 8.05679C17.2192 7.76403 17.694 7.76398 17.9868 8.05679C18.2795 8.34966 18.2796 8.82448 17.9868 9.11734L11.604 15.5002L17.9868 21.883Z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+        <div style="flex: 1; min-width: 0">
+          <p class="reco-create-step-label">New recommendation</p>
+          <h2 class="reco-create-title" id="reco-create-heading">Category</h2>
+        </div>
+        <button type="button" class="reco-create-back" id="reco-create-close" aria-label="Close">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+      <div class="reco-create-body">
+        <div id="reco-step-1" class="reco-step"></div>
+        <div id="reco-step-2" class="reco-step" hidden>
+          <div class="reco-seg" role="group" aria-label="Provider source">
+            <button type="button" id="reco-mode-places" aria-selected="true">Search (Places)</button>
+            <button type="button" id="reco-mode-manual" aria-selected="false">Enter manually</button>
+          </div>
+          <div id="reco-places-panel">
+            <div class="reco-field">
+              <label for="reco-places-search">Find a business</label>
+              <input type="text" id="reco-places-search" placeholder="Try “electrician” or a company name" autocomplete="off" />
+            </div>
+            <div id="reco-places-results" class="reco-places-results" aria-live="polite"></div>
+          </div>
+          <div id="reco-manual-panel" hidden>
+            <div class="reco-field">
+              <label for="reco-manual-name">Business name</label>
+              <input type="text" id="reco-manual-name" autocomplete="organization" />
+            </div>
+            <div class="reco-field">
+              <label for="reco-manual-addr">Address or area</label>
+              <input type="text" id="reco-manual-addr" autocomplete="street-address" />
+            </div>
+            <div class="reco-field">
+              <label for="reco-manual-phone">Phone (optional)</label>
+              <input type="tel" id="reco-manual-phone" autocomplete="tel" />
+            </div>
+          </div>
+        </div>
+        <div id="reco-step-3" class="reco-step" hidden>
+          <div class="reco-field">
+            <label for="reco-story">What should neighbors know?</label>
+            <textarea id="reco-story" placeholder="Job details, pricing vibe, punctuality — the stuff you’d tell a friend." maxlength="2000"></textarea>
+          </div>
+          <div class="reco-field">
+            <span id="reco-stars-label">Rating</span>
+            <div class="reco-stars-input" role="group" aria-labelledby="reco-stars-label">
+              <button type="button" id="reco-star-1" aria-pressed="false" aria-label="1 star">★</button>
+              <button type="button" id="reco-star-2" aria-pressed="false" aria-label="2 stars">★</button>
+              <button type="button" id="reco-star-3" aria-pressed="false" aria-label="3 stars">★</button>
+              <button type="button" id="reco-star-4" aria-pressed="false" aria-label="4 stars">★</button>
+              <button type="button" id="reco-star-5" aria-pressed="false" aria-label="5 stars">★</button>
+            </div>
+          </div>
+        </div>
+        <div id="reco-step-4" class="reco-step" hidden>
+          <p style="margin: 0 0 12px; color: var(--text-secondary); font-size: 15px">Review and post to Mills Farm.</p>
+          <div id="reco-review-summary" class="reco-field" style="padding: 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--light-gray)"></div>
+        </div>
+      </div>
+      <footer class="reco-create-footer">
+        <button type="button" class="reco-btn-primary" id="reco-create-next">Continue</button>
+        <button type="button" class="reco-btn-primary" id="reco-create-submit" hidden>Post recommendation</button>
+      </footer>
+    </div>
+
+    <!-- Detail -->
+    <div id="reco-detail" class="reco-detail" hidden>
+      <header class="reco-detail-head">
+        <button type="button" class="reco-detail-head__icon" id="reco-detail-close" aria-label="Close">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <path
+              d="M17.9868 21.883C18.2795 22.1759 18.2796 22.6507 17.9868 22.9435C17.694 23.2362 17.2191 23.2362 16.9263 22.9435L10.0132 16.0304L9.96143 15.9738C9.72121 15.6793 9.73878 15.2445 10.0132 14.9699L16.9263 8.05679C17.2192 7.76403 17.694 7.76398 17.9868 8.05679C18.2795 8.34966 18.2796 8.82448 17.9868 9.11734L11.604 15.5002L17.9868 21.883Z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+        <h2 class="reco-detail-head__title" id="reco-detail-title">Provider</h2>
+        <button type="button" class="reco-detail-head__icon" id="reco-detail-more" aria-label="More options">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="6" r="2" fill="currentColor" />
+            <circle cx="12" cy="12" r="2" fill="currentColor" />
+            <circle cx="12" cy="18" r="2" fill="currentColor" />
+          </svg>
+        </button>
+      </header>
+      <div class="reco-detail-meta" id="reco-detail-meta"></div>
+      <div class="reco-detail-scroll">
+        <section class="reco-detail-section" aria-labelledby="reco-detail-contact-label">
+          <h3 id="reco-detail-contact-label" class="reco-detail-section__label">Contact</h3>
+          <div id="reco-detail-contact" class="reco-contact-card"></div>
+        </section>
+        <section class="reco-detail-section" aria-labelledby="reco-detail-reviews-label">
+          <h3 id="reco-detail-reviews-label" class="reco-detail-section__label">Neighbor reviews</h3>
+          <div id="reco-detail-reviews" class="reco-neighbor-reviews"></div>
+        </section>
+      </div>
+      <footer class="reco-detail-composer">
+        <input type="text" class="reco-detail-composer__input" id="reco-detail-comment-input" placeholder="Write a comment…" autocomplete="off" aria-label="Write a comment" />
+        <button type="button" class="reco-detail-composer__send" id="reco-detail-comment-send" aria-label="Send comment">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </footer>
+    </div>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="icon-community" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15.5472 4.98329C17.3665 5.79626 18.8517 7.20887 19.7548 8.98515C20.6579 10.7614 20.9241 12.7938 20.5091 14.7428C20.094 16.6917 19.0227 18.4393 17.4742 19.6934C15.9257 20.9476 13.9938 21.6324 12.0011 21.6335C10.2966 21.6335 8.62974 21.1328 7.2073 20.1938C5.78486 19.2547 4.66953 17.9185 3.99977 16.3512C3.33 14.7838 3.13529 13.0543 3.43981 11.3772C3.74432 9.70021 4.53466 8.14952 5.7127 6.91769C6.5245 8.05127 7.59569 8.97419 8.83686 9.60941C8.8586 8.2157 9.18759 6.84394 9.80036 5.59197C10.4131 4.34 11.2946 3.23865 12.3819 2.36646C13.2117 3.47942 14.2969 4.37655 15.5461 4.98223L15.5472 4.98329Z" />
+        <path d="M12.001 18.4694C13.0045 18.469 13.9703 18.0872 14.7028 17.4014C15.4354 16.7156 15.8798 15.7769 15.9462 14.7757C16.0126 13.7744 15.6959 12.7853 15.0603 12.0088C14.4247 11.2323 13.5178 10.7264 12.5231 10.5935C11.4342 11.5679 10.7166 12.8897 10.4927 14.3337C9.68023 14.1349 8.91544 13.7764 8.24295 13.2789C8.04767 13.873 7.99604 14.505 8.09231 15.1229C8.18858 15.7408 8.43 16.3271 8.79675 16.8337C9.16351 17.3402 9.64515 17.7526 10.2022 18.0369C10.7592 18.3212 11.3756 18.4694 12.001 18.4694Z" />
+      </symbol>
+      <symbol id="icon-newsfeed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16.1356 19.8289L13.9353 20.4114C11.8986 20.9506 10.8803 21.2202 10.0825 20.7786C9.28458 20.3371 9.01874 19.3568 8.48706 17.3963L7.17121 12.5443C6.63953 10.5837 6.37369 9.60348 6.84122 8.82693C7.30875 8.05037 8.32706 7.78077 10.3637 7.24159L13.964 6.28844C16.0006 5.74925 17.0189 5.47966 17.8168 5.92121C18.6147 6.36277 18.8805 7.34302 19.4122 9.30354L20.7333 14.1749C20.9594 15.0086 21.0724 15.4255 20.9482 15.8174M16.1356 19.8289C16.8124 19.6497 16.8179 19.6468 17.3443 19.1952L19.8137 17.0763C20.4872 16.4983 20.824 16.2094 20.9482 15.8174M16.1356 19.8289C16.1356 19.8289 16.6649 15.6951 17.8495 15.1499C19.1934 14.5314 20.9482 15.8174 20.9482 15.8174" />
+        <path d="M16.4998 5.70106C16.4418 4.73501 16.2814 4.12689 15.8233 3.69086C15.1218 3.023 13.9959 3.01967 11.7442 3.01302L7.76373 3.00125C5.51202 2.9946 4.38616 2.99127 3.68869 3.655C2.99121 4.31874 2.9945 5.39032 3.00106 7.5335L3.01732 12.8376C3.02389 14.9808 3.02717 16.0524 3.72873 16.7202C4.43028 17.3881 5.55614 17.3914 7.80785 17.3981L8.42058 17.3999" />
+      </symbol>
+      <symbol id="icon-recos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.7949 16.9595L12.8605 19.0251C13.0639 19.2285 13.3054 19.3899 13.5712 19.5C13.837 19.6101 14.1219 19.6668 14.4096 19.6668C14.6973 19.6668 14.9822 19.6101 15.248 19.5C15.5138 19.3899 15.7553 19.2285 15.9588 19.0251C16.1622 18.8216 16.3236 18.5801 16.4337 18.3143C16.5438 18.0485 16.6005 17.7636 16.6005 17.4759C16.6005 17.1882 16.5438 16.9033 16.4337 16.6375C16.3236 16.3717 16.1622 16.1302 15.9588 15.9268" />
+        <path d="M13.8933 13.861L16.4752 16.4429C16.8861 16.8538 17.4433 17.0846 18.0243 17.0846C18.6054 17.0846 19.1626 16.8538 19.5735 16.4429C19.9844 16.0321 20.2152 15.4748 20.2152 14.8938C20.2152 14.3127 19.9844 13.7555 19.5735 13.3446L15.5664 9.33746C14.9854 8.75725 14.1979 8.43135 13.3769 8.43135C12.5558 8.43135 11.7683 8.75725 11.1874 9.33746L10.2786 10.2463C9.86771 10.6572 9.31046 10.888 8.72941 10.888C8.14837 10.888 7.59112 10.6572 7.18026 10.2463C6.76939 9.83544 6.53857 9.27819 6.53857 8.69715C6.53857 8.1161 6.76939 7.55885 7.18026 7.14799L10.0823 4.2459C11.0245 3.30623 12.2531 2.70764 13.5738 2.5449C14.8944 2.38216 16.2316 2.66456 17.3737 3.34739L17.8591 3.63657C18.2988 3.90198 18.8217 3.99403 19.3256 3.89476L21.1227 3.53329" />
+        <path d="M21.1226 2.50103L22.1554 13.8615H20.0899M2.53277 2.50103L1.5 13.8615L8.21301 20.5745C8.62387 20.9854 9.18112 21.2162 9.76217 21.2162C10.3432 21.2162 10.9005 20.9854 11.3113 20.5745C11.7222 20.1637 11.953 19.6064 11.953 19.0254C11.953 18.4443 11.7222 17.8871 11.3113 17.4762M2.53277 3.5338H10.7949" />
+      </symbol>
+      <symbol id="icon-ask-ai" viewBox="0 0 24 24" fill="none">
+        <path d="M11.9425 2.59998C13.0663 2.59998 14.1791 2.81983 15.2174 3.247C16.2557 3.67416 17.1991 4.30027 17.9938 5.08957C18.7884 5.87887 19.4188 6.8159 19.8489 7.84717C20.2789 8.87843 20.5003 9.98374 20.5003 11.1C20.5003 12.2162 20.2789 13.3215 19.8489 14.3528C19.4188 15.3841 18.7884 16.3211 17.9938 17.1104C17.1991 17.8997 16.2557 18.5258 15.2174 18.953C14.1791 19.3801 13.0663 19.6 11.9425 19.6C10.8187 19.6 9.70586 19.3801 8.66759 18.953C7.62931 18.5258 6.68591 17.8997 5.89125 17.1104C5.09658 16.3211 4.46622 15.3841 4.03616 14.3528C3.86628 13.9454 3.72897 13.5265 3.625 13.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M22.5 21L18.5 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M8.37246 3.70488L7.60208 1.7021C7.59052 1.67204 7.57012 1.64619 7.54358 1.62796C7.51703 1.60973 7.48559 1.59998 7.45339 1.59998C7.42118 1.59998 7.38974 1.60973 7.36319 1.62796C7.33665 1.64619 7.31625 1.67204 7.30469 1.7021L6.53431 3.70488C6.52631 3.72568 6.51403 3.74458 6.49826 3.76035C6.4825 3.77611 6.4636 3.78839 6.44279 3.79639L4.44001 4.56678C4.40996 4.57834 4.38411 4.59873 4.36588 4.62528C4.34765 4.65182 4.33789 4.68327 4.33789 4.71547C4.33789 4.74767 4.34765 4.77912 4.36588 4.80566C4.38411 4.83221 4.40996 4.8526 4.44001 4.86417L6.44279 5.63455C6.4636 5.64255 6.4825 5.65483 6.49826 5.67059C6.51403 5.68636 6.52631 5.70526 6.53431 5.72607L7.30469 7.72885C7.31625 7.7589 7.33665 7.78475 7.36319 7.80298C7.38974 7.82121 7.42118 7.83097 7.45339 7.83097C7.48559 7.83097 7.51703 7.82121 7.54358 7.80298C7.57012 7.78475 7.59052 7.7589 7.60208 7.72885L8.37246 5.72607C8.38046 5.70526 8.39274 5.68636 8.40851 5.67059C8.42427 5.65483 8.44317 5.64255 8.46398 5.63455L10.4668 4.86417C10.4968 4.8526 10.5227 4.83221 10.5409 4.80566C10.5591 4.77912 10.5689 4.74767 10.5689 4.71547C10.5689 4.68327 10.5591 4.65182 10.5409 4.62528C10.5227 4.59873 10.4968 4.57834 10.4668 4.56678L8.46398 3.79639C8.44317 3.78839 8.42427 3.77611 8.40851 3.76035C8.39274 3.74458 8.38046 3.72568 8.37246 3.70488Z" style="fill: currentColor; stroke: none" />
+        <path d="M4.68971 8.00324L4.17613 6.66806C4.16842 6.64802 4.15482 6.63079 4.13713 6.61863C4.11943 6.60648 4.09846 6.59998 4.077 6.59998C4.05553 6.59998 4.03456 6.60648 4.01687 6.61863C3.99917 6.63079 3.98557 6.64802 3.97787 6.66806L3.46428 8.00324C3.45894 8.01711 3.45076 8.02971 3.44025 8.04022C3.42974 8.05073 3.41714 8.05892 3.40327 8.06425L2.06808 8.57784C2.04804 8.58555 2.03081 8.59915 2.01866 8.61684C2.00651 8.63454 2 8.6555 2 8.67697C2 8.69844 2.00651 8.7194 2.01866 8.7371C2.03081 8.7548 2.04804 8.76839 2.06808 8.7761L3.40327 9.28969C3.41714 9.29502 3.42974 9.30321 3.44025 9.31372C3.45076 9.32423 3.45894 9.33683 3.46428 9.3507L3.97787 10.6859C3.98557 10.7059 3.99917 10.7232 4.01687 10.7353C4.03456 10.7475 4.05553 10.754 4.077 10.754C4.09846 10.754 4.11943 10.7475 4.13713 10.7353C4.15482 10.7232 4.16842 10.7059 4.17613 10.6859L4.68971 9.3507C4.69505 9.33683 4.70324 9.32423 4.71375 9.31372C4.72426 9.30321 4.73685 9.29502 4.75073 9.28969L6.08591 8.7761C6.10595 8.76839 6.12318 8.7548 6.13533 8.7371C6.14749 8.7194 6.15399 8.69844 6.15399 8.67697C6.15399 8.6555 6.14749 8.63454 6.13533 8.61684C6.12318 8.59915 6.10595 8.58555 6.08591 8.57784L4.75073 8.06425C4.73685 8.05892 4.72426 8.05073 4.71375 8.04022C4.70324 8.02971 4.69505 8.01711 4.68971 8.00324Z" style="fill: currentColor; stroke: none" />
+        <path d="M13.4953 9.88475L12.2931 6.75934C12.2751 6.71244 12.2432 6.6721 12.2018 6.64365C12.1604 6.6152 12.1113 6.59998 12.0611 6.59998C12.0108 6.59998 11.9617 6.6152 11.9203 6.64365C11.8789 6.6721 11.8471 6.71244 11.829 6.75934L10.6268 9.88475C10.6143 9.91722 10.5952 9.94671 10.5706 9.97131C10.546 9.99591 10.5165 10.0151 10.484 10.0276L7.35858 11.2298C7.31168 11.2478 7.27134 11.2796 7.2429 11.3211C7.21445 11.3625 7.19922 11.4116 7.19922 11.4618C7.19922 11.5121 7.21445 11.5611 7.2429 11.6026C7.27134 11.644 7.31168 11.6758 7.35858 11.6939L10.484 12.8961C10.5165 12.9086 10.546 12.9277 10.5706 12.9523C10.5952 12.9769 10.6143 13.0064 10.6268 13.0389L11.829 16.1643C11.8471 16.2112 11.8789 16.2515 11.9203 16.28C11.9617 16.3084 12.0108 16.3237 12.0611 16.3237C12.1113 16.3237 12.1604 16.3084 12.2018 16.28C12.2432 16.2515 12.2751 16.2112 12.2931 16.1643L13.4953 13.0389C13.5078 13.0064 13.527 12.9769 13.5516 12.9523C13.5762 12.9277 13.6057 12.9086 13.6381 12.8961L16.7635 11.6939C16.8104 11.6758 16.8508 11.644 16.8792 11.6026C16.9077 11.5611 16.9229 11.5121 16.9229 11.4618C16.9229 11.4116 16.9077 11.3625 16.8792 11.3211C16.8508 11.2796 16.8104 11.2478 16.7635 11.2298L13.6381 10.0276C13.6057 10.0151 13.5762 9.99591 13.5516 9.97131C13.527 9.94671 13.5078 9.91722 13.4953 9.88475Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-profile" viewBox="0 0 24 24">
+        <path
+          d="M12.2618 2.26074C12.4165 2.26698 12.6968 2.27622 13.2267 2.28906C14.9328 2.33042 16.292 2.36181 17.3761 2.54395C18.4912 2.73135 19.3923 3.08912 20.1554 3.82812C20.9179 4.56659 21.2927 5.43182 21.4855 6.50293C21.6714 7.53576 21.6972 8.82165 21.7325 10.4209C21.7559 11.4756 21.7559 12.5244 21.7325 13.5791C21.6972 15.1783 21.6714 16.4642 21.4855 17.4971C21.2927 18.5682 20.9179 19.4334 20.1554 20.1719C19.3923 20.9109 18.4912 21.2686 17.3761 21.4561C16.292 21.6382 14.9328 21.6696 13.2267 21.7109C12.6968 21.7238 12.4165 21.733 12.2618 21.7393C12.1394 21.7442 12.0546 21.75 12.0001 21.75C11.9457 21.75 11.8608 21.7442 11.7384 21.7393C11.5838 21.733 11.3035 21.7238 10.7736 21.7109C9.06746 21.6696 7.70825 21.6382 6.62415 21.4561C5.50901 21.2687 4.608 20.9109 3.84485 20.1719C3.08232 19.4334 2.70759 18.5682 2.51477 17.4971C2.32887 16.4642 2.30305 15.1784 2.2677 13.5791C2.24438 12.5244 2.24439 11.4756 2.2677 10.4209C2.30305 8.82164 2.32887 7.53576 2.51477 6.50293C2.70759 5.4318 3.08232 4.5666 3.84485 3.82812C4.608 3.08914 5.50901 2.73134 6.62415 2.54395C7.70825 2.36182 9.06746 2.33041 10.7736 2.28906C11.3035 2.27622 11.5838 2.26697 11.7384 2.26074C11.8608 2.2558 11.9456 2.25 12.0001 2.25C12.0546 2.25001 12.1394 2.2558 12.2618 2.26074ZM9.29993 17.25C8.09374 17.25 7.3385 17.6515 6.81848 18.1533C6.35923 18.5966 6.05422 19.1494 5.80872 19.6895C6.10897 19.8125 6.45603 19.9075 6.87317 19.9775C7.8272 20.1378 9.06042 20.1695 10.8097 20.2119C11.3439 20.2249 11.6324 20.2345 11.798 20.2412C11.8811 20.2446 11.9333 20.2464 11.9669 20.248C12.004 20.2498 12.0035 20.25 12.0001 20.25C11.9966 20.25 11.9957 20.2499 12.0333 20.248C12.067 20.2464 12.1192 20.2446 12.2023 20.2412C12.3678 20.2345 12.6564 20.2249 13.1906 20.2119C14.9398 20.1695 16.1731 20.1378 17.1271 19.9775C17.5435 19.9076 17.8897 19.8122 18.1896 19.6895C17.9443 19.1496 17.6409 18.5965 17.1818 18.1533C16.6618 17.6515 15.9065 17.2501 14.7003 17.25H9.29993ZM11.9669 3.75195C11.9333 3.75357 11.8811 3.75544 11.798 3.75879C11.6324 3.76546 11.3439 3.77514 10.8097 3.78809C9.06042 3.83048 7.8272 3.86222 6.87317 4.02246C5.95033 4.1775 5.36605 4.4422 4.88782 4.90527C4.40909 5.36894 4.14473 5.9164 3.99133 6.76855C3.83102 7.65915 3.80409 8.80767 3.7677 10.4541C3.74487 11.4867 3.74487 12.5133 3.7677 13.5459C3.8041 15.1923 3.83102 16.3409 3.99133 17.2314C4.10915 17.8859 4.29344 18.3598 4.58899 18.7549C4.85947 18.21 5.23185 17.5999 5.77649 17.0742C6.57723 16.3014 7.70647 15.75 9.29993 15.75H14.7003C16.2935 15.7501 17.4221 16.3015 18.2228 17.0742C18.7676 17.6 19.1388 18.2108 19.4093 18.7559C19.7055 18.3605 19.891 17.8867 20.0089 17.2314C20.1692 16.3409 20.1961 15.1923 20.2325 13.5459C20.2554 12.5133 20.2554 11.4867 20.2325 10.4541C20.1961 8.80769 20.1692 7.65914 20.0089 6.76855C19.8555 5.91643 19.5911 5.36893 19.1124 4.90527C18.6342 4.44218 18.0499 4.17752 17.1271 4.02246C16.1731 3.86221 14.9398 3.83049 13.1906 3.78809C12.6564 3.77514 12.3678 3.76546 12.2023 3.75879C12.1192 3.75544 12.067 3.75357 12.0333 3.75195C11.9957 3.75014 11.9966 3.75 12.0001 3.75C12.0035 3.75 12.0039 3.75017 11.9669 3.75195ZM12.0001 5.40039C14.4023 5.40055 16.3495 7.34784 16.3497 9.75C16.3497 12.1523 14.4024 14.1004 12.0001 14.1006C9.59774 14.1005 7.64954 12.1524 7.64954 9.75C7.64975 7.34778 9.59787 5.40046 12.0001 5.40039ZM12.0001 6.90039C10.4263 6.90046 9.14975 8.17621 9.14954 9.75C9.14954 11.324 10.4262 12.6005 12.0001 12.6006C13.574 12.6004 14.8497 11.3239 14.8497 9.75C14.8495 8.17626 13.5739 6.90055 12.0001 6.90039Z"
+          style="fill: currentColor; stroke: none"
+        />
+      </symbol>
+      <symbol id="icon-comment" viewBox="0 0 16 16" fill="none">
+        <path
+          d="M13.8511 11.4052C13.0747 12.1746 11.825 12.1746 9.32553 12.1746C8.95408 12.1828 8.65823 12.2108 8.36758 12.2764C7.07563 12.5992 4.94672 14.4341 4.30128 13.9688C4.00541 13.6911 4.13599 12.4185 4.00541 12.2323C3.96198 12.1704 3.86197 12.1522 3.66196 12.1157C3.01073 11.9969 2.50704 11.7601 2.14888 11.4052C0.883723 10.1514 0.883722 4.27399 2.14888 3.02023C3.58201 1.60003 12.418 1.60003 13.8511 3.02023C15.1163 4.27398 15.1163 10.1514 13.8511 11.4052Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+      </symbol>
+    </svg>
+  </body>
+</html>

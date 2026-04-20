@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#d4cec7" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <script src="../bonfire-pwa-standalone.js"></script>
+    <script src="../bonfire-tabbar-scroll.js" defer></script>
+    <meta name="view-transition" content="same-origin" />
+    <link rel="stylesheet" href="../bonfire-view-transitions.css" />
+    <script src="../bonfire-view-transition-types.js"></script>
+    <title>Bonfire — Cem Oztas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../messages-screen.css" />
+    <link rel="stylesheet" href="../mobile-app-v2.css" />
+  </head>
+  <body>
+    <div class="device-preview">
+      <div class="device-frame">
+        <main class="screen screen--messages screen--messages-thread" id="msg-thread-root">
+          <footer class="tabbar">
+            <nav class="tabbar-pill" aria-label="Main navigation">
+              <a href="newsfeed-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <use href="../assets/bonfire-icons-sprite.svg#icon-newsfeed" />
+                  </svg>
+                </span>
+                <small>Newsfeed</small>
+              </a>
+              <a href="recos-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <use href="../assets/bonfire-icons-sprite.svg#icon-recos" />
+                  </svg>
+                </span>
+                <small>Recos</small>
+              </a>
+              <a href="community-screen.html" class="tab active" aria-current="page">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <use href="../assets/bonfire-icons-sprite.svg#icon-community" />
+                  </svg>
+                </span>
+                <small>Community</small>
+              </a>
+              <a href="ask-ai-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <use href="../assets/bonfire-icons-sprite.svg#icon-ask-ai" />
+                  </svg>
+                </span>
+                <small>Ask AI</small>
+              </a>
+              <a href="profile-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <use href="../assets/bonfire-icons-sprite.svg#icon-profile" />
+                  </svg>
+                </span>
+                <small>Profile</small>
+              </a>
+            </nav>
+          </footer>
+
+          <header class="msgs-header">
+            <a href="messages-screen.html" class="msgs-back bf-header-glyph bf-nav-back" aria-label="Back to Messages">
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.9868 21.883C18.2795 22.1759 18.2796 22.6507 17.9868 22.9435C17.694 23.2362 17.2191 23.2362 16.9263 22.9435L10.0132 16.0304L9.96143 15.9738C9.72121 15.6793 9.73878 15.2445 10.0132 14.9699L16.9263 8.05679C17.2192 7.76403 17.694 7.76398 17.9868 8.05679C18.2795 8.34966 18.2796 8.82448 17.9868 9.11734L11.604 15.5002L17.9868 21.883Z" fill="currentColor" /></svg>
+            </a>
+            <h1>Cem Oztas</h1>
+            <span class="msgs-header-spacer" aria-hidden="true"></span>
+          </header>
+
+          <div class="msgs-main">
+            <div class="msg-thread-scroll" id="msg-thread-scroll" role="log" aria-live="polite" aria-relevant="additions">
+              <p class="msg-day">Today · 2:04 PM</p>
+              <div class="msg-stack" id="msg-stack">
+                <div class="msg-row">
+                  <div class="msg-bubble msg-bubble--in">
+                    Hi, I was walking by your home and noticed that you had a broken sprinkler head in your front lawn
+                    that should be fixed.
+                  </div>
+                </div>
+                <div class="msg-row msg-row--out">
+                  <div class="msg-bubble msg-bubble--out">Thanks so much for letting me know!</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="msg-composer">
+              <form class="msg-composer-inner" id="msg-composer-form" autocomplete="off">
+                <button type="button" class="msg-composer-plus" aria-label="Attach (demo)">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M12 5v14M5 12h14"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+                <label class="visually-hidden" for="msg-input">Message</label>
+                <textarea
+                  id="msg-input"
+                  class="msg-composer-field"
+                  rows="1"
+                  placeholder="Message"
+                  maxlength="4000"
+                ></textarea>
+                <button type="submit" class="msg-composer-send" id="msg-send">Send</button>
+              </form>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="../messages-thread.js" defer></script>
+  </body>
+</html>

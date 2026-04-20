@@ -628,27 +628,29 @@ export default function NotificationsPage() {
         </div>
 
         {/* Tabs */}
-        <div className="flex items-center gap-1 border-b border-border-primary">
-          {(["scheduled", "sent"] as const).map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setActiveTab(t)}
-              className={`relative px-4 py-2.5 text-sm font-semibold capitalize transition-colors ${
-                activeTab === t ? "text-text-primary" : "text-text-secondary hover:text-text-primary"
-              }`}
-            >
-              {t === "scheduled" ? "Scheduled" : "Sent"}
-              {t === "scheduled" && scheduled.length > 0 && (
-                <span className="ml-1.5 text-[10px] font-bold bg-amber-100 text-amber-700 rounded-lg px-1.5 py-0.5">{scheduled.length}</span>
-              )}
-              {activeTab === t && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-cypress rounded-full" />}
-            </button>
-          ))}
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-1 border-b border-border-primary">
+            {(["scheduled", "sent"] as const).map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setActiveTab(t)}
+                className={`relative px-4 py-2.5 text-sm font-semibold capitalize transition-colors ${
+                  activeTab === t ? "text-text-primary" : "text-text-secondary hover:text-text-primary"
+                }`}
+              >
+                {t === "scheduled" ? "Scheduled" : "Sent"}
+                {t === "scheduled" && scheduled.length > 0 && (
+                  <span className="ml-1.5 text-[10px] font-bold bg-amber-100 text-amber-700 rounded-lg px-1.5 py-0.5">{scheduled.length}</span>
+                )}
+                {activeTab === t && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-cypress rounded-full" />}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             onClick={() => setShowCreate(true)}
-            className="ml-auto flex items-center gap-1.5 btn-primary text-sm py-2"
+            className="flex items-center gap-1.5 btn-primary text-sm py-2"
           >
             <Plus size={14} /> New Notification
           </button>

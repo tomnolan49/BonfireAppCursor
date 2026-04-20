@@ -3,13 +3,14 @@
 import React, { useState, useRef } from "react";
 import { Topbar } from "@/components/dashboard/Topbar";
 import { StatCard } from "@/components/dashboard/StatCard";
+import { ToastBanner } from "@/components/ui/ToastBanner";
 import { BonfireIcon } from "@/components/ui/BonfireIcon";
 import { BonfireToggle } from "@/components/ui/BonfireToggle";
 import {
   Search, Mail, MoreHorizontal, ChevronDown, CheckCircle2, Clock,
   XCircle, X, Phone, MapPin, Calendar, DollarSign, MessageSquare,
   UserCog, AlertTriangle, Send, ChevronRight, Plus, Home,
-  Download, Lock, Pencil, Trash2, Users, Tag, ArrowRight,
+  Download, Lock, Pencil, Trash2, Users, Tag, Check,
 } from "lucide-react";
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
@@ -714,95 +715,189 @@ function GroupPanel({
 
 function InvitePanel({ onClose }: { onClose: () => void }) {
   const [inviteType, setInviteType] = useState<"resident" | "staff">("resident");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [residenceId, setResidenceId] = useState("");
+  const [residentRole, setResidentRole] = useState("Owner");
+  const [staffRole, setStaffRole] = useState("Board Member");
+  const [formError, setFormError] = useState<string | null>(null);
+  const [phase, setPhase] = useState<"form" | "sending" | "success" | "error">("form");
+
+  function validate(): boolean {
+    setFormError(null);
+    if (!firstName.trim() || !lastName.trim()) {
+      setFormError("First and last name are required.");
+      return false;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setFormError("Enter a valid email address.");
+      return false;
+    }
+    if (inviteType === "resident" && !residenceId) {
+      setFormError("Select a residence for this invite.");
+      return false;
+    }
+    return true;
+  }
+
+  function sendInvite() {
+    if (!validate()) return;
+    setPhase("sending");
+    window.setTimeout(() => {
+      if (email.toLowerCase().includes("fail")) {
+        setPhase("error");
+        return;
+      }
+      setPhase("success");
+    }, 900);
+  }
 
   return (
     <>
-      <div className="fixed inset-0 z-40 bg-black/30 backdrop-blur-[2px]" onClick={onClose} />
-      <div className="fixed right-0 top-0 z-50 h-full w-full max-w-md bg-white shadow-modal flex flex-col animate-slide-in" role="dialog" aria-modal="true">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-border-primary flex-shrink-0">
+      <div className="fixed inset-0 z-40 bg-black/30 backdrop-blur-[2px]" onClick={phase === "sending" ? undefined : onClose} />
+      <div className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-white shadow-modal animate-slide-in" role="dialog" aria-modal="true">
+        <div className="flex flex-shrink-0 items-center justify-between border-b border-border-primary px-5 py-4">
           <p className="text-sm font-bold text-text-primary">Invite Person</p>
-          <button type="button" onClick={onClose} className="w-7 h-7 rounded-lg hover:bg-gray-lightest flex items-center justify-center text-text-secondary">
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={phase === "sending"}
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-text-secondary hover:bg-gray-lightest disabled:opacity-40"
+          >
             <X size={15} />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
-          {/* Type toggle */}
-          <div className="grid grid-cols-2 gap-2">
-            {([["resident", "Resident", "Tied to a residence in your community"], ["staff", "Staff / Board", "External admin — no residence required"]] as const).map(([val, label, sub]) => (
-              <button
-                key={val}
-                type="button"
-                onClick={() => setInviteType(val)}
-                className={`flex flex-col items-start gap-0.5 rounded-xl border px-4 py-3 text-left transition-all ${inviteType === val ? "border-cypress/40 bg-cypress/5" : "border-border-primary hover:border-cypress/20"}`}
-              >
-                <p className={`text-xs font-bold ${inviteType === val ? "text-cypress" : "text-text-primary"}`}>{label}</p>
-                <p className="text-[10px] text-text-secondary leading-snug">{sub}</p>
-              </button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div><label className="label">First name</label><input className="input" placeholder="Jane" /></div>
-            <div><label className="label">Last name</label><input className="input" placeholder="Smith" /></div>
-          </div>
-          <div><label className="label">Email address</label><input className="input" type="email" placeholder="jane@example.com" /></div>
-          <div><label className="label">Phone <span className="text-text-secondary font-normal">(optional)</span></label><input className="input" type="tel" placeholder="(704) 555-0100" /></div>
-
-          {inviteType === "resident" && (
-            <>
-              <div>
-                <label className="label">Residence address</label>
-                <select className="input">
-                  <option value="">Select existing or type new…</option>
-                  {RESIDENCES.map((r) => <option key={r.id} value={r.id}>{r.address}</option>)}
-                  <option value="new">+ Add new residence</option>
-                </select>
-              </div>
-              <div>
-                <label className="label">Role at this residence</label>
-                <select className="input">
-                  <option>Owner</option>
-                  <option>Co-owner</option>
-                  <option>Household Member</option>
-                  <option>Renter</option>
-                </select>
-              </div>
-            </>
-          )}
-
-          {inviteType === "staff" && (
-            <div>
-              <label className="label">Role</label>
-              <select className="input">
-                <option>Board Member</option>
-                <option>Property Manager</option>
-                <option>Management Company</option>
-              </select>
+        {phase === "success" ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 py-12 text-center">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-cypress/10 text-cypress">
+              <Check size={28} strokeWidth={2.5} />
             </div>
-          )}
-
-          <div className="rounded-xl border border-border-primary bg-bg-base px-4 py-3">
-            <p className="text-xs font-semibold text-text-primary mb-0.5">How invites work</p>
-            <p className="text-xs text-text-secondary leading-relaxed">
-              They'll receive an email or SMS with a 6-digit code to enter in the Bonfire app to join this community.
+            <p className="text-base font-bold text-text-primary">Invite sent</p>
+            <p className="text-sm text-text-secondary">
+              We emailed <span className="font-semibold text-text-primary">{email.trim()}</span> with next steps to join Mills Farm HOA.
             </p>
+            <button type="button" className="btn-primary mt-4 text-sm" onClick={onClose}>
+              Done
+            </button>
           </div>
-        </div>
+        ) : (
+          <>
+            <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5 scrollbar-thin">
+              {phase === "error" && (
+                <div className="rounded-xl border border-bonfire/30 bg-bonfire/5 px-4 py-3 text-sm text-text-primary" role="alert">
+                  <p className="font-semibold">Couldn’t send invite</p>
+                  <p className="mt-1 text-xs text-text-secondary">
+                    Double-check the address. If the inbox includes <span className="font-mono">fail</span> this demo simulates a delivery error.
+                  </p>
+                  <button type="button" className="btn-secondary mt-3 w-full py-2 text-xs" onClick={() => setPhase("form")}>
+                    Back to form
+                  </button>
+                </div>
+              )}
+              {formError && phase === "form" && (
+                <div className="rounded-xl border border-bonfire/30 bg-bonfire/5 px-4 py-3 text-sm text-text-primary">{formError}</div>
+              )}
 
-        <div className="flex gap-3 px-5 py-4 border-t border-border-primary flex-shrink-0">
-          <button type="button" onClick={onClose} className="btn-secondary flex-1 py-2.5 text-sm">Cancel</button>
-          <button type="button" onClick={onClose} className="btn-primary flex-1 py-2.5 text-sm gap-2">
-            <Send size={13} /> Send Invite
-          </button>
-        </div>
+              <div className="grid grid-cols-2 gap-2">
+                {([["resident", "Resident", "Tied to a residence in your community"], ["staff", "Staff / Board", "External admin — no residence required"]] as const).map(([val, label, sub]) => (
+                  <button
+                    key={val}
+                    type="button"
+                    onClick={() => {
+                      setInviteType(val);
+                      setFormError(null);
+                    }}
+                    className={`flex flex-col items-start gap-0.5 rounded-xl border px-4 py-3 text-left transition-all ${inviteType === val ? "border-cypress/40 bg-cypress/5" : "border-border-primary hover:border-cypress/20"}`}
+                  >
+                    <p className={`text-xs font-bold ${inviteType === val ? "text-cypress" : "text-text-primary"}`}>{label}</p>
+                    <p className="text-[10px] text-text-secondary leading-snug">{sub}</p>
+                  </button>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="label">First name</label>
+                  <input className="input" placeholder="Jane" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
+                </div>
+                <div>
+                  <label className="label">Last name</label>
+                  <input className="input" placeholder="Smith" value={lastName} onChange={(e) => setLastName(e.target.value)} />
+                </div>
+              </div>
+              <div>
+                <label className="label">Email address</label>
+                <input className="input" type="email" placeholder="jane@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+              </div>
+              <div>
+                <label className="label">
+                  Phone <span className="font-normal text-text-secondary">(optional)</span>
+                </label>
+                <input className="input" type="tel" placeholder="(704) 555-0100" value={phone} onChange={(e) => setPhone(e.target.value)} />
+              </div>
+
+              {inviteType === "resident" && (
+                <>
+                  <div>
+                    <label className="label">Residence address</label>
+                    <select className="input" value={residenceId} onChange={(e) => setResidenceId(e.target.value)}>
+                      <option value="">Select existing or type new…</option>
+                      {RESIDENCES.map((r) => (
+                        <option key={r.id} value={r.id}>
+                          {r.address}
+                        </option>
+                      ))}
+                      <option value="new">+ Add new residence</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="label">Role at this residence</label>
+                    <select className="input" value={residentRole} onChange={(e) => setResidentRole(e.target.value)}>
+                      <option>Owner</option>
+                      <option>Co-owner</option>
+                      <option>Household Member</option>
+                      <option>Renter</option>
+                    </select>
+                  </div>
+                </>
+              )}
+
+              {inviteType === "staff" && (
+                <div>
+                  <label className="label">Role</label>
+                  <select className="input" value={staffRole} onChange={(e) => setStaffRole(e.target.value)}>
+                    <option>Board Member</option>
+                    <option>Property Manager</option>
+                    <option>Management Company</option>
+                  </select>
+                </div>
+              )}
+
+              <div className="rounded-xl border border-border-primary bg-bg-base px-4 py-3">
+                <p className="mb-0.5 text-xs font-semibold text-text-primary">How invites work</p>
+                <p className="text-xs leading-relaxed text-text-secondary">
+                  They&apos;ll receive an email or SMS with a 6-digit code to enter in the Bonfire app to join this community.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-shrink-0 gap-3 border-t border-border-primary px-5 py-4">
+              <button type="button" onClick={onClose} disabled={phase === "sending"} className="btn-secondary flex-1 py-2.5 text-sm disabled:opacity-40">
+                Cancel
+              </button>
+              <button type="button" onClick={sendInvite} disabled={phase === "sending"} className="btn-primary flex-1 gap-2 py-2.5 text-sm disabled:opacity-40">
+                <Send size={13} /> {phase === "sending" ? "Sending…" : "Send Invite"}
+              </button>
+            </div>
+          </>
+        )}
       </div>
     </>
   );
 }
-
-// ─── Missing import for Check ──────────────────────────────────────────────────
-import { Check } from "lucide-react";
 
 // ─── Main Page ─────────────────────────────────────────────────────────────────
 
@@ -821,6 +916,7 @@ export default function PeoplePage() {
   const [editingGroup, setEditingGroup]           = useState<Group | undefined>();
 
   const [groups, setGroups] = useState<Group[]>(INITIAL_GROUPS);
+  const [listToast, setListToast] = useState<{ title: string; message?: string } | null>(null);
   const nextId = useRef(100);
 
   function saveGroup(g: Omit<Group, "id"> & { id?: string }) {
@@ -859,7 +955,10 @@ export default function PeoplePage() {
     <div>
       <Topbar title="Residences & Users" />
 
-      <main className="p-6 space-y-5 max-w-6xl">
+      <main className="max-w-6xl space-y-5 p-6">
+        {listToast && (
+          <ToastBanner kind="success" title={listToast.title} message={listToast.message} onDismiss={() => setListToast(null)} />
+        )}
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -870,7 +969,7 @@ export default function PeoplePage() {
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-border-primary">
+        <div className="flex border-b border-border-primary w-fit">
           {([["residences","Residences"], ["people","Users"], ["groups","Groups"]] as const).map(([key, label]) => (
             <button
               key={key}
@@ -896,7 +995,15 @@ export default function PeoplePage() {
                 <input className="input pl-8 py-2 text-sm" placeholder="Search by address or contact…" value={search} onChange={(e) => setSearch(e.target.value)} />
               </div>
               <div className="ml-auto flex items-center gap-2">
-                <button className="btn-secondary gap-1.5 text-sm"><Download size={13} /> Export</button>
+                <button
+                  type="button"
+                  className="btn-secondary gap-1.5 text-sm"
+                  onClick={() =>
+                    setListToast({ title: "Export queued", message: "residences_export.csv will download when ready." })
+                  }
+                >
+                  <Download size={13} /> Export
+                </button>
                 <button type="button" onClick={() => setShowInvitePanel(true)} className="btn-primary gap-1.5 text-sm">
                   <Plus size={14} /> Add Residence
                 </button>
@@ -951,7 +1058,7 @@ export default function PeoplePage() {
                           </td>
                           <td className="px-4 py-3 text-xs text-text-secondary whitespace-nowrap">{res.joinDate}</td>
                           <td className="px-4 py-3">
-                            <ArrowRight size={13} className="text-text-secondary opacity-0 group-hover:opacity-100 transition-opacity" />
+                            <ChevronRight size={14} className="text-text-secondary flex-shrink-0" />
                           </td>
                         </tr>
                       );
@@ -978,7 +1085,15 @@ export default function PeoplePage() {
                 {ROLES.map((r) => <option key={r}>{r}</option>)}
               </select>
               <div className="ml-auto flex gap-2">
-                <button className="btn-secondary gap-1.5 text-sm"><Download size={13} /> Export</button>
+                <button
+                  type="button"
+                  className="btn-secondary gap-1.5 text-sm"
+                  onClick={() =>
+                    setListToast({ title: "Export queued", message: "users_export.csv will download when ready." })
+                  }
+                >
+                  <Download size={13} /> Export
+                </button>
                 <button type="button" onClick={() => setShowInvitePanel(true)} className="btn-primary gap-1.5 text-sm">
                   <Plus size={14} /> Invite Person
                 </button>
@@ -1029,7 +1144,7 @@ export default function PeoplePage() {
                         </td>
                         <td className="px-4 py-3 text-xs text-text-secondary whitespace-nowrap">{p.joinDate}</td>
                         <td className="px-4 py-3">
-                          <ArrowRight size={13} className="text-text-secondary opacity-0 group-hover:opacity-100 transition-opacity" />
+                          <ChevronRight size={14} className="text-text-secondary flex-shrink-0" />
                         </td>
                       </tr>
                     ))}
@@ -1080,7 +1195,7 @@ export default function PeoplePage() {
                           </td>
                           <td className="px-4 py-3 text-xs text-text-secondary whitespace-nowrap">{p.joinDate}</td>
                           <td className="px-4 py-3">
-                            <ArrowRight size={13} className="text-text-secondary opacity-0 group-hover:opacity-100 transition-opacity" />
+                            <ChevronRight size={14} className="text-text-secondary flex-shrink-0" />
                           </td>
                         </tr>
                       ))}

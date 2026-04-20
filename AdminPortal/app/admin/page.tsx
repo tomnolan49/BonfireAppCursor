@@ -1,17 +1,19 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useEffect } from "react";
 import { Topbar } from "@/components/dashboard/Topbar";
-import { SearchAIOverlay } from "@/components/dashboard/SearchAIOverlay";
+import { AdminDesktopHintOverlay } from "@/components/dashboard/AdminDesktopHintOverlay";
+import { CommunityDeepSetupCard } from "@/components/dashboard/CommunityDeepSetupCard";
 import { StatCard } from "@/components/dashboard/StatCard";
 import {
   Users, FileText, CalendarDays, TrendingUp,
   CheckCircle2, UserPlus,
   AlertCircle, ArrowRight, RefreshCw,
-  Sparkles, Zap, ArrowUpRight,
+  Sparkles, ArrowUpRight,
 } from "lucide-react";
 import { BonfireIcon } from "@/components/ui/BonfireIcon";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { DASHBOARD_STATS, RECENT_ACTIVITY, MOCK_COMMUNITY } from "@/lib/mock-data";
 
 // ─── Activity icons ───────────────────────────────────────────────────────────
@@ -36,90 +38,35 @@ const ACTIVITY_BG: Record<string, string> = {
   file: "bg-gray-lightest",
 };
 
-// ─── AI Insights data ─────────────────────────────────────────────────────────
-
-const AI_INSIGHTS = [
-  {
-    id: "dues",
-    icon: "dues" as const,
-    iconColor: "text-amber-300",
-    iconBg: "bg-amber-400/20",
-    label: "Dues Alert",
-    detail: "23 units have overdue balances — 8 exceeding 60 days",
-    action: "Review balances",
-    query: "Which residents have outstanding dues this month?",
-    href: "/admin/community/dues",
-  },
-  {
-    id: "violations",
-    icon: "violations" as const,
-    iconColor: "text-red-300",
-    iconBg: "bg-red-400/20",
-    label: "Compliance",
-    detail: "14 open violations — 3 require immediate board escalation",
-    action: "View violations",
-    query: "Show me current open violations",
-    href: "/admin/community/violations",
-  },
-  {
-    id: "amenities",
-    icon: "amenities" as const,
-    iconColor: "text-cyan-300",
-    iconBg: "bg-cyan-400/20",
-    label: "High Demand",
-    detail: "Pool reservations fully booked this weekend — 6 pending approvals",
-    action: "Manage bookings",
-    query: "Which amenities are available this weekend?",
-    href: "/admin/community/amenities",
-  },
-  {
-    id: "newsfeed",
-    icon: "newsfeed" as const,
-    iconColor: "text-purple-300",
-    iconBg: "bg-purple-400/20",
-    label: "Engagement up",
-    detail: "Resident activity increased 18% — 34 new posts this week",
-    action: "See activity",
-    query: "What is the recent community engagement?",
-    href: "#",
-  },
-];
-
 const QUICK_QUESTIONS = [
-  "Who has unpaid dues?",
-  "What are the pool rules?",
-  "Show open violations",
-  "Pending ARC requests",
-  "Draft a community notice",
-  "Upcoming events this month",
+  "Unpaid dues?",
+  "Pool rules",
+  "Open violations",
+  "Pending ARC",
+  "Draft a notice",
 ];
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function DashboardPage() {
   const s = DASHBOARD_STATS;
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [initialQuery, setInitialQuery] = useState<string | undefined>();
+  const router = useRouter();
 
-  const openSearch = useCallback((query?: string) => {
-    setInitialQuery(query);
-    setSearchOpen(true);
-  }, []);
-
-  // ⌘K / Ctrl+K global shortcut
+  // ⌘K / Ctrl+K global shortcut — jump to Ask AI Admin
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
-        openSearch();
+        router.push("/admin/ask-ai");
       }
     }
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [openSearch]);
+  }, [router]);
 
   return (
     <div>
+      <AdminDesktopHintOverlay />
       <Topbar title="Dashboard" />
 
       <main className="p-6 space-y-5 max-w-6xl">
@@ -140,6 +87,8 @@ export default function DashboardPage() {
           </div>
         </div>
 
+        <CommunityDeepSetupCard />
+
         {/* ── Quick stats ── */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <StatCard icon={<Users size={16} />} label="Residents" value={s.totalResidents} sub={`${s.pendingInvites} invites pending`} href="/admin/users" tone="cypress" />
@@ -148,104 +97,75 @@ export default function DashboardPage() {
           <StatCard icon={<BonfireIcon id="approval" size={16} />} label="Pending approvals" value={s.pendingApprovals} sub="ARC requests" href="/admin/community/approvals" tone="indigo" />
         </div>
 
-        {/* ══════════════════════════════════════════════════════════════════════
-            MARQUEE: Bonfire AI — Community Intelligence
-        ══════════════════════════════════════════════════════════════════════ */}
-        <div className="relative overflow-hidden rounded-3xl bg-[#011e1e]">
-          {/* Ambient glow layers */}
-          <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-cypress/20 blur-[80px] pointer-events-none" />
-          <div className="absolute -bottom-32 right-0 w-80 h-80 rounded-full bg-cyan-600/10 blur-[100px] pointer-events-none" />
-          <div className="absolute top-0 right-1/3 w-64 h-64 rounded-full bg-indigo-500/8 blur-[60px] pointer-events-none" />
-
-          <div className="relative z-10 p-7 pb-0">
-            {/* Header row */}
-            <div className="flex items-start justify-between gap-4 mb-5">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-cypress/25 border border-cypress/30 flex items-center justify-center flex-shrink-0">
-                  <BonfireIcon id="ask-ai" size={18} className="text-cypress" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <p className="text-base font-bold text-white">Bonfire AI</p>
-                    <span className="text-[10px] font-bold bg-cypress/30 text-cyan-300 border border-cypress/40 px-2 py-0.5 rounded-lg tracking-wide">BETA</span>
-                  </div>
-                  <p className="text-xs text-white/50 mt-0.5">Community intelligence powered by your data</p>
-                </div>
-              </div>
-              <Link
-                href="/admin/community/ask-ai"
-                className="hidden md:flex items-center gap-1.5 text-xs font-semibold text-white/50 hover:text-white/80 transition-colors flex-shrink-0 mt-1"
-              >
-                Manage knowledge base <ArrowUpRight size={12} />
-              </Link>
-            </div>
-
-            {/* Main search input */}
-            <button
-              type="button"
-              onClick={() => openSearch()}
-              className="w-full flex items-center gap-3 rounded-2xl bg-white/8 border border-white/12 hover:bg-white/12 hover:border-white/20 px-5 py-4 text-left transition-all group"
-            >
-              <Sparkles size={16} className="text-cypress flex-shrink-0 group-hover:scale-110 transition-transform" />
-              <span className="flex-1 text-sm text-white/40 group-hover:text-white/60 transition-colors">
-                Ask anything about {MOCK_COMMUNITY.name}…
-              </span>
-              <div className="flex items-center gap-1.5 flex-shrink-0">
-                <kbd className="text-[10px] font-mono text-white/25 bg-white/8 border border-white/12 rounded px-1.5 py-0.5">⌘K</kbd>
-                <div className="w-8 h-8 rounded-xl bg-cypress flex items-center justify-center group-hover:bg-cypress/90 transition-colors">
-                  <ArrowRight size={13} className="text-white" />
-                </div>
-              </div>
-            </button>
-
-            {/* Quick question chips */}
-            <div className="flex flex-wrap gap-2 mt-4">
-              {QUICK_QUESTIONS.map((q) => (
-                <button
-                  key={q}
-                  type="button"
-                  onClick={() => openSearch(q)}
-                  className="text-xs font-medium text-white/55 hover:text-white bg-white/6 hover:bg-white/12 border border-white/10 hover:border-white/20 rounded-xl px-3 py-1.5 transition-all"
-                >
-                  {q}
-                </button>
-              ))}
-            </div>
-
-            {/* ── AI Insights row ── */}
-            <div className="mt-6 pt-5 border-t border-white/8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pb-7">
-              {AI_INSIGHTS.map((insight) => (
-                <button
-                  key={insight.id}
-                  type="button"
-                  onClick={() => openSearch(insight.query)}
-                  className="text-left flex items-start gap-3 rounded-2xl bg-white/6 border border-white/8 hover:bg-white/10 hover:border-white/15 p-4 transition-all group"
-                >
-                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${insight.iconBg}`}>
-                    <BonfireIcon id={insight.icon} size={16} className={insight.iconColor} />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 mb-1">
-                      <p className="text-xs font-bold text-white/80">{insight.label}</p>
-                      <Zap size={9} className="text-cypress opacity-60" />
-                    </div>
-                    <p className="text-[11px] text-white/45 leading-relaxed">{insight.detail}</p>
-                    <p className="text-[10px] font-semibold text-cypress/70 group-hover:text-cypress mt-1.5 transition-colors flex items-center gap-0.5">
-                      {insight.action} <ArrowRight size={9} />
-                    </p>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* ── More stats + activity ── */}
+        {/* ── More stats ── */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <StatCard icon={<TrendingUp size={16} />} label="Collection rate" value={`${s.duesCollectionRate}%`} sub="This month" tone="cypress" />
           <StatCard icon={<BonfireIcon id="events" size={16} />} label="Upcoming events" value={s.upcomingEvents} sub="Next: Pool Party – Jun 7" href="/admin/community/events" tone="amber" />
           <StatCard icon={<BonfireIcon id="newsfeed" size={16} />} label="Posts this week" value={s.newPostsThisWeek} sub="Across all channels" tone="ocean" />
-          <StatCard icon={<BonfireIcon id="ask-ai" size={16} />} label="AI insights ready" value={s.aiInsightsAvailable} sub="Tap to review" href="/admin/community/ask-ai" tone="indigo" />
+          <StatCard icon={<BonfireIcon id="ask-ai" size={16} />} label="AI insights ready" value={s.aiInsightsAvailable} sub="Tap to review" href="/admin/ask-ai" tone="indigo" />
+        </div>
+
+        {/* Bonfire AI — compact, below second stats row */}
+        <div className="relative overflow-hidden rounded-2xl border border-border-primary bg-white shadow-card">
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-cypress/[0.06] via-white to-cyan-600/[0.05]"
+            aria-hidden
+          />
+
+          <div className="relative z-10 p-4 sm:p-5">
+            <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cypress/25 bg-cypress-light">
+                  <BonfireIcon id="ask-ai" size={16} className="text-cypress" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-sm font-bold text-text-primary">Bonfire AI</p>
+                    <span className="rounded border border-cypress/25 bg-cypress/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-cypress">
+                      Beta
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-text-secondary">Ask questions with your community data</p>
+                </div>
+              </div>
+              <Link
+                href="/admin/community/ask-ai"
+                className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-cypress hover:underline"
+              >
+                Knowledge base <ArrowUpRight size={11} />
+              </Link>
+            </div>
+
+            <Link
+              href="/admin/ask-ai"
+              className="group flex w-full items-center gap-2.5 rounded-xl border border-border-primary bg-white px-3 py-2.5 text-left shadow-sm transition-all hover:border-cypress/35 hover:bg-cypress/[0.03] sm:px-4 sm:py-3"
+            >
+              <Sparkles size={16} className="shrink-0 text-cypress transition-transform group-hover:scale-105" />
+              <span className="min-w-0 flex-1 text-sm font-medium text-text-secondary group-hover:text-text-primary">
+                Ask anything about {MOCK_COMMUNITY.name}…
+              </span>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <kbd className="rounded border border-border-primary bg-white px-1 py-0.5 font-mono text-[9px] text-text-secondary">
+                  ⌘K
+                </kbd>
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cypress text-white transition-colors group-hover:bg-cypress-dark">
+                  <ArrowRight size={13} />
+                </div>
+              </div>
+            </Link>
+
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {QUICK_QUESTIONS.map((q) => (
+                <Link
+                  key={q}
+                  href={`/admin/ask-ai?q=${encodeURIComponent(q)}`}
+                  className="rounded-lg border border-border-primary bg-white px-2.5 py-1 text-[11px] font-semibold text-text-primary shadow-sm transition-colors hover:border-cypress/30 hover:bg-cypress/[0.04]"
+                >
+                  {q}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -320,14 +240,6 @@ export default function DashboardPage() {
           </div>
         </div>
       </main>
-
-      {searchOpen && (
-        <SearchAIOverlay
-          key={initialQuery ?? "open"}
-          onClose={() => { setSearchOpen(false); setInitialQuery(undefined); }}
-          initialQuery={initialQuery}
-        />
-      )}
     </div>
   );
 }

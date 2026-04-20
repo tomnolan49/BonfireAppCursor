@@ -7,10 +7,10 @@ import { StatCard } from "@/components/dashboard/StatCard";
 import { BonfireIcon } from "@/components/ui/BonfireIcon";
 import { BonfireToggle } from "@/components/ui/BonfireToggle";
 import {
-  Plus, X, Search, MoreHorizontal, Upload, FolderPlus,
+  X, Search, Upload, FolderPlus,
   FileText, Image as ImageIcon, Film, Table2, File,
-  ChevronDown, ChevronRight, Pencil, Trash2, Move,
-  Lock, Globe, Eye, Grid3x3, List, Download, FolderOpen,
+  ChevronDown, ChevronRight, Pencil, Trash2,
+  Lock, Globe, Grid3x3, Download, FolderOpen,
 } from "lucide-react";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -141,16 +141,11 @@ function VisibilityBadge({ visibility }: { visibility: Visibility }) {
 // ─── File Row (documents) ────────────────────────────────────────────────────
 
 function FileRow({
-  file, onEdit, onDelete, onVisibilityToggle, onMove,
+  file, onEdit,
 }: {
   file: FileItem;
   onEdit: (f: FileItem) => void;
-  onDelete: (id: string) => void;
-  onVisibilityToggle: (id: string) => void;
-  onMove: (f: FileItem) => void;
 }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
     <div className="flex items-center gap-3 px-4 py-3 hover:bg-gray-lightest/60 rounded-xl transition-colors group">
       <FileTypeBadge type={file.type} />
@@ -159,39 +154,14 @@ function FileRow({
         <p className="text-xs text-text-secondary mt-0.5">{file.size} · Uploaded {file.uploadedDate}</p>
       </div>
       <VisibilityBadge visibility={file.visibility} />
-      <div className="relative flex-shrink-0">
-        <button
-          type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="w-7 h-7 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-gray-light flex items-center justify-center text-text-secondary transition-all"
-        >
-          <MoreHorizontal size={14} />
-        </button>
-        {menuOpen && (
-          <>
-            <div className="fixed inset-0 z-10" onClick={() => setMenuOpen(false)} />
-            <div className="absolute right-0 top-full mt-1 z-20 w-44 rounded-2xl border border-border-primary bg-white shadow-modal py-1 overflow-hidden">
-              <button type="button" onClick={() => { onEdit(file); setMenuOpen(false); }} className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs text-text-primary hover:bg-gray-lightest">
-                <Pencil size={12} className="text-text-secondary" /> Rename
-              </button>
-              <button type="button" onClick={() => { onMove(file); setMenuOpen(false); }} className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs text-text-primary hover:bg-gray-lightest">
-                <Move size={12} className="text-text-secondary" /> Move to folder
-              </button>
-              <button type="button" onClick={() => { onVisibilityToggle(file.id); setMenuOpen(false); }} className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs text-text-primary hover:bg-gray-lightest">
-                {file.visibility === "public" ? <Lock size={12} className="text-text-secondary" /> : <Globe size={12} className="text-text-secondary" />}
-                {file.visibility === "public" ? "Make admin only" : "Make public"}
-              </button>
-              <button type="button" className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs text-text-primary hover:bg-gray-lightest">
-                <Download size={12} className="text-text-secondary" /> Download
-              </button>
-              <div className="h-px bg-border-primary mx-2 my-1" />
-              <button type="button" onClick={() => { onDelete(file.id); setMenuOpen(false); }} className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs text-bonfire hover:bg-bonfire/5">
-                <Trash2 size={12} /> Delete
-              </button>
-            </div>
-          </>
-        )}
-      </div>
+      <button
+        type="button"
+        onClick={() => onEdit(file)}
+        className="flex items-center gap-1.5 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-gray-light px-2 py-1 text-xs font-semibold text-text-secondary hover:text-text-primary transition-all flex-shrink-0"
+        aria-label={`Edit ${file.name}`}
+      >
+        <Pencil size={12} /> Edit
+      </button>
     </div>
   );
 }
@@ -199,12 +169,11 @@ function FileRow({
 // ─── Gallery Grid ─────────────────────────────────────────────────────────────
 
 function GalleryGrid({
-  files, onEdit, onDelete, onVisibilityToggle,
+  files, onEdit, onDelete,
 }: {
   files: FileItem[];
   onEdit: (f: FileItem) => void;
   onDelete: (id: string) => void;
-  onVisibilityToggle: (id: string) => void;
 }) {
   return (
     <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-2.5 px-4 pb-4">
@@ -250,22 +219,18 @@ function GalleryGrid({
 // ─── Group Section ────────────────────────────────────────────────────────────
 
 function GroupSection({
-  group, files, expanded, onToggle, onEditGroup, onDeleteGroup,
-  onEditFile, onDeleteFile, onVisibilityToggle, onMoveFile, onUpload,
+  group, files, expanded, onToggle, onEditGroup,
+  onEditFile, onDeleteFile, onUpload,
 }: {
   group: FileGroup;
   files: FileItem[];
   expanded: boolean;
   onToggle: () => void;
   onEditGroup: (g: FileGroup) => void;
-  onDeleteGroup: (id: string) => void;
   onEditFile: (f: FileItem) => void;
   onDeleteFile: (id: string) => void;
-  onVisibilityToggle: (id: string) => void;
-  onMoveFile: (f: FileItem) => void;
   onUpload: (groupId: string) => void;
 }) {
-  const [menuOpen, setMenuOpen] = useState(false);
   const isGallery = group.groupType === "gallery";
 
   return (
@@ -308,29 +273,14 @@ function GroupSection({
           >
             <Upload size={11} /> Upload
           </button>
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="w-7 h-7 rounded-lg hover:bg-gray-lightest flex items-center justify-center text-text-secondary"
-            >
-              <MoreHorizontal size={14} />
-            </button>
-            {menuOpen && (
-              <>
-                <div className="fixed inset-0 z-10" onClick={() => setMenuOpen(false)} />
-                <div className="absolute right-0 top-full mt-1 z-20 w-44 rounded-2xl border border-border-primary bg-white shadow-modal py-1 overflow-hidden">
-                  <button type="button" onClick={() => { onEditGroup(group); setMenuOpen(false); }} className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs text-text-primary hover:bg-gray-lightest">
-                    <Pencil size={12} className="text-text-secondary" /> Edit folder
-                  </button>
-                  <div className="h-px bg-border-primary mx-2 my-1" />
-                  <button type="button" onClick={() => { onDeleteGroup(group.id); setMenuOpen(false); }} className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs text-bonfire hover:bg-bonfire/5">
-                    <Trash2 size={12} /> Delete folder
-                  </button>
-                </div>
-              </>
-            )}
-          </div>
+          <button
+            type="button"
+            onClick={() => onEditGroup(group)}
+            className="flex items-center gap-1.5 rounded-xl border border-border-primary bg-white hover:bg-gray-lightest px-2.5 py-1.5 text-xs font-semibold text-text-secondary hover:text-text-primary transition-all"
+            aria-label={`Edit ${group.name}`}
+          >
+            <Pencil size={11} /> Edit
+          </button>
         </div>
       </div>
 
@@ -350,7 +300,6 @@ function GroupSection({
                 files={files}
                 onEdit={onEditFile}
                 onDelete={onDeleteFile}
-                onVisibilityToggle={onVisibilityToggle}
               />
             </div>
           ) : (
@@ -360,9 +309,6 @@ function GroupSection({
                   key={file.id}
                   file={file}
                   onEdit={onEditFile}
-                  onDelete={onDeleteFile}
-                  onVisibilityToggle={onVisibilityToggle}
-                  onMove={onMoveFile}
                 />
               ))}
             </div>
@@ -545,20 +491,28 @@ function UploadPanel({
 // ─── Group / Folder Panel ──────────────────────────────────────────────────────
 
 function GroupPanel({
-  group, onClose, onSave,
+  group, onClose, onSave, onDelete,
 }: {
   group?: FileGroup;
   onClose: () => void;
   onSave: (g: Omit<FileGroup, "id"> & { id?: string }) => void;
+  onDelete?: (id: string) => void;
 }) {
   const [name, setName]             = useState(group?.name ?? "");
   const [description, setDesc]      = useState(group?.description ?? "");
   const [groupType, setGroupType]   = useState<GroupType>(group?.groupType ?? "documents");
   const [visibility, setVisibility] = useState<Visibility>(group?.visibility ?? "public");
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   function handleSave() {
     if (!name.trim()) return;
     onSave({ id: group?.id, name: name.trim(), description: description.trim(), groupType, visibility, color: group?.color ?? "text-cypress" });
+    onClose();
+  }
+
+  function handleDelete() {
+    if (!group || !onDelete) return;
+    onDelete(group.id);
     onClose();
   }
 
@@ -653,6 +607,49 @@ function GroupPanel({
               ))}
             </div>
           </div>
+
+          {/* Danger zone — only when editing */}
+          {isEdit && onDelete && (
+            <div className="pt-2">
+              {confirmingDelete ? (
+                <div className="rounded-2xl border border-bonfire/30 bg-bonfire/5 p-4 space-y-3">
+                  <div className="flex items-start gap-2.5">
+                    <Trash2 size={14} className="text-bonfire mt-0.5 flex-shrink-0" />
+                    <div>
+                      <p className="text-sm font-bold text-bonfire">Delete this folder?</p>
+                      <p className="text-xs text-text-secondary mt-1 leading-relaxed">
+                        This will permanently remove the folder and all files inside it. This action can't be undone.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setConfirmingDelete(false)}
+                      className="btn-secondary flex-1 py-2 text-xs"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleDelete}
+                      className="flex-1 rounded-xl bg-bonfire hover:bg-bonfire/90 text-white text-xs font-semibold py-2 transition-colors flex items-center justify-center gap-1.5"
+                    >
+                      <Trash2 size={12} /> Delete folder
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmingDelete(true)}
+                  className="w-full flex items-center justify-center gap-2 rounded-xl border border-bonfire/25 bg-white hover:bg-bonfire/5 text-bonfire text-sm font-semibold py-2.5 transition-colors"
+                >
+                  <Trash2 size={13} /> Delete folder
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-3 px-5 py-4 border-t border-border-primary flex-shrink-0">
@@ -669,16 +666,23 @@ function GroupPanel({
 // ─── File Edit Panel ──────────────────────────────────────────────────────────
 
 function FileEditPanel({
-  file, groups, onClose, onSave,
+  file, groups, onClose, onSave, onDelete,
 }: {
   file: FileItem;
   groups: FileGroup[];
   onClose: () => void;
   onSave: (updated: FileItem) => void;
+  onDelete: (id: string) => void;
 }) {
   const [name, setName]             = useState(file.name);
   const [groupId, setGroupId]       = useState(file.groupId);
   const [visibility, setVisibility] = useState<Visibility>(file.visibility);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+
+  function handleDelete() {
+    onDelete(file.id);
+    onClose();
+  }
 
   return (
     <>
@@ -722,8 +726,16 @@ function FileEditPanel({
           </div>
 
           {/* File info */}
-          <div className="rounded-xl border border-border-primary bg-gray-lightest/40 p-4 space-y-2">
-            <p className="text-xs font-bold text-text-secondary uppercase tracking-wide">File info</p>
+          <div className="rounded-xl border border-border-primary bg-gray-lightest/40 p-4 space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-xs font-bold text-text-secondary uppercase tracking-wide">File info</p>
+              <button
+                type="button"
+                className="flex items-center gap-1.5 rounded-lg border border-border-primary bg-white hover:bg-gray-lightest px-2.5 py-1 text-[11px] font-semibold text-text-secondary hover:text-text-primary transition-colors"
+              >
+                <Download size={11} /> Download
+              </button>
+            </div>
             <div className="grid grid-cols-2 gap-y-2">
               {[
                 ["Type",     TYPE_EXT[file.type]],
@@ -737,6 +749,47 @@ function FileEditPanel({
                 </div>
               ))}
             </div>
+          </div>
+
+          {/* Danger zone */}
+          <div className="pt-1">
+            {confirmingDelete ? (
+              <div className="rounded-2xl border border-bonfire/30 bg-bonfire/5 p-4 space-y-3">
+                <div className="flex items-start gap-2.5">
+                  <Trash2 size={14} className="text-bonfire mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="text-sm font-bold text-bonfire">Delete this file?</p>
+                    <p className="text-xs text-text-secondary mt-1 leading-relaxed">
+                      This will permanently remove the file from the folder. This action can't be undone.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setConfirmingDelete(false)}
+                    className="btn-secondary flex-1 py-2 text-xs"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDelete}
+                    className="flex-1 rounded-xl bg-bonfire hover:bg-bonfire/90 text-white text-xs font-semibold py-2 transition-colors flex items-center justify-center gap-1.5"
+                  >
+                    <Trash2 size={12} /> Delete file
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirmingDelete(true)}
+                className="w-full flex items-center justify-center gap-2 rounded-xl border border-bonfire/25 bg-white hover:bg-bonfire/5 text-bonfire text-sm font-semibold py-2.5 transition-colors"
+              >
+                <Trash2 size={13} /> Delete file
+              </button>
+            )}
           </div>
         </div>
 
@@ -768,7 +821,6 @@ export default function FileHubPage() {
   const [showGroupPanel, setShowGroupPanel] = useState(false);
   const [editingGroup, setEditingGroup]     = useState<FileGroup | undefined>();
   const [editingFile, setEditingFile]       = useState<FileItem | undefined>();
-  const [movingFile, setMovingFile]         = useState<FileItem | undefined>();
 
   const nextId = useRef(100);
 
@@ -809,9 +861,6 @@ export default function FileHubPage() {
   }
   function deleteFile(id: string) {
     setFiles((p) => p.filter((f) => f.id !== id));
-  }
-  function toggleVisibility(id: string) {
-    setFiles((p) => p.map((f) => f.id === id ? { ...f, visibility: f.visibility === "public" ? "admin" : "public" } : f));
   }
 
   // Filtered view
@@ -894,11 +943,8 @@ export default function FileHubPage() {
                 expanded={expanded.has(group.id)}
                 onToggle={() => toggleExpand(group.id)}
                 onEditGroup={(g) => { setEditingGroup(g); setShowGroupPanel(true); }}
-                onDeleteGroup={deleteGroup}
                 onEditFile={(f) => setEditingFile(f)}
                 onDeleteFile={deleteFile}
-                onVisibilityToggle={toggleVisibility}
-                onMoveFile={(f) => setMovingFile(f)}
                 onUpload={(gid) => { setUploadGroupId(gid); setShowUpload(true); }}
               />
             ))
@@ -921,6 +967,7 @@ export default function FileHubPage() {
           group={editingGroup}
           onClose={() => { setShowGroupPanel(false); setEditingGroup(undefined); }}
           onSave={handleSaveGroup}
+          onDelete={deleteGroup}
         />
       )}
 
@@ -930,40 +977,8 @@ export default function FileHubPage() {
           groups={groups}
           onClose={() => setEditingFile(undefined)}
           onSave={handleSaveFile}
+          onDelete={deleteFile}
         />
-      )}
-
-      {/* Move file modal */}
-      {movingFile && (
-        <>
-          <div className="fixed inset-0 z-40 bg-black/30 backdrop-blur-[2px]" onClick={() => setMovingFile(undefined)} />
-          <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-sm bg-white rounded-3xl border border-border-primary shadow-modal p-6 animate-fade-up">
-            <p className="text-sm font-bold text-text-primary mb-1">Move file</p>
-            <p className="text-xs text-text-secondary mb-4 truncate">"{movingFile.name}"</p>
-            <div className="space-y-2">
-              {groups.map((g) => (
-                <button
-                  key={g.id}
-                  type="button"
-                  onClick={() => {
-                    setFiles((p) => p.map((f) => f.id === movingFile.id ? { ...f, groupId: g.id } : f));
-                    setMovingFile(undefined);
-                  }}
-                  className={`w-full flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm text-left transition-all ${
-                    movingFile.groupId === g.id
-                      ? "border-cypress/40 bg-cypress/5 text-text-primary"
-                      : "border-border-primary hover:border-cypress/25 text-text-secondary hover:text-text-primary"
-                  }`}
-                >
-                  <FolderOpen size={15} className={g.color} />
-                  {g.name}
-                  {movingFile.groupId === g.id && <span className="ml-auto text-xs font-semibold text-cypress">Current</span>}
-                </button>
-              ))}
-            </div>
-            <button type="button" onClick={() => setMovingFile(undefined)} className="btn-secondary w-full mt-4 py-2.5 text-sm">Cancel</button>
-          </div>
-        </>
       )}
     </div>
   );

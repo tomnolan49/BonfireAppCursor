@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bonfire" />
+    <meta name="theme-color" content="#d4cec7" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <script src="../bonfire-pwa-standalone.js"></script>
+    <script src="../bonfire-tabbar-scroll.js" defer></script>
+    <title>Bonfire - Events</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../events-screen.css" />
+    <script src="../events-screen.js" defer></script>
+    <link rel="stylesheet" href="../mobile-app-v2.css" />
+  </head>
+  <body>
+    <div class="device-preview">
+      <div class="device-frame">
+        <main class="screen screen--events">
+          <footer class="tabbar">
+            <nav class="tabbar-pill" aria-label="Main navigation">
+              <a href="newsfeed-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <use href="../assets/bonfire-icons-sprite.svg#icon-newsfeed" />
+                  </svg>
+                </span>
+                <small>Newsfeed</small>
+              </a>
+              <a href="recos-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <use href="../assets/bonfire-icons-sprite.svg#icon-recos" />
+                  </svg>
+                </span>
+                <small>Recos</small>
+              </a>
+              <a href="community-screen.html" class="tab active" aria-current="page">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <use href="../assets/bonfire-icons-sprite.svg#icon-community" />
+                  </svg>
+                </span>
+                <small>Community</small>
+              </a>
+              <a href="ask-ai-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <use href="../assets/bonfire-icons-sprite.svg#icon-ask-ai" />
+                  </svg>
+                </span>
+                <small>Ask AI</small>
+              </a>
+              <a href="profile-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24">
+                    <use href="../assets/bonfire-icons-sprite.svg#icon-profile" />
+                  </svg>
+                </span>
+                <small>Profile</small>
+              </a>
+            </nav>
+          </footer>
+
+          <header class="evt-header">
+            <a href="community-screen.html" class="evt-back evt-back--plain" aria-label="Back to Community">
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path
+                  d="M17.9868 21.883C18.2795 22.1759 18.2796 22.6507 17.9868 22.9435C17.694 23.2362 17.2191 23.2362 16.9263 22.9435L10.0132 16.0304L9.96143 15.9738C9.72121 15.6793 9.73878 15.2445 10.0132 14.9699L16.9263 8.05679C17.2192 7.76403 17.694 7.76398 17.9868 8.05679C18.2795 8.34966 18.2796 8.82448 17.9868 9.11734L11.604 15.5002L17.9868 21.883Z"
+                  fill="#1C1917"
+                />
+              </svg>
+            </a>
+            <h1>Events</h1>
+            <span class="evt-spacer" aria-hidden="true"></span>
+          </header>
+
+          <div class="evt-scroll">
+            <section class="evt-hero">
+              <p class="evt-hero__kicker">Community Calendar</p>
+              <h2>Meetings, socials, and neighborhood updates in one place.</h2>
+            </section>
+
+            <section>
+              <h3 class="evt-section-title">Upcoming</h3>
+              <div id="evt-upcoming" class="evt-list"></div>
+            </section>
+
+            <section>
+              <h3 class="evt-section-title">Past events</h3>
+              <div id="evt-past" class="evt-list"></div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="evt-detail-layer" class="evt-layer" hidden>
+      <button type="button" class="bf-sheet-backdrop" id="evt-detail-backdrop" aria-label="Close event details"></button>
+      <section class="evt-sheet bf-sheet--bottom" id="evt-detail-sheet" role="dialog" aria-modal="true" aria-labelledby="evt-detail-title">
+        <div class="evt-sheet-handle" aria-hidden="true"></div>
+        <header class="evt-sheet-head">
+          <span class="evt-spacer" aria-hidden="true"></span>
+          <h2 id="evt-detail-title">Event</h2>
+          <button type="button" class="evt-back evt-back--plain" id="evt-detail-close" aria-label="Close">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path
+                d="M21.8013 8.05881C22.0941 7.76605 22.5689 7.76605 22.8618 8.05881C23.1545 8.35169 23.1545 8.82653 22.8618 9.11935L16.521 15.4602L22.8618 21.801C23.1543 22.0939 23.1545 22.5688 22.8618 22.8615C22.569 23.154 22.0941 23.154 21.8013 22.8615L15.4604 16.5207L9.11963 22.8615C8.82674 23.1539 8.35183 23.1541 8.05908 22.8615C7.76635 22.5688 7.76666 22.0939 8.05908 21.801L14.3999 15.4602L8.05908 9.11935C7.76658 8.82653 7.76656 8.35162 8.05908 8.05881C8.35188 7.76601 8.82671 7.76621 9.11963 8.05881L15.4604 14.3996L21.8013 8.05881Z"
+                fill="#1C1917"
+              />
+            </svg>
+          </button>
+        </header>
+        <div class="evt-sheet-scroll">
+          <p id="evt-detail-when" class="evt-detail-meta"></p>
+          <p id="evt-detail-where" class="evt-detail-meta"></p>
+          <p id="evt-detail-copy" class="evt-detail-copy"></p>
+        </div>
+        <footer class="evt-footer">
+          <button type="button" class="evt-btn-primary" id="evt-rsvp-btn">RSVP</button>
+        </footer>
+      </section>
+    </div>
+  </body>
+</html>

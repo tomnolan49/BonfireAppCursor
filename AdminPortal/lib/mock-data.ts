@@ -3,7 +3,6 @@ export const MOCK_COMMUNITY = {
   name: "Mills Farm HOA",
   city: "Charlotte",
   state: "NC",
-  zip: "28277",
   type: "HOA",
   description:
     "Mills Farm is a premier master-planned community in South Charlotte, NC, featuring 847 single-family homes across beautifully maintained neighborhoods. Our community is known for award-winning amenities, an active social calendar, and a strong commitment to preserving property values and quality of life for all residents.",
@@ -114,6 +113,7 @@ export interface MockResident {
   id: string;
   firstName: string;
   lastName: string;
+  /** Empty string when unknown / not collected */
   email: string;
   unit: string;
   address: string;
@@ -121,28 +121,29 @@ export interface MockResident {
   selected: boolean;
   status: "Active" | "Pending" | "Inactive";
   moveIn: string;
+  /** Empty string when unknown / not collected */
   phone: string;
   balance: string;
 }
 
 export const MOCK_RESIDENTS: MockResident[] = [
   { id: "r1",  firstName: "Sarah",   lastName: "Mitchell",  email: "smitchell@email.com",  unit: "1024", address: "1024 Millstone Creek Rd",   role: "Board Member", selected: true,  status: "Active",   moveIn: "Mar 2019", phone: "(704) 555-0182", balance: "$0.00"   },
-  { id: "r2",  firstName: "James",   lastName: "Torres",    email: "jtorres@email.com",    unit: "1108", address: "1108 Millstone Creek Rd",   role: "Owner",        selected: true,  status: "Active",   moveIn: "Aug 2021", phone: "(704) 555-0247", balance: "$0.00"   },
-  { id: "r3",  firstName: "Priya",   lastName: "Nair",      email: "pnair@email.com",      unit: "1205", address: "1205 Bonfire Trail",        role: "Owner",        selected: true,  status: "Active",   moveIn: "Jan 2022", phone: "(704) 555-0391", balance: "$225.00" },
+  { id: "r2",  firstName: "James",   lastName: "Torres",    email: "",                     unit: "1108", address: "1108 Millstone Creek Rd",   role: "Owner",        selected: true,  status: "Active",   moveIn: "Aug 2021", phone: "(704) 555-0247", balance: "$0.00"   },
+  { id: "r3",  firstName: "Priya",   lastName: "Nair",      email: "pnair@email.com",      unit: "1205", address: "1205 Bonfire Trail",        role: "Owner",        selected: true,  status: "Active",   moveIn: "Jan 2022", phone: "",               balance: "$225.00" },
   { id: "r4",  firstName: "Marcus",  lastName: "Johnson",   email: "mjohnson@email.com",   unit: "1312", address: "1312 Bonfire Trail",        role: "Board Member", selected: true,  status: "Active",   moveIn: "Jun 2018", phone: "(704) 555-0428", balance: "$0.00"   },
   { id: "r5",  firstName: "Emily",   lastName: "Chen",      email: "echen@email.com",      unit: "1416", address: "1416 Hearthstone Ln",       role: "Owner",        selected: true,  status: "Active",   moveIn: "Nov 2020", phone: "(704) 555-0513", balance: "$0.00"   },
-  { id: "r6",  firstName: "David",   lastName: "Park",      email: "dpark@email.com",      unit: "1519", address: "1519 Hearthstone Ln",       role: "Renter",       selected: true,  status: "Active",   moveIn: "Feb 2023", phone: "(704) 555-0674", balance: "$0.00"   },
-  { id: "r7",  firstName: "Linda",   lastName: "Watson",    email: "lwatson@email.com",    unit: "1622", address: "1622 Ember Ridge Ct",       role: "Owner",        selected: false, status: "Active",   moveIn: "Sep 2017", phone: "(704) 555-0782", balance: "$450.00" },
+  { id: "r6",  firstName: "David",   lastName: "Park",      email: "",                     unit: "1519", address: "1519 Hearthstone Ln",       role: "Renter",       selected: true,  status: "Active",   moveIn: "Feb 2023", phone: "(704) 555-0674", balance: "$0.00"   },
+  { id: "r7",  firstName: "Linda",   lastName: "Watson",    email: "lwatson@email.com",    unit: "1622", address: "1622 Ember Ridge Ct",       role: "Owner",        selected: false, status: "Active",   moveIn: "Sep 2017", phone: "",               balance: "$450.00" },
   { id: "r8",  firstName: "Carlos",  lastName: "Rivera",    email: "crivera@email.com",    unit: "1724", address: "1724 Ember Ridge Ct",       role: "Owner",        selected: true,  status: "Active",   moveIn: "May 2021", phone: "(704) 555-0836", balance: "$0.00"   },
-  { id: "r9",  firstName: "Aisha",   lastName: "Williams",  email: "awilliams@email.com",  unit: "1830", address: "1830 Crestwood Farm Dr",    role: "Owner",        selected: true,  status: "Active",   moveIn: "Oct 2022", phone: "(704) 555-0915", balance: "$0.00"   },
+  { id: "r9",  firstName: "Aisha",   lastName: "Williams",  email: "",                     unit: "1830", address: "1830 Crestwood Farm Dr",    role: "Owner",        selected: true,  status: "Active",   moveIn: "Oct 2022", phone: "(704) 555-0915", balance: "$0.00"   },
   { id: "r10", firstName: "Michael", lastName: "Thompson",  email: "mthompson@email.com",  unit: "1933", address: "1933 Crestwood Farm Dr",    role: "Renter",       selected: false, status: "Pending",  moveIn: "Apr 2024", phone: "(704) 555-1042", balance: "$0.00"   },
-  { id: "r11", firstName: "Jessica", lastName: "Lee",       email: "jlee@email.com",       unit: "2012", address: "2012 Millstone Creek Rd",   role: "Board Member", selected: true,  status: "Active",   moveIn: "Jan 2020", phone: "(704) 555-1138", balance: "$0.00"   },
-  { id: "r12", firstName: "Robert",  lastName: "Anderson",  email: "randerson@email.com",  unit: "2115", address: "2115 Bonfire Trail",        role: "Owner",        selected: true,  status: "Active",   moveIn: "Jul 2019", phone: "(704) 555-1264", balance: "$0.00"   },
+  { id: "r11", firstName: "Jessica", lastName: "Lee",       email: "jlee@email.com",       unit: "2012", address: "2012 Millstone Creek Rd",   role: "Board Member", selected: true,  status: "Active",   moveIn: "Jan 2020", phone: "",               balance: "$0.00"   },
+  { id: "r12", firstName: "Robert",  lastName: "Anderson",  email: "",                     unit: "2115", address: "2115 Bonfire Trail",        role: "Owner",        selected: true,  status: "Active",   moveIn: "Jul 2019", phone: "(704) 555-1264", balance: "$0.00"   },
   { id: "r13", firstName: "Nina",    lastName: "Patel",     email: "npatel@email.com",     unit: "2218", address: "2218 Hearthstone Ln",       role: "Owner",        selected: true,  status: "Active",   moveIn: "Mar 2023", phone: "(704) 555-1375", balance: "$225.00" },
-  { id: "r14", firstName: "Thomas",  lastName: "Garcia",    email: "tgarcia@email.com",    unit: "2321", address: "2321 Ember Ridge Ct",       role: "Renter",       selected: false, status: "Inactive", moveIn: "Aug 2020", phone: "(704) 555-1487", balance: "$0.00"   },
+  { id: "r14", firstName: "Thomas",  lastName: "Garcia",    email: "",                     unit: "2321", address: "2321 Ember Ridge Ct",       role: "Renter",       selected: false, status: "Inactive", moveIn: "Aug 2020", phone: "",               balance: "$0.00"   },
   { id: "r15", firstName: "Olivia",  lastName: "Brown",     email: "obrown@email.com",     unit: "2424", address: "2424 Crestwood Farm Dr",    role: "Owner",        selected: true,  status: "Active",   moveIn: "Dec 2021", phone: "(704) 555-1593", balance: "$0.00"   },
   { id: "r16", firstName: "Kevin",   lastName: "Davis",     email: "kdavis@email.com",     unit: "2527", address: "2527 Millstone Creek Rd",   role: "Owner",        selected: true,  status: "Active",   moveIn: "Jun 2022", phone: "(704) 555-1612", balance: "$0.00"   },
-  { id: "r17", firstName: "Sandra",  lastName: "Wilson",    email: "swilson@email.com",    unit: "2630", address: "2630 Bonfire Trail",        role: "Owner",        selected: true,  status: "Active",   moveIn: "Feb 2018", phone: "(704) 555-1748", balance: "$0.00"   },
+  { id: "r17", firstName: "Sandra",  lastName: "Wilson",    email: "",                     unit: "2630", address: "2630 Bonfire Trail",        role: "Owner",        selected: true,  status: "Active",   moveIn: "Feb 2018", phone: "(704) 555-1748", balance: "$0.00"   },
   { id: "r18", firstName: "Daniel",  lastName: "Martinez",  email: "dmartinez@email.com",  unit: "2733", address: "2733 Ember Ridge Ct",       role: "Board Member", selected: true,  status: "Active",   moveIn: "Sep 2019", phone: "(704) 555-1859", balance: "$0.00"   },
 ];
 
@@ -208,56 +209,115 @@ export function countResidencesWithUnpaidBalance(): number {
 }
 
 // ─── Plans ─────────────────────────────────────────────────────────────────────
-export const PLANS = [
+
+/** Yearly billing applies this discount off 12× monthly (10% off). */
+export const PLAN_YEARLY_DISCOUNT = 0.1;
+
+export interface SubscriptionPlan {
+  id: string;
+  name: string;
+  /** USD per month; null = contact / custom (large or multi-community) */
+  priceMonthly: number | null;
+  /** e.g. "Up to 50 residences" — also used for capacity checks via userMax */
+  users: string;
+  /** Maximum residences; null = no self-serve cap (contact sales) */
+  userMax: number | null;
+  popular: boolean;
+  features: string[];
+}
+
+export function yearlyTotalFromMonthly(monthly: number): number {
+  return Math.round(monthly * 12 * (1 - PLAN_YEARLY_DISCOUNT) * 100) / 100;
+}
+
+/** Effective monthly when paying yearly (same as monthly × (1 − discount)). */
+export function effectiveMonthlyWhenYearly(monthly: number): number {
+  return Math.round(monthly * (1 - PLAN_YEARLY_DISCOUNT) * 100) / 100;
+}
+
+export function formatPlanPriceLine(plan: SubscriptionPlan, billing: "monthly" | "yearly"): string {
+  if (plan.priceMonthly === null) {
+    return "Contact us";
+  }
+  if (plan.priceMonthly === 0) {
+    return "Free";
+  }
+  if (billing === "monthly") {
+    return `$${plan.priceMonthly}/month`;
+  }
+  const yr = yearlyTotalFromMonthly(plan.priceMonthly);
+  const eq = effectiveMonthlyWhenYearly(plan.priceMonthly);
+  return `$${yr}/year ($${eq}/mo, save ${Math.round(PLAN_YEARLY_DISCOUNT * 100)}%)`;
+}
+
+/** Short label for compact UI (e.g. plan list right column). */
+export function formatPlanPriceShort(plan: SubscriptionPlan, billing: "monthly" | "yearly"): string {
+  if (plan.priceMonthly === null) {
+    return "—";
+  }
+  if (plan.priceMonthly === 0) {
+    return "Free";
+  }
+  if (billing === "monthly") {
+    return `$${plan.priceMonthly}`;
+  }
+  return `$${effectiveMonthlyWhenYearly(plan.priceMonthly)}`;
+}
+
+export const PLANS: SubscriptionPlan[] = [
   {
-    id: "free",
-    name: "Free",
-    price: 0,
-    priceLabel: "Free forever",
-    users: "Up to 10 users",
+    id: "spark",
+    name: "Spark (Free)",
+    priceMonthly: 0,
+    users: "Up to 10 residences",
     userMax: 10,
     popular: false,
     features: ["Community Newsfeed", "Resident Directory", "Bonfire AI (limited)", "File Hub"],
   },
   {
-    id: "starter",
-    name: "Starter",
-    price: 29,
-    priceLabel: "$29 / mo",
-    users: "Up to 25 users",
-    userMax: 25,
+    id: "kindling",
+    name: "Kindling",
+    priceMonthly: 40,
+    users: "Up to 50 residences",
+    userMax: 50,
     popular: false,
-    features: ["Everything in Free", "Private Messaging", "Notifications", "Service Recommendations", "Email support"],
+    features: ["Everything in Spark", "Private Messaging", "Notifications", "Service Recommendations", "Email support"],
   },
   {
-    id: "community",
-    name: "Community",
-    price: 79,
-    priceLabel: "$79 / mo",
-    users: "Up to 100 users",
+    id: "firewood",
+    name: "Firewood",
+    priceMonthly: 80,
+    users: "Up to 100 residences",
     userMax: 100,
     popular: true,
-    features: ["Everything in Starter", "Dues & Payments", "Amenities Reservations", "Events Calendar", "Priority support"],
+    features: ["Everything in Kindling", "Dues & Payments", "Amenities Reservations", "Events Calendar", "Priority support"],
   },
   {
-    id: "pro",
-    name: "Pro",
-    price: 179,
-    priceLabel: "$179 / mo",
-    users: "Up to 300 users",
-    userMax: 300,
+    id: "bonfire",
+    name: "Bonfire",
+    priceMonthly: 150,
+    users: "Up to 200 residences",
+    userMax: 200,
     popular: false,
-    features: ["Everything in Community", "Violations & Compliance", "Architecture Approvals", "Finances & Reporting", "Dedicated support"],
+    features: ["Everything in Firewood", "Violations", "Architecture Approvals", "Finances & Reporting", "Dedicated support"],
+  },
+  {
+    id: "beacon",
+    name: "Beacon",
+    priceMonthly: 350,
+    users: "Up to 500 residences",
+    userMax: 500,
+    popular: false,
+    features: ["Everything in Bonfire", "Higher limits & throughput", "Priority onboarding", "Named support", "Volume pricing path"],
   },
   {
     id: "enterprise",
     name: "Enterprise",
-    price: null,
-    priceLabel: "Contact sales",
-    users: "300+ users",
+    priceMonthly: null,
+    users: "More than 500 residences — contact us",
     userMax: null,
     popular: false,
-    features: ["Everything in Pro", "Multi-community", "Custom integrations", "SLA & onboarding", "Dedicated CSM"],
+    features: ["Large or multi-community pricing", "Custom integrations", "SLA & onboarding", "Dedicated CSM", "Talk to our team"],
   },
 ];
 
@@ -272,8 +332,13 @@ export const CORE_FEATURES = [
 ];
 
 export const OPTIONAL_FEATURES = [
-  { id: "payments", name: "Dues & Payments", description: "Collect HOA dues and manage payment tracking" },
-  { id: "violations", name: "Violations & Compliance", description: "Track and manage community violations" },
+  {
+    id: "payments",
+    name: "Dues & Payments",
+    description:
+      "Collect HOA dues and track payments. In-app payments use Stripe (cards 3.2% + $0.50, ACH 1.5%); you can absorb fees or pass them to residents.",
+  },
+  { id: "violations", name: "Violations", description: "Track and manage community violations" },
   { id: "approvals", name: "Architecture Approvals", description: "ARC request and approval workflow" },
   { id: "amenities", name: "Amenities Reservations", description: "Online booking for pools, courts, and spaces" },
   { id: "finances", name: "Finances & Reporting", description: "Community budget and financial reports" },

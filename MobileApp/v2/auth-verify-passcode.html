@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bonfire" />
+    <meta name="theme-color" content="#d4cec7" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <script src="../bonfire-pwa-standalone.js"></script>
+    <meta name="view-transition" content="same-origin" />
+    <link rel="stylesheet" href="../bonfire-view-transitions.css" />
+    <script src="../bonfire-view-transition-types.js"></script>
+    <title>Bonfire — Verify account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../auth-flow.css" />
+    <script src="../auth-flow.js" defer></script>
+    <script src="../auth-form-validate.js" defer></script>
+    <link rel="stylesheet" href="../mobile-app-v2.css" />
+  </head>
+  <body>
+    <div class="device-preview">
+      <div class="device-frame">
+        <main class="screen screen--auth">
+          <header class="auth-header">
+            <a class="auth-back bf-header-glyph bf-nav-back" href="./auth-create-account.html" aria-label="Back">
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11.1932 21.883C11.486 22.1759 11.486 22.6507 11.1932 22.9435C10.9004 23.2362 10.4255 23.2362 10.1327 22.9435L3.2196 16.0304L3.16785 15.9738C2.92763 15.6793 2.9452 15.2445 3.2196 14.9699L10.1327 8.05679C10.4256 7.76403 10.9004 7.76398 11.1932 8.05679C11.486 8.34966 11.486 8.82448 11.1932 9.11734L4.81042 15.5002L11.1932 21.883Z" fill="currentColor" /></svg>
+            </a>
+            <h1 id="verify-title">Verify your account</h1>
+          </header>
+          <div class="auth-main">
+            <p class="auth-otp-desc" id="verify-desc">
+              Enter the 6-digit code we sent to finish setting up your account.
+            </p>
+            <form class="auth-otp-section auth-form--validate" action="./auth-verify-success.html" method="get" novalidate>
+              <!-- Prototype: open verify with ?linked=1 to simulate an account already tied to a residence -->
+              <input type="hidden" name="linked" id="verify-linked-flag" value="" />
+              <div class="auth-otp-wrap">
+                <div class="auth-label-row">6-digit code</div>
+                <div class="auth-otp-row" data-otp-row>
+                  <input class="auth-otp-digit" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 1" autocomplete="one-time-code" />
+                  <input class="auth-otp-digit" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 2" />
+                  <input class="auth-otp-digit" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 3" />
+                  <input class="auth-otp-digit" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 4" />
+                  <input class="auth-otp-digit" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 5" />
+                  <input class="auth-otp-digit" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 6" />
+                </div>
+                <p class="auth-otp-error-msg" role="alert"></p>
+              </div>
+              <p class="auth-resend">
+                Didn’t get a code?
+                <button type="button">Resend</button>
+              </p>
+              <button class="btn-auth-primary" type="submit" style="margin-top: 28px">Verify</button>
+            </form>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var p = new URLSearchParams(location.search);
+        var ch = p.get("channel");
+        var title = document.getElementById("verify-title");
+        var desc = document.getElementById("verify-desc");
+        if (ch === "email") {
+          if (title) title.textContent = "Check your email";
+          if (desc) desc.textContent = "Enter the 6-digit code we sent to your email.";
+        } else if (ch === "sms") {
+          if (title) title.textContent = "Check your phone";
+          if (desc) desc.textContent = "Enter the 6-digit code we texted you.";
+        }
+        if (p.get("linked") === "1") {
+          var flag = document.getElementById("verify-linked-flag");
+          if (flag) flag.value = "1";
+        }
+      })();
+    </script>
+  </body>
+</html>

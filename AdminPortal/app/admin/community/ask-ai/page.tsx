@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Topbar } from "@/components/dashboard/Topbar";
 import { BonfireIcon } from "@/components/ui/BonfireIcon";
 import { BonfireToggle } from "@/components/ui/BonfireToggle";
-import { SearchAIOverlay } from "@/components/dashboard/SearchAIOverlay";
 import {
   Plus, X, Upload, Link2, FileText, File, Image as ImageIcon,
   Globe, CheckCircle2, AlertCircle, Clock, MoreHorizontal,
@@ -346,7 +346,6 @@ const INITIAL_AI_SETTINGS = [
 export default function AskAIPage() {
   const [sources, setSources] = useState<KnowledgeSource[]>(INITIAL_SOURCES);
   const [showAdd, setShowAdd] = useState(false);
-  const [showSearch, setShowSearch] = useState(false);
   const [filterTab, setFilterTab] = useState<"all" | "active" | "error">("all");
   const [aiSettings, setAiSettings] = useState(INITIAL_AI_SETTINGS);
 
@@ -464,13 +463,12 @@ export default function AskAIPage() {
               Every document, URL, and piece of text you add here becomes part of your community&apos;s AI knowledge base. When you or your residents search or ask questions via the Bonfire app, the AI uses this corpus to give accurate, community-specific answers.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setShowSearch(true)}
+          <Link
+            href="/admin/ask-ai"
             className="flex items-center gap-1.5 text-xs font-bold text-cypress hover:underline flex-shrink-0 mt-0.5"
           >
             Try AI Search <ExternalLink size={11} />
-          </button>
+          </Link>
         </div>
 
         {/* ── Knowledge Sources ── */}
@@ -490,7 +488,7 @@ export default function AskAIPage() {
           </div>
 
           {/* Filter tabs */}
-          <div className="flex items-center gap-1 border-b border-border-primary">
+          <div className="flex items-center gap-1 border-b border-border-primary w-fit">
             {(["all", "active", "error"] as const).map((t) => {
               const labels: Record<typeof t, string> = {
                 all:    `All (${sources.length})`,
@@ -573,9 +571,6 @@ export default function AskAIPage() {
 
       {/* Add source panel */}
       {showAdd && <AddSourcePanel onClose={() => setShowAdd(false)} onAdd={addSource} />}
-
-      {/* AI Search overlay (Try AI Search button) */}
-      {showSearch && <SearchAIOverlay onClose={() => setShowSearch(false)} />}
     </div>
   );
 }

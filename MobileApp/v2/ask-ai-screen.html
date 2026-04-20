@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bonfire" />
+    <meta name="theme-color" content="#d4cec7" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <script src="../bonfire-pwa-standalone.js"></script>
+    <script src="../bonfire-tabbar-scroll.js" defer></script>
+    <meta name="view-transition" content="same-origin" />
+    <link rel="stylesheet" href="../bonfire-view-transitions.css" />
+    <script src="../bonfire-view-transition-types.js"></script>
+    <title>Bonfire — Ask AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../ask-ai-screen.css" />
+    <script src="../ask-ai-screen.js" defer></script>
+    <link rel="stylesheet" href="../mobile-app-v2.css" />
+  </head>
+  <body>
+    <div class="device-preview">
+      <div class="device-frame">
+        <main class="screen screen--ask-ai">
+          <footer class="tabbar">
+            <nav class="tabbar-pill" aria-label="Main navigation">
+              <a href="newsfeed-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#icon-newsfeed"></use></svg>
+                </span>
+                <small>Newsfeed</small>
+              </a>
+              <a href="recos-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-recos"></use></svg></span>
+                <small>Recos</small>
+              </a>
+              <a href="community-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#icon-community"></use></svg>
+                </span>
+                <small>Community</small>
+              </a>
+              <a href="ask-ai-screen.html" class="tab active" aria-current="page">
+                <span class="tab-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-ask-ai"></use></svg></span>
+                <small>Ask AI</small>
+              </a>
+              <a href="profile-screen.html" class="tab">
+                <span class="tab-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-profile"></use></svg></span>
+                <small>Profile</small>
+              </a>
+            </nav>
+          </footer>
+          <div class="ai-layout">
+            <div class="ai-scroll">
+              <header class="ai-header">
+                <div class="ai-header-lead">
+                  <button
+                    type="button"
+                    class="ai-header-back bf-header-glyph bf-nav-back"
+                    id="ai-btn-back"
+                    aria-label="Back to home"
+                    hidden
+                  >
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path
+                        d="M17.9868 21.883C18.2795 22.1759 18.2796 22.6507 17.9868 22.9435C17.694 23.2362 17.2191 23.2362 16.9263 22.9435L10.0132 16.0304L9.96143 15.9738C9.72121 15.6793 9.73878 15.2445 10.0132 14.9699L16.9263 8.05679C17.2192 7.76403 17.694 7.76398 17.9868 8.05679C18.2795 8.34966 18.2796 8.82448 17.9868 9.11734L11.604 15.5002L17.9868 21.883Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <h1 class="ai-header-title">Ask AI</h1>
+                <div class="ai-header-actions">
+                  <button type="button" class="ai-icon-btn" id="ai-btn-search" aria-label="Search">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15zM21 21l-4.35-4.35"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                  <button type="button" class="ai-icon-btn" id="ai-btn-menu" aria-label="Prior conversations">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M4 7h16M4 12h16M4 17h10"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </header>
+
+              <div class="ai-view-stack">
+                <div class="ai-view ai-view--home" id="ai-view-home" aria-hidden="false">
+                <div class="ai-hero">
+                  <div class="ai-hero-icon" aria-hidden="true">
+                    <svg viewBox="0 0 70 66" fill="none" aria-hidden="true">
+                      <use href="#icon-ask-ai-brand" width="70" height="66" />
+                    </svg>
+                  </div>
+                  <h2 class="ai-hero-title">Ask AI about your community</h2>
+                  <p class="ai-hero-desc">
+                    Get answers about bylaws, finances, events, and documents sourced from your association’s official
+                    materials.
+                  </p>
+                </div>
+
+                <p class="ai-section-label">Commonly asked questions</p>
+                <button type="button" class="ai-suggestion" data-ai-suggest="What are the rules for putting up a fence?">
+                  <span>What are the rules for putting up a fence?</span>
+                  <span class="chev" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M9 18l6-6-6-6"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  class="ai-suggestion"
+                  data-ai-suggest="Are there restrictions on parking RVs or boats in my driveway?"
+                >
+                  <span>Are there restrictions on parking RVs or boats in my driveway?</span>
+                  <span class="chev" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M9 18l6-6-6-6"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
+                <button type="button" class="ai-suggestion" data-ai-suggest="What are the pool and clubhouse hours?">
+                  <span>What are the pool and clubhouse hours?</span>
+                  <span class="chev" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M9 18l6-6-6-6"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
+                </div>
+
+                <div class="ai-view ai-view--chat" id="ai-view-chat" aria-hidden="true">
+                <div class="ai-chat-block ai-chat-block--user">
+                  <div class="ai-bubble-user">
+                    <span id="ai-user-bubble-text"
+                      >I’m looking to understand the community rules around putting up fences in the neighborhood. Is
+                      there any height or material restrictions?</span
+                    >
+                  </div>
+                </div>
+                <div class="ai-chat-block">
+                  <div class="ai-bubble-ai">
+                    <p>
+                      Fences in Mills Farm are covered under the Architectural Guidelines. In general, rear and side
+                      yard fences may be up to <strong>6 feet</strong> tall; front yard fences are limited to
+                      <strong>4 feet</strong> for visibility and curb appeal.
+                    </p>
+                    <p>
+                      Approved materials include wood, vinyl, and wrought iron. <strong>Chain-link fencing is not
+                      permitted</strong> in visible areas from the street.
+                    </p>
+                    <p>
+                      Any new fence or material change requires approval before installation. You can start a request
+                      from <a href="approvals-screen.html">Approval Requests</a> in the app.
+                    </p>
+                    <button type="button" class="ai-source-btn" id="ai-btn-source">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d="M4 19.5A2.5 2.5 0 016.5 17H20"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      Source
+                    </button>
+                  </div>
+                </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="ai-composer" id="ai-composer-form" action="#" autocomplete="off">
+            <input
+              id="ai-composer-input"
+              type="text"
+              name="q"
+              placeholder="Ask Anything"
+              enterkeyhint="send"
+              aria-label="Ask Anything"
+            />
+            <button type="button" class="ai-composer-mic" aria-label="Voice input">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zM19 10v1a7 7 0 01-14 0v-1M12 18v3"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </form>
+
+          <div class="ai-sheet-layer" id="ai-sheet-layer" aria-hidden="true">
+            <div class="ai-sheet-backdrop" tabindex="-1" aria-hidden="true"></div>
+
+            <div class="ai-sheet" id="ai-sheet-history" role="dialog" aria-modal="true" aria-labelledby="ai-sheet-history-title">
+              <div class="ai-sheet-handle" aria-hidden="true"></div>
+              <div class="ai-sheet-head">
+                <span></span>
+                <h2 class="ai-sheet-title" id="ai-sheet-history-title">Prior Conversations</h2>
+                <button type="button" class="ai-sheet-close" data-ai-sheet-close aria-label="Close">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M18 6L6 18M6 6l12 12"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="ai-sheet-body">
+                <button type="button" class="ai-convo-item" data-ai-open-history data-ai-suggest="Trash pick up day">
+                  <span class="ai-convo-item-main">
+                    <span class="ai-convo-item-title">Trash pick up day</span>
+                    <span class="ai-convo-item-meta">Yesterday</span>
+                  </span>
+                  <span class="chev" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  class="ai-convo-item"
+                  data-ai-open-history
+                  data-ai-suggest="Fence restrictions in community"
+                >
+                  <span class="ai-convo-item-main">
+                    <span class="ai-convo-item-title">Fence restrictions in community</span>
+                    <span class="ai-convo-item-meta">Yesterday</span>
+                  </span>
+                  <span class="chev" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  class="ai-convo-item"
+                  data-ai-open-history
+                  data-ai-suggest="RV and Boat Restrictions in yard"
+                >
+                  <span class="ai-convo-item-main">
+                    <span class="ai-convo-item-title">RV and Boat Restrictions in yard</span>
+                    <span class="ai-convo-item-meta">May 2, 2025</span>
+                  </span>
+                  <span class="chev" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  class="ai-convo-item"
+                  data-ai-open-history
+                  data-ai-suggest="Pool and clubhouse hours"
+                >
+                  <span class="ai-convo-item-main">
+                    <span class="ai-convo-item-title">Pool and clubhouse hours</span>
+                    <span class="ai-convo-item-meta">May 2, 2025</span>
+                  </span>
+                  <span class="chev" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ai-sheet" id="ai-sheet-source" role="dialog" aria-modal="true" aria-labelledby="ai-sheet-source-title">
+              <div class="ai-sheet-handle" aria-hidden="true"></div>
+              <div class="ai-sheet-head">
+                <span></span>
+                <h2 class="ai-sheet-title" id="ai-sheet-source-title">Source</h2>
+                <button type="button" class="ai-sheet-close" data-ai-sheet-close aria-label="Close">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M18 6L6 18M6 6l12 12"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="ai-sheet-body ai-source-doc">
+                <p class="ai-source-doc-title">Source Document: Mills Farm Homeowners Association Bylaws</p>
+                <h3>Section 3: Architectural Guidelines</h3>
+                <h4>3.1 Fences and Barriers</h4>
+                <p>
+                  Rear and side yard fences shall not exceed six (6) feet in height as measured from finished grade.
+                  Front yard fences visible from the street shall not exceed four (4) feet in height unless otherwise
+                  approved by the Architectural Review Committee (ARC).
+                </p>
+                <h4>3.2 Approved Materials</h4>
+                <p>
+                  Wood, vinyl, and ornamental wrought iron are permitted. Chain-link, chicken wire, and similar
+                  industrial materials are prohibited in any location visible from a public right-of-way.
+                </p>
+                <h4>3.3 Approval Process</h4>
+                <p>
+                  Homeowners must submit an ARC application including a plot plan and elevation drawings at least
+                  fifteen (15) business days prior to installation. A non-refundable review fee of fifty dollars
+                  ($50) applies. Work may not begin until written approval is issued.
+                </p>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="icon-newsfeed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16.1356 19.8289L13.9353 20.4114C11.8986 20.9506 10.8803 21.2202 10.0825 20.7786C9.28458 20.3371 9.01874 19.3568 8.48706 17.3963L7.17121 12.5443C6.63953 10.5837 6.37369 9.60348 6.84122 8.82693C7.30875 8.05037 8.32706 7.78077 10.3637 7.24159L13.964 6.28844C16.0006 5.74925 17.0189 5.47966 17.8168 5.92121C18.6147 6.36277 18.8805 7.34302 19.4122 9.30354L20.7333 14.1749C20.9594 15.0086 21.0724 15.4255 20.9482 15.8174M16.1356 19.8289C16.8124 19.6497 16.8179 19.6468 17.3443 19.1952L19.8137 17.0763C20.4872 16.4983 20.824 16.2094 20.9482 15.8174M16.1356 19.8289C16.1356 19.8289 16.6649 15.6951 17.8495 15.1499C19.1934 14.5314 20.9482 15.8174 20.9482 15.8174" />
+        <path d="M16.4998 5.70106C16.4418 4.73501 16.2814 4.12689 15.8233 3.69086C15.1218 3.023 13.9959 3.01967 11.7442 3.01302L7.76373 3.00125C5.51202 2.9946 4.38616 2.99127 3.68869 3.655C2.99121 4.31874 2.9945 5.39032 3.00106 7.5335L3.01732 12.8376C3.02389 14.9808 3.02717 16.0524 3.72873 16.7202C4.43028 17.3881 5.55614 17.3914 7.80785 17.3981L8.42058 17.3999" />
+      </symbol>
+      <symbol id="icon-recos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.7949 16.9595L12.8605 19.0251C13.0639 19.2285 13.3054 19.3899 13.5712 19.5C13.837 19.6101 14.1219 19.6668 14.4096 19.6668C14.6973 19.6668 14.9822 19.6101 15.248 19.5C15.5138 19.3899 15.7553 19.2285 15.9588 19.0251C16.1622 18.8216 16.3236 18.5801 16.4337 18.3143C16.5438 18.0485 16.6005 17.7636 16.6005 17.4759C16.6005 17.1882 16.5438 16.9033 16.4337 16.6375C16.3236 16.3717 16.1622 16.1302 15.9588 15.9268" />
+        <path d="M13.8933 13.861L16.4752 16.4429C16.8861 16.8538 17.4433 17.0846 18.0243 17.0846C18.6054 17.0846 19.1626 16.8538 19.5735 16.4429C19.9844 16.0321 20.2152 15.4748 20.2152 14.8938C20.2152 14.3127 19.9844 13.7555 19.5735 13.3446L15.5664 9.33746C14.9854 8.75725 14.1979 8.43135 13.3769 8.43135C12.5558 8.43135 11.7683 8.75725 11.1874 9.33746L10.2786 10.2463C9.86771 10.6572 9.31046 10.888 8.72941 10.888C8.14837 10.888 7.59112 10.6572 7.18026 10.2463C6.76939 9.83544 6.53857 9.27819 6.53857 8.69715C6.53857 8.1161 6.76939 7.55885 7.18026 7.14799L10.0823 4.2459C11.0245 3.30623 12.2531 2.70764 13.5738 2.5449C14.8944 2.38216 16.2316 2.66456 17.3737 3.34739L17.8591 3.63657C18.2988 3.90198 18.8217 3.99403 19.3256 3.89476L21.1227 3.53329" />
+        <path d="M21.1226 2.50103L22.1554 13.8615H20.0899M2.53277 2.50103L1.5 13.8615L8.21301 20.5745C8.62387 20.9854 9.18112 21.2162 9.76217 21.2162C10.3432 21.2162 10.9005 20.9854 11.3113 20.5745C11.7222 20.1637 11.953 19.6064 11.953 19.0254C11.953 18.4443 11.7222 17.8871 11.3113 17.4762M2.53277 3.5338H10.7949" />
+      </symbol>
+      <symbol id="icon-community" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15.5472 4.98329C17.3665 5.79626 18.8517 7.20887 19.7548 8.98515C20.6579 10.7614 20.9241 12.7938 20.5091 14.7428C20.094 16.6917 19.0227 18.4393 17.4742 19.6934C15.9257 20.9476 13.9938 21.6324 12.0011 21.6335C10.2966 21.6335 8.62974 21.1328 7.2073 20.1938C5.78486 19.2547 4.66953 17.9185 3.99977 16.3512C3.33 14.7838 3.13529 13.0543 3.43981 11.3772C3.74432 9.70021 4.53466 8.14952 5.7127 6.91769C6.5245 8.05127 7.59569 8.97419 8.83686 9.60941C8.8586 8.2157 9.18759 6.84394 9.80036 5.59197C10.4131 4.34 11.2946 3.23865 12.3819 2.36646C13.2117 3.47942 14.2969 4.37655 15.5461 4.98223L15.5472 4.98329Z" />
+        <path d="M12.001 18.4694C13.0045 18.469 13.9703 18.0872 14.7028 17.4014C15.4354 16.7156 15.8798 15.7769 15.9462 14.7757C16.0126 13.7744 15.6959 12.7853 15.0603 12.0088C14.4247 11.2323 13.5178 10.7264 12.5231 10.5935C11.4342 11.5679 10.7166 12.8897 10.4927 14.3337C9.68023 14.1349 8.91544 13.7764 8.24295 13.2789C8.04767 13.873 7.99604 14.505 8.09231 15.1229C8.18858 15.7408 8.43 16.3271 8.79675 16.8337C9.16351 17.3402 9.64515 17.7526 10.2022 18.0369C10.7592 18.3212 11.3756 18.4694 12.001 18.4694Z" />
+      </symbol>
+      <symbol id="icon-ask-ai" viewBox="0 0 24 24" fill="none">
+        <path d="M11.9425 2.59998C13.0663 2.59998 14.1791 2.81983 15.2174 3.247C16.2557 3.67416 17.1991 4.30027 17.9938 5.08957C18.7884 5.87887 19.4188 6.8159 19.8489 7.84717C20.2789 8.87843 20.5003 9.98374 20.5003 11.1C20.5003 12.2162 20.2789 13.3215 19.8489 14.3528C19.4188 15.3841 18.7884 16.3211 17.9938 17.1104C17.1991 17.8997 16.2557 18.5258 15.2174 18.953C14.1791 19.3801 13.0663 19.6 11.9425 19.6C10.8187 19.6 9.70586 19.3801 8.66759 18.953C7.62931 18.5258 6.68591 17.8997 5.89125 17.1104C5.09658 16.3211 4.46622 15.3841 4.03616 14.3528C3.86628 13.9454 3.72897 13.5265 3.625 13.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22.5 21L18.5 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8.37246 3.70488L7.60208 1.7021C7.59052 1.67204 7.57012 1.64619 7.54358 1.62796C7.51703 1.60973 7.48559 1.59998 7.45339 1.59998C7.42118 1.59998 7.38974 1.60973 7.36319 1.62796C7.33665 1.64619 7.31625 1.67204 7.30469 1.7021L6.53431 3.70488C6.52631 3.72568 6.51403 3.74458 6.49826 3.76035C6.4825 3.77611 6.4636 3.78839 6.44279 3.79639L4.44001 4.56678C4.40996 4.57834 4.38411 4.59873 4.36588 4.62528C4.34765 4.65182 4.33789 4.68327 4.33789 4.71547C4.33789 4.74767 4.34765 4.77912 4.36588 4.80566C4.38411 4.83221 4.40996 4.8526 4.44001 4.86417L6.44279 5.63455C6.4636 5.64255 6.4825 5.65483 6.49826 5.67059C6.51403 5.68636 6.52631 5.70526 6.53431 5.72607L7.30469 7.72885C7.31625 7.7589 7.33665 7.78475 7.36319 7.80298C7.38974 7.82121 7.42118 7.83097 7.45339 7.83097C7.48559 7.83097 7.51703 7.82121 7.54358 7.80298C7.57012 7.78475 7.59052 7.7589 7.60208 7.72885L8.37246 5.72607C8.38046 5.70526 8.39274 5.68636 8.40851 5.67059C8.42427 5.65483 8.44317 5.64255 8.46398 5.63455L10.4668 4.86417C10.4968 4.8526 10.5227 4.83221 10.5409 4.80566C10.5591 4.77912 10.5689 4.74767 10.5689 4.71547C10.5689 4.68327 10.5591 4.65182 10.5409 4.62528C10.5227 4.59873 10.4968 4.57834 10.4668 4.56678L8.46398 3.79639C8.44317 3.78839 8.42427 3.77611 8.40851 3.76035C8.39274 3.74458 8.38046 3.72568 8.37246 3.70488Z" style="fill: currentColor; stroke: none"/>
+        <path d="M4.68971 8.00324L4.17613 6.66806C4.16842 6.64802 4.15482 6.63079 4.13713 6.61863C4.11943 6.60648 4.09846 6.59998 4.077 6.59998C4.05553 6.59998 4.03456 6.60648 4.01687 6.61863C3.99917 6.63079 3.98557 6.64802 3.97787 6.66806L3.46428 8.00324C3.45894 8.01711 3.45076 8.02971 3.44025 8.04022C3.42974 8.05073 3.41714 8.05892 3.40327 8.06425L2.06808 8.57784C2.04804 8.58555 2.03081 8.59915 2.01866 8.61684C2.00651 8.63454 2 8.6555 2 8.67697C2 8.69844 2.00651 8.7194 2.01866 8.7371C2.03081 8.7548 2.04804 8.76839 2.06808 8.7761L3.40327 9.28969C3.41714 9.29502 3.42974 9.30321 3.44025 9.31372C3.45076 9.32423 3.45894 9.33683 3.46428 9.3507L3.97787 10.6859C3.98557 10.7059 3.99917 10.7232 4.01687 10.7353C4.03456 10.7475 4.05553 10.754 4.077 10.754C4.09846 10.754 4.11943 10.7475 4.13713 10.7353C4.15482 10.7232 4.16842 10.7059 4.17613 10.6859L4.68971 9.3507C4.69505 9.33683 4.70324 9.32423 4.71375 9.31372C4.72426 9.30321 4.73685 9.29502 4.75073 9.28969L6.08591 8.7761C6.10595 8.76839 6.12318 8.7548 6.13533 8.7371C6.14749 8.7194 6.15399 8.69844 6.15399 8.67697C6.15399 8.6555 6.14749 8.63454 6.13533 8.61684C6.12318 8.59915 6.10595 8.58555 6.08591 8.57784L4.75073 8.06425C4.73685 8.05892 4.72426 8.05073 4.71375 8.04022C4.70324 8.02971 4.69505 8.01711 4.68971 8.00324Z" style="fill: currentColor; stroke: none"/>
+        <path d="M13.4953 9.88475L12.2931 6.75934C12.2751 6.71244 12.2432 6.6721 12.2018 6.64365C12.1604 6.6152 12.1113 6.59998 12.0611 6.59998C12.0108 6.59998 11.9617 6.6152 11.9203 6.64365C11.8789 6.6721 11.8471 6.71244 11.829 6.75934L10.6268 9.88475C10.6143 9.91722 10.5952 9.94671 10.5706 9.97131C10.546 9.99591 10.5165 10.0151 10.484 10.0276L7.35858 11.2298C7.31168 11.2478 7.27134 11.2796 7.2429 11.3211C7.21445 11.3625 7.19922 11.4116 7.19922 11.4618C7.19922 11.5121 7.21445 11.5611 7.2429 11.6026C7.27134 11.644 7.31168 11.6758 7.35858 11.6939L10.484 12.8961C10.5165 12.9086 10.546 12.9277 10.5706 12.9523C10.5952 12.9769 10.6143 13.0064 10.6268 13.0389L11.829 16.1643C11.8471 16.2112 11.8789 16.2515 11.9203 16.28C11.9617 16.3084 12.0108 16.3237 12.0611 16.3237C12.1113 16.3237 12.1604 16.3084 12.2018 16.28C12.2432 16.2515 12.2751 16.2112 12.2931 16.1643L13.4953 13.0389C13.5078 13.0064 13.527 12.9769 13.5516 12.9523C13.5762 12.9277 13.6057 12.9086 13.6381 12.8961L16.7635 11.6939C16.8104 11.6758 16.8508 11.644 16.8792 11.6026C16.9077 11.5611 16.9229 11.5121 16.9229 11.4618C16.9229 11.4116 16.9077 11.3625 16.8792 11.3211C16.8508 11.2796 16.8104 11.2478 16.7635 11.2298L13.6381 10.0276C13.6057 10.0151 13.5762 9.99591 13.5516 9.97131C13.527 9.94671 13.5078 9.91722 13.4953 9.88475Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-ask-ai-brand" viewBox="0 0 70 66" fill="none">
+              <circle cx="43" cy="39" r="21" fill="#6154F2" />
+              <path
+                d="M67 63L57 53"
+                stroke="url(#paint0_linear_895_23573)"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M46.54 34.7697L43.5727 27.3769C43.5282 27.266 43.4496 27.1706 43.3474 27.1033C43.2452 27.036 43.124 27 43 27C42.876 27 42.7548 27.036 42.6526 27.1033C42.5504 27.1706 42.4718 27.266 42.4273 27.3769L39.46 34.7697C39.4292 34.8465 39.3819 34.9162 39.3211 34.9744C39.2604 35.0326 39.1876 35.0779 39.1075 35.1075L31.3933 37.9511C31.2776 37.9938 31.178 38.0691 31.1078 38.1671C31.0376 38.2651 31 38.3811 31 38.5C31 38.6189 31.0376 38.7349 31.1078 38.8329C31.178 38.9309 31.2776 39.0062 31.3933 39.0489L39.1075 41.8925C39.1876 41.9221 39.2604 41.9674 39.3211 42.0256C39.3819 42.0838 39.4292 42.1535 39.46 42.2303L42.4273 49.6231C42.4718 49.734 42.5504 49.8294 42.6526 49.8967C42.7548 49.964 42.876 50 43 50C43.124 50 43.2452 49.964 43.3474 49.8967C43.4496 49.8294 43.5282 49.734 43.5727 49.6231L46.54 42.2303C46.5708 42.1535 46.6181 42.0838 46.6789 42.0256C46.7396 41.9674 46.8124 41.9221 46.8925 41.8925L54.6067 39.0489C54.7224 39.0062 54.822 38.9309 54.8922 38.8329C54.9624 38.7349 55 38.6189 55 38.5C55 38.3811 54.9624 38.2651 54.8922 38.1671C54.822 38.0691 54.7224 37.9938 54.6067 37.9511L46.8925 35.1075C46.8124 35.0779 46.7396 35.0326 46.6789 34.9744C46.6181 34.9162 46.5708 34.8465 46.54 34.7697Z"
+                fill="#F8F7F6"
+              />
+              <path
+                d="M25.7125 13.0672L23.858 8.24584C23.8301 8.17348 23.781 8.11126 23.7171 8.06738C23.6532 8.02349 23.5775 8 23.5 8C23.4225 8 23.3468 8.02349 23.2829 8.06738C23.219 8.11126 23.1699 8.17348 23.142 8.24584L21.2875 13.0672C21.2682 13.1173 21.2387 13.1628 21.2007 13.2007C21.1628 13.2387 21.1173 13.2682 21.0672 13.2875L16.2458 15.142C16.1735 15.1699 16.1113 15.219 16.0674 15.2829C16.0235 15.3468 16 15.4225 16 15.5C16 15.5775 16.0235 15.6532 16.0674 15.7171C16.1113 15.781 16.1735 15.8301 16.2458 15.858L21.0672 17.7125C21.1173 17.7318 21.1628 17.7613 21.2007 17.7993C21.2387 17.8372 21.2682 17.8827 21.2875 17.9328L23.142 22.7542C23.1699 22.8265 23.219 22.8887 23.2829 22.9326C23.3468 22.9765 23.4225 23 23.5 23C23.5775 23 23.6532 22.9765 23.7171 22.9326C23.781 22.8887 23.8301 22.8265 23.858 22.7542L25.7125 17.9328C25.7318 17.8827 25.7613 17.8372 25.7993 17.7993C25.8372 17.7613 25.8827 17.7318 25.9328 17.7125L30.7542 15.858C30.8265 15.8301 30.8887 15.781 30.9326 15.7171C30.9765 15.6532 31 15.5775 31 15.5C31 15.4225 30.9765 15.3468 30.9326 15.2829C30.8887 15.219 30.8265 15.1699 30.7542 15.142L25.9328 13.2875C25.8827 13.2682 25.8372 13.2387 25.7993 13.2007C25.7613 13.1628 25.7318 13.1173 25.7125 13.0672Z"
+                fill="url(#paint1_linear_895_23573)"
+              />
+              <path
+                d="M9.71251 17.0672L7.85796 12.2458C7.83013 12.1735 7.78102 12.1113 7.71712 12.0674C7.65322 12.0235 7.57752 12 7.5 12C7.42248 12 7.34678 12.0235 7.28288 12.0674C7.21898 12.1113 7.16987 12.1735 7.14204 12.2458L5.28749 17.0672C5.26822 17.1173 5.23866 17.1628 5.20071 17.2007C5.16276 17.2387 5.11727 17.2682 5.06717 17.2875L0.245835 19.142C0.173483 19.1699 0.111263 19.219 0.0673772 19.2829C0.0234913 19.3468 0 19.4225 0 19.5C0 19.5775 0.0234913 19.6532 0.0673772 19.7171C0.111263 19.781 0.173483 19.8301 0.245835 19.858L5.06717 21.7125C5.11727 21.7318 5.16276 21.7613 5.20071 21.7993C5.23866 21.8372 5.26822 21.8827 5.28749 21.9328L7.14204 26.7542C7.16987 26.8265 7.21898 26.8887 7.28288 26.9326C7.34678 26.9765 7.42248 27 7.5 27C7.57752 27 7.65322 26.9765 7.71712 26.9326C7.78102 26.8887 7.83013 26.8265 7.85796 26.7542L9.71251 21.9328C9.73178 21.8827 9.76134 21.8372 9.79929 21.7993C9.83724 21.7613 9.88273 21.7318 9.93283 21.7125L14.7542 19.858C14.8265 19.8301 14.8887 19.781 14.9326 19.7171C14.9765 19.6532 15 19.5775 15 19.5C15 19.4225 14.9765 19.3468 14.9326 19.2829C14.8887 19.219 14.8265 19.1699 14.7542 19.142L9.93283 17.2875C9.88273 17.2682 9.83724 17.2387 9.79929 17.2007C9.76134 17.1628 9.73178 17.1173 9.71251 17.0672Z"
+                fill="url(#paint2_linear_895_23573)"
+              />
+              <path
+                d="M16.475 29.3781L15.2386 26.1639C15.2201 26.1157 15.1873 26.0742 15.1447 26.0449C15.1021 26.0157 15.0517 26 15 26C14.9483 26 14.8979 26.0157 14.8553 26.0449C14.8127 26.0742 14.7799 26.1157 14.7614 26.1639L13.525 29.3781C13.5121 29.4115 13.4924 29.4418 13.4671 29.4671C13.4418 29.4924 13.4115 29.5121 13.3781 29.525L10.1639 30.7614C10.1157 30.7799 10.0742 30.8127 10.0449 30.8553C10.0157 30.8979 10 30.9483 10 31C10 31.0517 10.0157 31.1021 10.0449 31.1447C10.0742 31.1873 10.1157 31.2201 10.1639 31.2386L13.3781 32.475C13.4115 32.4879 13.4418 32.5076 13.4671 32.5329C13.4924 32.5582 13.5121 32.5885 13.525 32.6219L14.7614 35.8361C14.7799 35.8843 14.8127 35.9258 14.8553 35.9551C14.8979 35.9843 14.9483 36 15 36C15.0517 36 15.1021 35.9843 15.1447 35.9551C15.1873 35.9258 15.2201 35.8843 15.2386 35.8361L16.475 32.6219C16.4879 32.5885 16.5076 32.5582 16.5329 32.5329C16.5582 32.5076 16.5885 32.4879 16.6219 32.475L19.8361 31.2386C19.8843 31.2201 19.9258 31.1873 19.9551 31.1447C19.9843 31.1021 20 31.0517 20 31C20 30.9483 19.9843 30.8979 19.9551 30.8553C19.9258 30.8127 19.8843 30.7799 19.8361 30.7614L16.6219 29.525C16.5885 29.5121 16.5582 29.4924 16.5329 29.4671C16.5076 29.4418 16.4879 29.4115 16.475 29.3781Z"
+                fill="url(#paint3_linear_895_23573)"
+              />
+              <path
+                d="M15.475 3.37811L14.2386 0.16389C14.2201 0.115656 14.1873 0.0741758 14.1447 0.0449185C14.1021 0.0156613 14.0517 0 14 0C13.9483 0 13.8979 0.0156613 13.8553 0.0449185C13.8127 0.0741758 13.7799 0.115656 13.7614 0.16389L12.525 3.37811C12.5121 3.41151 12.4924 3.44184 12.4671 3.46714C12.4418 3.49244 12.4115 3.51215 12.3781 3.52499L9.16389 4.76136C9.11566 4.77992 9.07418 4.81265 9.04492 4.85525C9.01566 4.89785 9 4.94832 9 5C9 5.05168 9.01566 5.10215 9.04492 5.14475C9.07418 5.18735 9.11566 5.22008 9.16389 5.23864L12.3781 6.47501C12.4115 6.48785 12.4418 6.50756 12.4671 6.53286C12.4924 6.55816 12.5121 6.58849 12.525 6.62189L13.7614 9.83611C13.7799 9.88434 13.8127 9.92582 13.8553 9.95508C13.8979 9.98434 13.9483 10 14 10C14.0517 10 14.1021 9.98434 14.1447 9.95508C14.1873 9.92582 14.2201 9.88434 14.2386 9.83611L15.475 6.62189C15.4879 6.58849 15.5076 6.55816 15.5329 6.53286C15.5582 6.50756 15.5885 6.48785 15.6219 6.47501L18.8361 5.23864C18.8843 5.22008 18.9258 5.18735 18.9551 5.14475C18.9843 5.10215 19 5.05168 19 5C19 4.94832 18.9843 4.89785 18.9551 4.85525C18.9258 4.81265 18.8843 4.77992 18.8361 4.76136L15.6219 3.52499C15.5885 3.51215 15.5582 3.49244 15.5329 3.46714C15.5076 3.44184 15.4879 3.41151 15.475 3.37811Z"
+                fill="url(#paint4_linear_895_23573)"
+              />
+              <defs>
+                <linearGradient id="paint0_linear_895_23573" x1="62" y1="53" x2="62" y2="63" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6154F2" />
+                  <stop offset="1" stop-color="#5E4FFF" />
+                </linearGradient>
+                <linearGradient id="paint1_linear_895_23573" x1="23.5" y1="8" x2="23.5" y2="23" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6154F2" />
+                  <stop offset="1" stop-color="#5E4FFF" />
+                </linearGradient>
+                <linearGradient id="paint2_linear_895_23573" x1="7.5" y1="12" x2="7.5" y2="27" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6154F2" />
+                  <stop offset="1" stop-color="#5E4FFF" />
+                </linearGradient>
+                <linearGradient id="paint3_linear_895_23573" x1="15" y1="26" x2="15" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6154F2" />
+                  <stop offset="1" stop-color="#5E4FFF" />
+                </linearGradient>
+                <linearGradient id="paint4_linear_895_23573" x1="14" y1="0" x2="14" y2="10" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6154F2" />
+                  <stop offset="1" stop-color="#5E4FFF" />
+                </linearGradient>
+              </defs>
+            </symbol>
+      <symbol id="icon-profile" viewBox="0 0 24 24">
+        <path
+          d="M12.2618 2.26074C12.4165 2.26698 12.6968 2.27622 13.2267 2.28906C14.9328 2.33042 16.292 2.36181 17.3761 2.54395C18.4912 2.73135 19.3923 3.08912 20.1554 3.82812C20.9179 4.56659 21.2927 5.43182 21.4855 6.50293C21.6714 7.53576 21.6972 8.82165 21.7325 10.4209C21.7559 11.4756 21.7559 12.5244 21.7325 13.5791C21.6972 15.1783 21.6714 16.4642 21.4855 17.4971C21.2927 18.5682 20.9179 19.4334 20.1554 20.1719C19.3923 20.9109 18.4912 21.2686 17.3761 21.4561C16.292 21.6382 14.9328 21.6696 13.2267 21.7109C12.6968 21.7238 12.4165 21.733 12.2618 21.7393C12.1394 21.7442 12.0546 21.75 12.0001 21.75C11.9457 21.75 11.8608 21.7442 11.7384 21.7393C11.5838 21.733 11.3035 21.7238 10.7736 21.7109C9.06746 21.6696 7.70825 21.6382 6.62415 21.4561C5.50901 21.2687 4.608 20.9109 3.84485 20.1719C3.08232 19.4334 2.70759 18.5682 2.51477 17.4971C2.32887 16.4642 2.30305 15.1784 2.2677 13.5791C2.24438 12.5244 2.24439 11.4756 2.2677 10.4209C2.30305 8.82164 2.32887 7.53576 2.51477 6.50293C2.70759 5.4318 3.08232 4.5666 3.84485 3.82812C4.608 3.08914 5.50901 2.73134 6.62415 2.54395C7.70825 2.36182 9.06746 2.33041 10.7736 2.28906C11.3035 2.27622 11.5838 2.26697 11.7384 2.26074C11.8608 2.2558 11.9456 2.25 12.0001 2.25C12.0546 2.25001 12.1394 2.2558 12.2618 2.26074ZM9.29993 17.25C8.09374 17.25 7.3385 17.6515 6.81848 18.1533C6.35923 18.5966 6.05422 19.1494 5.80872 19.6895C6.10897 19.8125 6.45603 19.9075 6.87317 19.9775C7.8272 20.1378 9.06042 20.1695 10.8097 20.2119C11.3439 20.2249 11.6324 20.2345 11.798 20.2412C11.8811 20.2446 11.9333 20.2464 11.9669 20.248C12.004 20.2498 12.0035 20.25 12.0001 20.25C11.9966 20.25 11.9957 20.2499 12.0333 20.248C12.067 20.2464 12.1192 20.2446 12.2023 20.2412C12.3678 20.2345 12.6564 20.2249 13.1906 20.2119C14.9398 20.1695 16.1731 20.1378 17.1271 19.9775C17.5435 19.9076 17.8897 19.8122 18.1896 19.6895C17.9443 19.1496 17.6409 18.5965 17.1818 18.1533C16.6618 17.6515 15.9065 17.2501 14.7003 17.25H9.29993ZM11.9669 3.75195C11.9333 3.75357 11.8811 3.75544 11.798 3.75879C11.6324 3.76546 11.3439 3.77514 10.8097 3.78809C9.06042 3.83048 7.8272 3.86222 6.87317 4.02246C5.95033 4.1775 5.36605 4.4422 4.88782 4.90527C4.40909 5.36894 4.14473 5.9164 3.99133 6.76855C3.83102 7.65915 3.80409 8.80767 3.7677 10.4541C3.74487 11.4867 3.74487 12.5133 3.7677 13.5459C3.8041 15.1923 3.83102 16.3409 3.99133 17.2314C4.10915 17.8859 4.29344 18.3598 4.58899 18.7549C4.85947 18.21 5.23185 17.5999 5.77649 17.0742C6.57723 16.3014 7.70647 15.75 9.29993 15.75H14.7003C16.2935 15.7501 17.4221 16.3015 18.2228 17.0742C18.7676 17.6 19.1388 18.2108 19.4093 18.7559C19.7055 18.3605 19.891 17.8867 20.0089 17.2314C20.1692 16.3409 20.1961 15.1923 20.2325 13.5459C20.2554 12.5133 20.2554 11.4867 20.2325 10.4541C20.1961 8.80769 20.1692 7.65914 20.0089 6.76855C19.8555 5.91643 19.5911 5.36893 19.1124 4.90527C18.6342 4.44218 18.0499 4.17752 17.1271 4.02246C16.1731 3.86221 14.9398 3.83049 13.1906 3.78809C12.6564 3.77514 12.3678 3.76546 12.2023 3.75879C12.1192 3.75544 12.067 3.75357 12.0333 3.75195C11.9957 3.75014 11.9966 3.75 12.0001 3.75C12.0035 3.75 12.0039 3.75017 11.9669 3.75195ZM12.0001 5.40039C14.4023 5.40055 16.3495 7.34784 16.3497 9.75C16.3497 12.1523 14.4024 14.1004 12.0001 14.1006C9.59774 14.1005 7.64954 12.1524 7.64954 9.75C7.64975 7.34778 9.59787 5.40046 12.0001 5.40039ZM12.0001 6.90039C10.4263 6.90046 9.14975 8.17621 9.14954 9.75C9.14954 11.324 10.4262 12.6005 12.0001 12.6006C13.574 12.6004 14.8497 11.3239 14.8497 9.75C14.8495 8.17626 13.5739 6.90055 12.0001 6.90039Z"
+          style="fill: currentColor; stroke: none"
+        />
+      </symbol>
+    </svg>
+  </body>
+</html>

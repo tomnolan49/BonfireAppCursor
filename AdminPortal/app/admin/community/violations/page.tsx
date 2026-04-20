@@ -8,9 +8,9 @@ import { BonfireToggle } from "@/components/ui/BonfireToggle";
 import {
   Plus, X, Search, MoreHorizontal, Pencil, Trash2,
   AlertTriangle, CheckCircle2, DollarSign, Clock,
-  ShieldAlert, EyeOff, MessageSquare, ArrowRight,
+  ShieldAlert, EyeOff, MessageSquare,
   ChevronRight, CreditCard, StickyNote, CalendarClock,
-  Send,
+  Send, Camera, ChevronLeft,
 } from "lucide-react";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -45,6 +45,8 @@ interface ViolationRecord {
   linkedContactName?: string;
   description: string;
   adminDetails?: string;      // optional admin-entered context
+  /** Photos submitted with the report to confirm the violation. */
+  photos?: string[];
   submittedDate: string;
   anonymous: boolean;
   status: ViolationStatus;
@@ -72,12 +74,19 @@ const INITIAL_TYPES: ViolationType[] = [
   { id: "vt8", name: "Holiday Decorations",    description: "Seasonal decorations must be removed within 30 days after the holiday.",             warningCount: 2, feeAmount: 25,  active: false, autoEscalateDays: 30 },
 ];
 
+// Photo URL helper — uses deterministic seeded placeholder photos so mock
+// violation reports always render with representative "submitted evidence".
+// Real reports will store the household-uploaded photo URLs here.
+const photo = (seed: string) =>
+  `https://picsum.photos/seed/bf-violation-${seed}/800/600`;
+
 const INITIAL_RECORDS: ViolationRecord[] = [
   {
     id: "r1", typeId: "vt1", typeName: "Lawn & Landscaping",
     address: "1622 Millbrook Way", anonymous: true,
     description: "Grass significantly exceeding the 6-inch limit. Third report for this property.",
     adminDetails: "Measured approx. 10–12 inches on the front lawn. Photos on file.",
+    photos: [photo("r1-a"), photo("r1-b"), photo("r1-c")],
     submittedDate: "Apr 12, 2026", status: "fined",
     warningsIssued: 2, warningsAllowed: 2, fineAmount: 50, finePaid: false,
     lastActionBy: "Sarah M.", lastActionAt: "Apr 12, 2026",
@@ -91,6 +100,7 @@ const INITIAL_RECORDS: ViolationRecord[] = [
     id: "r2", typeId: "vt2", typeName: "Trash & Recycling",
     address: "1205 Bonfire Trail", anonymous: true,
     description: "Recycling and trash bins left at curb two days after collection.",
+    photos: [photo("r2-a"), photo("r2-b")],
     submittedDate: "Apr 11, 2026", status: "open",
     warningsIssued: 0, warningsAllowed: 1,
     notes: [],
@@ -99,6 +109,7 @@ const INITIAL_RECORDS: ViolationRecord[] = [
     id: "r3", typeId: "vt3", typeName: "Parking",
     address: "2321 Cotswold Valley Rd", anonymous: false, linkedContactName: "Thomas Garcia",
     description: "Vehicle consistently parked partially on front lawn, visible from street.",
+    photos: [photo("r3-a"), photo("r3-b")],
     submittedDate: "Apr 10, 2026", status: "warned",
     warningsIssued: 1, warningsAllowed: 1,
     autoEscalateAt: "Apr 17, 2026",
@@ -111,6 +122,7 @@ const INITIAL_RECORDS: ViolationRecord[] = [
     id: "r4", typeId: "vt5", typeName: "Noise",
     address: "1933 Millstream Ct", anonymous: true,
     description: "Loud music and gatherings reported after midnight on weeknights, multiple complaints received.",
+    photos: [photo("r4-a")],
     submittedDate: "Apr 9, 2026", status: "open",
     warningsIssued: 0, warningsAllowed: 2,
     notes: [],
@@ -120,6 +132,7 @@ const INITIAL_RECORDS: ViolationRecord[] = [
     address: "1724 Ashford Glen Dr", anonymous: false, linkedContactName: "Carlos Rivera",
     description: "Fence extended approximately 8 feet without ARC approval. Installation already completed.",
     adminDetails: "Fence extension visible from street. No ARC application on record. Retroactive submission required.",
+    photos: [photo("r5-a"), photo("r5-b"), photo("r5-c"), photo("r5-d")],
     submittedDate: "Apr 5, 2026", status: "fined",
     warningsIssued: 0, warningsAllowed: 0, fineAmount: 150, finePaid: false,
     lastActionBy: "Sarah M.", lastActionAt: "Apr 5, 2026",
@@ -131,6 +144,7 @@ const INITIAL_RECORDS: ViolationRecord[] = [
     id: "r6", typeId: "vt6", typeName: "Pets",
     address: "2115 Briar Ridge Ln", anonymous: true,
     description: "Dog repeatedly off-leash in the pool common area.",
+    photos: [photo("r6-a"), photo("r6-b")],
     submittedDate: "Apr 7, 2026", status: "resolved", resolvedDate: "Apr 9, 2026",
     warningsIssued: 1, warningsAllowed: 1,
     lastActionBy: "Sarah M.", lastActionAt: "Apr 9, 2026",
@@ -143,6 +157,7 @@ const INITIAL_RECORDS: ViolationRecord[] = [
     id: "r7", typeId: "vt1", typeName: "Lawn & Landscaping",
     address: "892 Ashford Glen Dr", anonymous: true,
     description: "Large overgrown shrubs blocking sidewalk visibility near front entry.",
+    photos: [photo("r7-a"), photo("r7-b")],
     submittedDate: "Apr 8, 2026", status: "warned",
     warningsIssued: 1, warningsAllowed: 2,
     autoEscalateAt: "Apr 22, 2026",
@@ -155,6 +170,7 @@ const INITIAL_RECORDS: ViolationRecord[] = [
     id: "r8", typeId: "vt2", typeName: "Trash & Recycling",
     address: "3341 Cotswold Valley Rd", anonymous: true,
     description: "Trash bins stored in driveway full-time, not brought in after collection.",
+    photos: [photo("r8-a")],
     submittedDate: "Apr 3, 2026", status: "resolved", resolvedDate: "Apr 6, 2026",
     warningsIssued: 1, warningsAllowed: 1,
     lastActionBy: "Sarah M.", lastActionAt: "Apr 6, 2026",
@@ -165,14 +181,6 @@ const INITIAL_RECORDS: ViolationRecord[] = [
   },
 ];
 
-const AVATAR_COLORS = [
-  "bg-bonfire/10 text-bonfire",
-  "bg-amber-100 text-amber-700",
-  "bg-indigo-stroke/15 text-indigo-stroke",
-  "bg-ocean/15 text-ocean",
-  "bg-cypress/15 text-cypress",
-];
-
 const AUTO_ESCALATE_OPTIONS = [
   { value: 0,  label: "Off — manual only"   },
   { value: 7,  label: "7 days"              },
@@ -181,13 +189,26 @@ const AUTO_ESCALATE_OPTIONS = [
 ];
 
 // ─── Status config ─────────────────────────────────────────────────────────────
+// Single, consistent status chip across the table + detail panel.
+// A small colored dot + label communicates state without competing with the
+// other colored elements on the page.
 
-const STATUS_CONFIG: Record<ViolationStatus, { label: string; icon: React.ReactNode; bg: string; text: string; border: string }> = {
-  open:     { label: "Open",     icon: <Clock         size={10} />, bg: "bg-amber-50",   text: "text-amber-700",  border: "border-amber-200"   },
-  warned:   { label: "Warned",   icon: <AlertTriangle size={10} />, bg: "bg-orange-50",  text: "text-orange-700", border: "border-orange-200"  },
-  fined:    { label: "Fined",    icon: <DollarSign    size={10} />, bg: "bg-bonfire/10", text: "text-bonfire",    border: "border-bonfire/25"  },
-  resolved: { label: "Resolved", icon: <CheckCircle2  size={10} />, bg: "bg-cypress/8",  text: "text-cypress",    border: "border-cypress/20"  },
+const STATUS_CONFIG: Record<ViolationStatus, { label: string; dot: string }> = {
+  open:     { label: "Open",     dot: "bg-amber-400"   },
+  warned:   { label: "Warned",   dot: "bg-orange-500"  },
+  fined:    { label: "Fined",    dot: "bg-bonfire"     },
+  resolved: { label: "Resolved", dot: "bg-cypress"     },
 };
+
+function StatusPill({ status }: { status: ViolationStatus }) {
+  const cfg = STATUS_CONFIG[status];
+  return (
+    <span className="flex items-center gap-1.5 text-xs font-semibold text-text-primary flex-shrink-0">
+      <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
+      {cfg.label}
+    </span>
+  );
+}
 
 // ─── Warning Ladder visual ────────────────────────────────────────────────────
 
@@ -230,12 +251,16 @@ function WarningLadder({ issued, allowed, fineAmount, status }: {
 
 // ─── Violation Row ────────────────────────────────────────────────────────────
 
-function ViolationRow({ record, idx, types, onClick }: {
-  record: ViolationRecord; idx: number; types: ViolationType[]; onClick: () => void;
+function ViolationRow({ record, onClick }: {
+  record: ViolationRecord; onClick: () => void;
 }) {
-  const cfg     = STATUS_CONFIG[record.status];
-  const color   = AVATAR_COLORS[idx % AVATAR_COLORS.length];
-  const typeObj = types.find((t) => t.id === record.typeId);
+  const fineSuffix =
+    record.status === "fined" && record.fineAmount != null
+      ? ` · $${record.fineAmount}${record.finePaid ? " paid" : " unpaid"}`
+      : "";
+
+  const firstPhoto  = record.photos?.[0];
+  const extraPhotos = (record.photos?.length ?? 0) - 1;
 
   return (
     <button
@@ -243,48 +268,42 @@ function ViolationRow({ record, idx, types, onClick }: {
       onClick={onClick}
       className="w-full flex items-center gap-4 px-5 py-4 hover:bg-gray-lightest/60 transition-colors border-b border-border-primary last:border-0 text-left group"
     >
-      <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${color}`}>
-        <BonfireIcon id="violations" size={15} />
-      </div>
-
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 flex-wrap">
-          <p className="text-sm font-semibold text-text-primary">{record.typeName}</p>
-          {record.anonymous && (
-            <span className="flex items-center gap-1 text-[10px] font-semibold text-text-secondary">
-              <EyeOff size={9} /> Anonymous
-            </span>
-          )}
-          {record.autoEscalateAt && record.status === "warned" && (
-            <span className="flex items-center gap-1 text-[10px] font-semibold text-amber-600 bg-amber-50 border border-amber-200 rounded-lg px-1.5 py-0.5">
-              <CalendarClock size={9} /> Auto-escalates {record.autoEscalateAt}
+      {firstPhoto ? (
+        <div className="relative w-11 h-11 rounded-xl overflow-hidden flex-shrink-0 bg-gray-lightest border border-border-primary">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={firstPhoto}
+            alt=""
+            className="w-full h-full object-cover"
+            loading="lazy"
+          />
+          {extraPhotos > 0 && (
+            <span className="absolute bottom-0.5 right-0.5 text-[9px] font-bold bg-black/65 text-white rounded-md px-1 py-0.5 leading-none">
+              +{extraPhotos}
             </span>
           )}
         </div>
-        <p className="text-xs text-text-secondary mt-0.5 truncate">{record.address} · {record.description}</p>
-      </div>
-
-      <div className="hidden md:block flex-shrink-0">
-        <WarningLadder
-          issued={record.warningsIssued}
-          allowed={record.warningsAllowed}
-          fineAmount={typeObj?.feeAmount}
-          status={record.status}
-        />
-      </div>
-
-      <span className={`flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-1 rounded-lg border flex-shrink-0 ${cfg.bg} ${cfg.text} ${cfg.border}`}>
-        {cfg.icon} {cfg.label}
-      </span>
-
-      {record.status === "fined" && !record.finePaid && (
-        <span className="text-[10px] font-bold text-bonfire bg-bonfire/8 border border-bonfire/20 px-2 py-0.5 rounded-lg flex-shrink-0">
-          ${record.fineAmount} unpaid
-        </span>
+      ) : (
+        <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-bonfire/10 text-bonfire">
+          <BonfireIcon id="violations" size={15} />
+        </div>
       )}
 
-      <span className="text-xs text-text-secondary flex-shrink-0 hidden lg:block">{record.submittedDate}</span>
-      <ArrowRight size={13} className="text-text-secondary flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-semibold text-text-primary truncate">{record.typeName}</p>
+        <p className="text-xs text-text-secondary mt-0.5 truncate">
+          {record.address} · {record.description}
+        </p>
+      </div>
+
+      <StatusPill status={record.status} />
+
+      <span className="text-xs text-text-secondary flex-shrink-0 hidden lg:block">
+        {record.submittedDate}
+        {fineSuffix}
+      </span>
+
+      <ChevronRight size={14} className="text-text-secondary flex-shrink-0" />
     </button>
   );
 }
@@ -301,9 +320,11 @@ function ViolationDetailPanel({ record, types, onClose, onUpdate }: {
   const [adminDetails, setAdminDetails]   = useState(record.adminDetails ?? "");
   const [pendingAction, setPendingAction] = useState<PendingAction>(null);
   const [actionDetails, setActionDetails] = useState("");
+  const [lightboxIdx, setLightboxIdx]     = useState<number | null>(null);
+
+  const photos = record.photos ?? [];
 
   const typeObj = types.find((t) => t.id === record.typeId);
-  const cfg     = STATUS_CONFIG[record.status];
 
   const canWarn    = record.status === "open" || (record.status === "warned" && record.warningsIssued < record.warningsAllowed);
   const canFine    = (record.status === "open" && record.warningsAllowed === 0) || record.status === "warned";
@@ -432,9 +453,7 @@ function ViolationDetailPanel({ record, types, onClose, onUpdate }: {
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <p className="text-sm font-bold text-text-primary">{record.typeName}</p>
-              <span className={`flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-lg border ${cfg.bg} ${cfg.text} ${cfg.border}`}>
-                {cfg.icon} {cfg.label}
-              </span>
+              <StatusPill status={record.status} />
             </div>
             <p className="text-xs text-text-secondary mt-0.5">{record.address} · Reported {record.submittedDate}</p>
           </div>
@@ -479,6 +498,45 @@ function ViolationDetailPanel({ record, types, onClose, onUpdate }: {
               <p className="text-sm text-text-primary leading-relaxed">{record.description}</p>
             </div>
           </div>
+
+          {/* Submitted photos */}
+          {photos.length > 0 && (
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <p className="text-xs font-bold text-text-secondary uppercase tracking-wide">
+                  Submitted photos
+                </p>
+                <span className="flex items-center gap-1 text-[10px] font-semibold text-text-secondary bg-gray-lightest border border-border-primary rounded-lg px-1.5 py-0.5">
+                  <Camera size={10} /> {photos.length}
+                </span>
+              </div>
+              <p className="text-xs text-text-secondary">
+                Uploaded by the reporter to confirm the violation. Tap a photo to view full size.
+              </p>
+              <div className="grid grid-cols-3 gap-1.5">
+                {photos.map((src, i) => (
+                  <button
+                    key={src + i}
+                    type="button"
+                    onClick={() => setLightboxIdx(i)}
+                    className="relative aspect-square rounded-xl overflow-hidden border border-border-primary bg-gray-lightest group/photo focus:outline-none focus-visible:ring-2 focus-visible:ring-cypress/35"
+                    aria-label={`View photo ${i + 1} of ${photos.length}`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={src}
+                      alt=""
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-200 group-hover/photo:scale-[1.03]"
+                    />
+                    <span className="absolute top-1 left-1 text-[9px] font-bold text-white bg-black/55 rounded-md px-1 py-0.5 leading-none">
+                      {i + 1}/{photos.length}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Admin details — editable */}
           <div className="space-y-1.5">
@@ -711,7 +769,99 @@ function ViolationDetailPanel({ record, types, onClose, onUpdate }: {
           </div>
         </div>
       </div>
+
+      {/* Photo lightbox */}
+      {lightboxIdx !== null && photos[lightboxIdx] && (
+        <PhotoLightbox
+          photos={photos}
+          index={lightboxIdx}
+          onClose={() => setLightboxIdx(null)}
+          onChange={setLightboxIdx}
+        />
+      )}
     </>
+  );
+}
+
+// ─── Photo Lightbox ───────────────────────────────────────────────────────────
+
+function PhotoLightbox({
+  photos, index, onClose, onChange,
+}: {
+  photos: string[];
+  index: number;
+  onClose: () => void;
+  onChange: (next: number) => void;
+}) {
+  const count = photos.length;
+  const prev = () => onChange((index - 1 + count) % count);
+  const next = () => onChange((index + 1) % count);
+
+  React.useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowLeft")  prev();
+      else if (e.key === "ArrowRight") next();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index, count]);
+
+  return (
+    <div
+      className="fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-6"
+      role="dialog"
+      aria-modal="true"
+      onClick={onClose}
+    >
+      <button
+        type="button"
+        onClick={(e) => { e.stopPropagation(); onClose(); }}
+        className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+        aria-label="Close"
+      >
+        <X size={18} />
+      </button>
+
+      <span className="absolute top-4 left-4 text-xs font-semibold text-white/90 bg-white/10 rounded-lg px-2.5 py-1">
+        {index + 1} / {count}
+      </span>
+
+      {count > 1 && (
+        <button
+          type="button"
+          onClick={(e) => { e.stopPropagation(); prev(); }}
+          className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+          aria-label="Previous photo"
+        >
+          <ChevronLeft size={20} />
+        </button>
+      )}
+
+      <div
+        className="relative max-w-[92vw] max-h-[86vh] flex items-center justify-center"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={photos[index]}
+          alt=""
+          className="max-w-[92vw] max-h-[86vh] rounded-2xl shadow-modal object-contain"
+        />
+      </div>
+
+      {count > 1 && (
+        <button
+          type="button"
+          onClick={(e) => { e.stopPropagation(); next(); }}
+          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+          aria-label="Next photo"
+        >
+          <ChevronRight size={20} />
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -1009,7 +1159,7 @@ export default function ViolationsPage() {
 
   return (
     <div>
-      <Topbar title="Violations & Compliance" />
+      <Topbar title="Violations" />
 
       <main className="p-6 space-y-5 max-w-6xl">
 
@@ -1022,7 +1172,7 @@ export default function ViolationsPage() {
         </div>
 
         {/* Main tabs */}
-        <div className="flex border-b border-border-primary">
+        <div className="flex border-b border-border-primary w-fit">
           {([["violations", "Active Violations"], ["types", "Violation Types"]] as const).map(([key, label]) => (
             <button
               key={key}
@@ -1051,9 +1201,16 @@ export default function ViolationsPage() {
                       key={val}
                       type="button"
                       onClick={() => setStatusFilter(val)}
-                      className={`px-3 py-1.5 text-xs font-semibold rounded-[10px] transition-all ${statusFilter === val ? "bg-white shadow-card text-text-primary" : "text-text-secondary hover:text-text-primary"}`}
+                      className={`px-3 py-1.5 rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-1.5 ${statusFilter === val ? "bg-white shadow-card text-text-primary" : "text-text-secondary hover:text-text-primary"}`}
                     >
-                      {label} {cnt > 0 && <span className="ml-0.5 text-[10px]">({cnt})</span>}
+                      {label}
+                      {cnt > 0 && (
+                        <span className={`text-[10px] font-bold rounded-lg px-1.5 py-0.5 ${
+                          val === "open" ? "bg-amber-100 text-amber-700" : "bg-gray-light text-text-secondary"
+                        }`}>
+                          {cnt}
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -1076,8 +1233,8 @@ export default function ViolationsPage() {
                   </p>
                 </div>
               ) : (
-                filteredRecords.map((r, i) => (
-                  <ViolationRow key={r.id} record={r} idx={i} types={types} onClick={() => setSelectedRecord(r)} />
+                filteredRecords.map((r) => (
+                  <ViolationRow key={r.id} record={r} onClick={() => setSelectedRecord(r)} />
                 ))
               )}
             </div>

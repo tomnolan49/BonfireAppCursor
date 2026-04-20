@@ -984,7 +984,7 @@ export default function EventsAdminPage() {
 
           {/* Controls */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <div className="inline-flex items-center rounded-xl border border-border-primary bg-white p-0.5 shrink-0">
+            <div className="flex bg-gray-lightest rounded-xl p-0.5 gap-0.5 shrink-0">
               {(
                 [
                   { id: "upcoming" as const, label: "Upcoming", count: upcoming.length },
@@ -995,16 +995,18 @@ export default function EventsAdminPage() {
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
+                  className={`px-3 py-1.5 rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-1.5 ${
                     tab === t.id
-                      ? "bg-cypress/10 text-cypress"
+                      ? "bg-white shadow-card text-text-primary"
                       : "text-text-secondary hover:text-text-primary"
                   }`}
                 >
                   {t.label}
-                  <span className="ml-1.5 text-[10px] text-text-secondary">
-                    {t.count}
-                  </span>
+                  {t.count > 0 && (
+                    <span className="text-[10px] font-bold rounded-lg px-1.5 py-0.5 bg-gray-light text-text-secondary">
+                      {t.count}
+                    </span>
+                  )}
                 </button>
               ))}
             </div>

@@ -340,25 +340,21 @@ function LevelControl({
 }) {
   return (
     <div
-      className={`inline-flex items-center rounded-lg border border-border-primary bg-white p-0.5 ${
+      className={`flex bg-gray-lightest rounded-xl p-0.5 gap-0.5 ${
         disabled ? "opacity-60 pointer-events-none" : ""
       }`}
     >
       {LEVEL_BUTTONS.map((b) => {
         const selected = value === b.id;
-        const color =
-          b.id === "manage"
-            ? "bg-cypress/10 text-cypress"
-            : b.id === "view"
-              ? "bg-gray-lightest text-text-primary"
-              : "bg-bg-base text-text-secondary";
         return (
           <button
             key={b.id}
             type="button"
             onClick={() => onChange(b.id)}
-            className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors ${
-              selected ? color : "text-text-secondary hover:text-text-primary"
+            className={`px-3 py-1.5 text-xs font-semibold rounded-[10px] transition-all ${
+              selected
+                ? "bg-white shadow-card text-text-primary"
+                : "text-text-secondary hover:text-text-primary"
             }`}
           >
             {b.label}

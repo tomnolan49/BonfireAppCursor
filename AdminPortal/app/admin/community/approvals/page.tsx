@@ -8,7 +8,7 @@ import { BonfireToggle } from "@/components/ui/BonfireToggle";
 import {
   Plus, X, Search, MoreHorizontal, FileText, Upload,
   CreditCard, GripVertical, Pencil, Trash2, CheckCircle2,
-  XCircle, Clock, ChevronDown, DollarSign, ArrowRight,
+  XCircle, Clock, ChevronDown, DollarSign, ChevronRight,
   AlertCircle, File,
 } from "lucide-react";
 
@@ -238,7 +238,7 @@ function RequestRow({
         </span>
       )}
 
-      <ArrowRight size={14} className="text-text-secondary flex-shrink-0" />
+      <ChevronRight size={14} className="text-text-secondary flex-shrink-0" />
     </button>
   );
 }
@@ -838,7 +838,7 @@ export default function ApprovalsPage() {
         </div>
 
         {/* Main tabs */}
-        <div className="flex border-b border-border-primary">
+        <div className="flex border-b border-border-primary w-fit">
           {([["requests", "Incoming Requests"], ["types", "Request Types"]] as const).map(([key, label]) => (
             <button
               key={key}
@@ -868,11 +868,18 @@ export default function ApprovalsPage() {
                       key={s}
                       type="button"
                       onClick={() => setReqTab(s)}
-                      className={`px-3.5 py-1.5 text-xs font-semibold rounded-[10px] capitalize transition-all ${
+                      className={`px-3 py-1.5 rounded-[10px] text-xs font-semibold capitalize transition-colors flex items-center gap-1.5 ${
                         reqTab === s ? "bg-white shadow-card text-text-primary" : "text-text-secondary hover:text-text-primary"
                       }`}
                     >
-                      {s} {cnt > 0 && <span className="ml-1 text-[10px]">({cnt})</span>}
+                      {s}
+                      {cnt > 0 && (
+                        <span className={`text-[10px] font-bold rounded-lg px-1.5 py-0.5 ${
+                          s === "pending" ? "bg-amber-100 text-amber-700" : "bg-gray-light text-text-secondary"
+                        }`}>
+                          {cnt}
+                        </span>
+                      )}
                     </button>
                   );
                 })}

@@ -53,12 +53,17 @@
 .nf-header {
   flex-shrink: 0;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
   margin-left: -16px;
   margin-right: -16px;
   padding: var(--app-header-pad-top) 16px var(--bf-header-pad-y-main);
+}
+
+.nf-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .nf-header h1 {
@@ -75,6 +80,131 @@
   display: flex;
   align-items: center;
   gap: var(--bf-header-gap-actions);
+}
+
+/* In-header search expand — grows the sticky header with a smooth slide+fade. */
+.nf-search-expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows var(--bf-sheet-duration, 0.45s) var(--bf-sheet-ease, cubic-bezier(0.32, 0.72, 0, 1));
+}
+
+.nf-search-expand-inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.22s ease,
+    transform var(--bf-sheet-duration, 0.45s) var(--bf-sheet-ease, cubic-bezier(0.32, 0.72, 0, 1));
+}
+
+.nf-header.is-search-open .nf-search-expand {
+  grid-template-rows: 1fr;
+}
+
+.nf-header.is-search-open .nf-search-expand-inner {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.04s;
+}
+
+/* The inner padding is on the expand-inner so it collapses cleanly with the row. */
+.nf-header.is-search-open .nf-search-expand-inner > .nf-search-field {
+  margin-top: 10px;
+}
+
+.nf-search-field {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 12px;
+  min-height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--light-gray);
+  background: var(--surface);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.nf-search-field:focus-within {
+  border-color: color-mix(in srgb, var(--cypress) 55%, var(--light-gray));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cypress) 45%, transparent);
+}
+
+.nf-search-field-icon {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.nf-search-input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.nf-search-input::-webkit-search-cancel-button,
+.nf-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.nf-search-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.nf-search-close {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.nf-search-close:hover {
+  color: var(--text-primary);
+  background: rgba(28, 25, 23, 0.08);
+}
+
+.nf-search-close:focus-visible {
+  outline: 2px solid var(--cypress);
+  outline-offset: 2px;
+}
+
+.nf-search-close svg {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-search-expand,
+  .nf-search-expand-inner,
+  .nf-search-field,
+  .nf-search-close {
+    transition: none;
+  }
 }
 
 .nf-icon-btn {
@@ -113,16 +243,87 @@
   height: 30px;
 }
 
-/* Composer — 10px gap below matches post-to-post rhythm */
+/* Composer — avatar + prompt row above a three-up Post / Poll / Event action grid. */
 .nf-composer {
   margin-bottom: 10px;
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   gap: 10px;
-  padding: 12px 16px;
+  padding: 12px;
   background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--light-gray) 80%, transparent);
   border-radius: var(--radius-ui);
   box-shadow: var(--shadow-card);
+}
+
+.nf-composer-prompt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 2px;
+}
+
+.nf-composer-prompt-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.nf-composer-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 4px;
+  background: color-mix(in srgb, var(--light-gray) 35%, transparent);
+  border-radius: 12px;
+}
+
+.nf-composer-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.nf-composer-action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+}
+
+.nf-composer-action:hover {
+  background: var(--surface);
+  color: var(--cypress);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
+}
+
+.nf-composer-action:active {
+  transform: scale(0.98);
+}
+
+.nf-composer-action:focus-visible {
+  outline: 2px solid var(--cypress);
+  outline-offset: 2px;
 }
 
 .nf-avatar {
@@ -143,26 +344,14 @@
   background: linear-gradient(135deg, #5b8cff 0%, #3d6fd9 100%);
 }
 
-.nf-composer-placeholder {
-  flex: 1;
-  min-height: 40px;
-  display: flex;
-  align-items: center;
-  padding: 0 4px;
-  font-size: 15px;
-  line-height: 20px;
-  color: var(--text-secondary);
-  font-weight: 400;
-}
-
 /*
- * Post card — 16px top/sides, slightly tighter bottom; 10px between header → body → media
- * (action bar: 6px below last block; non–voting posts: no rule above footer; voting uses .nf-post--poll)
+ * Post card — aligned with admin newsfeed: bordered white card, compact padding, shadow
  */
 .nf-post {
   margin-bottom: 10px;
-  padding: 16px 16px 12px;
+  padding: 14px 16px 14px;
   background: var(--surface);
+  border: 1px solid var(--light-gray);
   border-radius: var(--radius-ui);
   box-shadow: var(--shadow-card);
 }
@@ -214,9 +403,16 @@
 }
 
 .nf-badge--board {
-  background: rgba(2, 116, 113, 0.14);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--cypress-dark);
-  text-transform: none;
+  background: color-mix(in srgb, var(--cypress) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cypress) 20%, transparent);
 }
 
 /* Timestamp under author name — always regular (400), not semibold from name row context */
@@ -289,11 +485,13 @@ p.nf-post-meta,
   justify-content: space-between;
   gap: 12px;
   margin-top: 6px;
-  padding-top: 0;
+  padding-top: 4px;
   border-top: none;
 }
 
-.nf-post--poll .nf-post-foot {
+.nf-post--poll .nf-post-foot,
+.nf-post--event .nf-post-foot {
+  margin-top: 8px;
   padding-top: 8px;
   border-top: 1px solid var(--light-gray);
 }
@@ -303,17 +501,19 @@ p.nf-post-meta,
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+  min-width: 0;
 }
 
 .nf-reaction-pill {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--bg-light);
+  padding: 2px 8px;
+  border-radius: var(--radius-ui-sm);
+  border: 1px solid var(--light-gray);
+  background: color-mix(in srgb, var(--bg-light) 82%, var(--surface));
   font-size: 14px;
-  line-height: 16px;
+  line-height: 18px;
   color: var(--text-primary);
 }
 
@@ -325,7 +525,7 @@ button.nf-reaction-pill {
 }
 
 button.nf-reaction-pill:hover {
-  background: rgba(28, 25, 23, 0.08);
+  background: color-mix(in srgb, var(--bg-light) 95%, var(--text-primary) 5%);
 }
 
 button.nf-reaction-pill:focus-visible {
@@ -339,6 +539,10 @@ button.nf-reaction-pill:focus-visible {
 }
 
 .nf-reaction-count {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 14px;
+  color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
 
@@ -349,17 +553,18 @@ button.nf-reaction-pill:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
+  border: 1px solid var(--light-gray);
+  border-radius: var(--radius-ui-sm);
+  background: color-mix(in srgb, var(--bg-light) 70%, var(--surface));
   cursor: pointer;
-  color: var(--icon-primary);
+  color: var(--text-secondary);
   padding: 0;
   -webkit-tap-highlight-color: transparent;
 }
 
 .nf-reaction-add:hover {
-  background: rgba(28, 25, 23, 0.06);
+  background: var(--bg-light);
+  color: var(--text-primary);
 }
 
 .nf-reaction-add:focus-visible {
@@ -386,17 +591,19 @@ button.nf-reaction-pill:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: 6px 8px;
+  margin: -6px -8px -6px 0;
+  border-radius: 8px;
   border: none;
-  background: rgba(2, 116, 113, 0.12);
-  background: color-mix(in srgb, var(--cypress) 14%, var(--surface));
-  color: var(--cypress);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 16px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
   cursor: pointer;
   font-family: inherit;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 a.nf-comment-btn {
@@ -404,8 +611,15 @@ a.nf-comment-btn {
   box-sizing: border-box;
 }
 
+.nf-comment-btn:hover,
 a.nf-comment-btn:hover {
-  opacity: 0.92;
+  color: var(--cypress);
+}
+
+.nf-comment-btn:focus-visible,
+a.nf-comment-btn:focus-visible {
+  outline: 2px solid var(--cypress);
+  outline-offset: 2px;
 }
 
 .nf-comment-btn svg {
@@ -416,17 +630,22 @@ a.nf-comment-btn:hover {
 }
 
 .nf-comment-btn--ghost {
+  /* same as default — kept for markup compatibility */
   background: transparent;
-  color: var(--cypress);
-  font-weight: 600;
+  color: var(--text-secondary);
+  font-weight: 500;
 }
 
-/* Poll — slightly more air above footer (rule + padding) than standard posts */
+.nf-comment-btn--ghost:hover {
+  color: var(--cypress);
+}
+
+/* Poll — title weight + bars mirror admin newsfeed */
 .nf-poll-title {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-size: 15px;
   line-height: 20px;
-  font-weight: 400;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -441,14 +660,14 @@ a.nf-comment-btn:hover {
 .nf-poll-options {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .nf-poll-row {
   position: relative;
-  border-radius: 10px;
+  border-radius: var(--radius-ui-sm);
   overflow: hidden;
-  min-height: 40px;
+  min-height: 36px;
   background: var(--bg-light);
 }
 
@@ -457,9 +676,8 @@ a.nf-comment-btn:hover {
   left: 0;
   top: 0;
   bottom: 0;
-  background: rgba(2, 116, 113, 0.18);
-  background: color-mix(in srgb, var(--cypress) 20%, var(--bg-light));
-  border-radius: 0 4px 4px 0;
+  background: color-mix(in srgb, var(--ds-ocean, #5192ed) 22%, var(--bg-light));
+  border-radius: var(--radius-ui-sm);
   pointer-events: none;
 }
 
@@ -469,20 +687,21 @@ a.nf-comment-btn:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 12px;
-  font-size: 15px;
-  line-height: 20px;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+  line-height: 18px;
 }
 
 .nf-poll-label {
-  font-weight: 400;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
 .nf-poll-side {
-  font-size: 15px;
+  font-size: 12px;
   color: var(--text-secondary);
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .nf-poll-side--vote {
@@ -537,15 +756,15 @@ a.nf-comment-btn:hover {
   margin-bottom: 0;
 }
 
-.nf-event-rsvp:has(+ .nf-post-foot) {
+.nf-event-my-rsvp:has(+ .nf-post-foot) {
   margin-bottom: 0;
 }
 
-/* Event post — title 22px semibold vs 14px regular body */
+/* Event post — compact meta rows + lightweight RSVP segment. */
 .nf-event-title {
-  margin: 0 0 10px;
-  font-size: 22px;
-  line-height: 28px;
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 26px;
   font-weight: 600;
   letter-spacing: 0;
   color: var(--text-primary);
@@ -553,34 +772,23 @@ a.nf-comment-btn:hover {
 
 .nf-event-meta {
   margin: 0 0 10px;
-  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nf-event-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
   line-height: 20px;
-  font-weight: 400;
-  color: var(--text-primary);
+  color: var(--text-secondary);
 }
 
-.nf-event-meta-datetime {
-  color: var(--text-primary);
-}
-
-.nf-event-meta-rsvp {
+.nf-event-meta-icon {
+  flex-shrink: 0;
   color: var(--cypress);
-}
-
-.nf-event-meta-sep {
-  color: var(--text-secondary);
-}
-
-.nf-event-loc {
-  margin: 0 0 10px;
-  font-size: 15px;
-  line-height: 20px;
-  font-weight: 400;
-  color: var(--text-secondary);
-}
-
-.nf-event-loc .nf-pin {
-  margin-right: 4px;
 }
 
 .nf-post-media--event {
@@ -588,14 +796,6 @@ a.nf-comment-btn:hover {
 }
 
 .nf-event-desc {
-  margin: 0 0 10px;
-  font-size: 15px;
-  line-height: 20px;
-  font-weight: 400;
-  color: var(--text-primary);
-}
-
-.nf-event-rsvp {
   margin: 0;
   font-size: 15px;
   line-height: 20px;
@@ -603,32 +803,91 @@ a.nf-comment-btn:hover {
   color: var(--text-primary);
 }
 
-.nf-event-rsvp strong {
+.nf-event-my-rsvp {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--light-gray);
+}
+
+.nf-event-my-rsvp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.nf-event-my-rsvp-label {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.nf-event-rsvp-count {
+  font-size: 12px;
+  line-height: 14px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Segmented control pattern — strong fill on the selected pill for unmistakable contrast. */
+.nf-event-rsvp-seg {
+  display: flex;
+  width: 100%;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 11px;
+  border: 1px solid color-mix(in srgb, var(--light-gray) 80%, transparent);
+  background: color-mix(in srgb, var(--light-gray) 45%, transparent);
+}
+
+.nf-event-rsvp-seg-btn {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 9px 6px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
   font-weight: 600;
+  line-height: 16px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.nf-event-rsvp-seg-btn:hover {
   color: var(--text-primary);
 }
 
-.nf-event-rsvp .nf-link {
-  margin-left: 6px;
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--cypress);
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 20px;
-  font-family: inherit;
-  cursor: pointer;
+.nf-event-rsvp-seg-btn.is-selected {
+  background: var(--cypress-dark);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.15);
 }
 
-.nf-event-rsvp .nf-link:hover {
-  color: var(--cypress-dark);
-  text-decoration: underline;
+.nf-event-rsvp-seg-btn.is-selected:hover {
+  color: #fff;
 }
 
-/* Space between RSVP row and reaction / comment row (no rule — not a poll) */
-.nf-post--event .nf-post-foot {
-  margin-top: 14px;
+.nf-event-rsvp-seg-btn:focus-visible {
+  outline: 2px solid var(--cypress);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-event-rsvp-seg-btn {
+    transition: none;
+  }
 }
 
 .nf-icon-btn svg path,
@@ -788,11 +1047,11 @@ a.nf-comment-btn:hover {
 
 .nf-emoji-picker {
   position: absolute;
-  left: 50%;
+  left: 0;
   top: 0;
   width: min(288px, calc(100% - 24px));
   max-height: min(360px, calc(100% - 48px));
-  transform: translateX(-50%);
+  transform: none;
   display: flex;
   flex-direction: column;
   padding: 10px 10px 8px;
@@ -966,9 +1225,9 @@ a.nf-comment-btn:hover {
   flex-direction: column;
   min-height: 0;
   background: var(--bg-base);
-  border-radius: 0 0 var(--bf-sheet-radius-top) var(--bf-sheet-radius-top);
-  box-shadow: 0 -8px 40px rgba(28, 25, 23, 0.12);
-  transform: translate3d(0, 100%, 0);
+  border-radius: 0;
+  box-shadow: 0 12px 40px rgba(28, 25, 23, 0.14);
+  transform: translate3d(0, -100%, 0);
   transition: transform var(--bf-sheet-duration) var(--bf-sheet-ease);
   will-change: transform;
   padding-top: env(safe-area-inset-top, 0);
@@ -983,7 +1242,7 @@ a.nf-comment-btn:hover {
   transform: translate3d(0, 0, 0);
 }
 
-/* Sheet / full overlay post row — Figma sheet_header_post: X | 18 semibold title | Save + Post */
+/* Simplified sheet header — X on the left, centered title, single Post action on the right. */
 .nf-compose-head {
   flex-shrink: 0;
   display: grid;
@@ -992,7 +1251,8 @@ a.nf-comment-btn:hover {
   column-gap: 8px;
   min-height: 30px;
   padding: var(--bf-header-pad-y) var(--bf-header-pad-x);
-  border-bottom: 1px solid var(--light-gray);
+  border-bottom: 1px solid color-mix(in srgb, var(--light-gray) 80%, transparent);
+  background: var(--bg-base);
 }
 
 .nf-compose-close {
@@ -1010,6 +1270,10 @@ a.nf-comment-btn:hover {
   color: var(--text-primary);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+
+.nf-compose-close:hover {
+  background: rgba(28, 25, 23, 0.06);
 }
 
 .nf-compose-close:focus-visible {
@@ -1037,34 +1301,9 @@ a.nf-comment-btn:hover {
   white-space: nowrap;
 }
 
-.nf-compose-head-actions {
+.nf-compose-head > .nf-compose-submit {
   grid-column: 3;
   justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.nf-compose-save {
-  margin: 0;
-  padding: 6px 2px;
-  border: none;
-  background: none;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 18px;
-  letter-spacing: 0;
-  color: var(--cypress);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.nf-compose-save:focus-visible {
-  outline: 2px solid var(--cypress);
-  outline-offset: 2px;
-  border-radius: 4px;
 }
 
 .nf-compose-submit {
@@ -1126,20 +1365,25 @@ a.nf-comment-btn:hover {
   padding-top: 4px;
 }
 
+/* Form inputs mirror admin portal: soft gray-lightest fill, no outer border, lift to white on focus. */
 .nf-compose-textarea {
   width: 100%;
-  min-height: 200px;
+  min-height: 180px;
   margin: 0;
   padding: 12px 14px;
-  border: 1px solid var(--light-gray);
+  border: 1px solid transparent;
   border-radius: var(--radius-ui);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--light-gray) 40%, transparent);
   font: inherit;
-  font-size: 17px;
-  line-height: 24px;
+  font-size: 16px;
+  line-height: 22px;
   color: var(--text-primary);
   resize: vertical;
   box-sizing: border-box;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .nf-compose-textarea::placeholder {
@@ -1147,40 +1391,48 @@ a.nf-comment-btn:hover {
 }
 
 .nf-compose-textarea:focus {
-  outline: 2px solid rgba(2, 116, 113, 0.35);
-  outline-offset: 0;
-  border-color: var(--cypress);
+  outline: none;
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--cypress) 40%, var(--light-gray));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cypress) 45%, transparent);
 }
 
 .nf-compose-field {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .nf-compose-label {
   display: block;
   margin-bottom: 6px;
-  font-size: 15px;
+  font-size: 11px;
   font-weight: 600;
-  color: var(--text-primary);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
 }
 
 .nf-compose-input {
   width: 100%;
   min-height: 44px;
-  padding: 12px 14px;
-  border: 1px solid var(--light-gray);
-  border-radius: var(--radius-ui);
-  background: var(--surface);
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--light-gray) 40%, transparent);
   font: inherit;
-  font-size: 17px;
+  font-size: 15px;
   line-height: 20px;
   color: var(--text-primary);
   box-sizing: border-box;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .nf-compose-input--textarea {
-  min-height: 72px;
+  min-height: 88px;
   resize: vertical;
+  padding: 12px 14px;
 }
 
 .nf-compose-input::placeholder {
@@ -1188,9 +1440,10 @@ a.nf-comment-btn:hover {
 }
 
 .nf-compose-input:focus {
-  outline: 2px solid rgba(2, 116, 113, 0.35);
-  outline-offset: 0;
-  border-color: var(--cypress);
+  outline: none;
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--cypress) 40%, var(--light-gray));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cypress) 45%, transparent);
 }
 
 button.nf-compose-input {
@@ -1224,10 +1477,12 @@ button.nf-compose-datetrigger .nf-compose-datetrigger-text:empty::before,
 }
 
 .nf-compose-section-label {
-  margin: 6px 0 8px;
-  font-size: 15px;
+  margin: 4px 0 6px;
+  font-size: 11px;
   font-weight: 600;
-  color: var(--text-primary);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
 }
 
 .nf-poll-options {
@@ -1256,16 +1511,20 @@ button.nf-compose-datetrigger .nf-compose-datetrigger-text:empty::before,
 }
 
 .nf-compose-add-option {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   padding: 6px 0;
   border: none;
   background: none;
   font: inherit;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--cypress);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+
+.nf-compose-add-option:hover {
+  color: var(--cypress-dark);
 }
 
 .nf-compose-add-option:focus-visible {
@@ -1286,28 +1545,31 @@ button.nf-compose-datetrigger .nf-compose-datetrigger-text:empty::before,
 }
 
 .nf-compose-checkgroup {
-  padding: 14px 14px 6px;
-  border: 1px solid var(--light-gray);
-  border-radius: var(--radius-ui);
-  background: var(--surface);
-  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--light-gray) 70%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--light-gray) 25%, transparent);
+  margin-bottom: 12px;
 }
 
 .nf-compose-check {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
-  margin-bottom: 12px;
-  font-size: 15px;
-  line-height: 20px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
   color: var(--text-primary);
   cursor: pointer;
 }
 
 .nf-compose-check input {
-  margin-top: 2px;
-  width: 18px;
-  height: 18px;
+  margin: 0;
+  width: 16px;
+  height: 16px;
   accent-color: var(--cypress-dark);
   flex-shrink: 0;
 }
@@ -1577,7 +1839,7 @@ button.nf-compose-datetrigger .nf-compose-datetrigger-text:empty::before,
   align-items: flex-end;
   justify-content: center;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .nf-compose-time-box {
@@ -1621,27 +1883,63 @@ button.nf-compose-datetrigger .nf-compose-datetrigger-text:empty::before,
   padding-bottom: 22px;
 }
 
+/* AM/PM segmented control — inline with hour/minute inputs; high-contrast selected pill. */
 .nf-compose-ampm {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 3px;
+  margin-left: 8px;
+  margin-bottom: 22px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--light-gray) 80%, transparent);
+  background: color-mix(in srgb, var(--light-gray) 45%, transparent);
 }
 
-.nf-compose-ampm-opt {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 17px;
-  font-weight: 400;
-  color: var(--text-primary);
+.nf-compose-ampm-btn {
+  min-width: 40px;
+  margin: 0;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
-.nf-compose-ampm-opt input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--cypress-dark);
+.nf-compose-ampm-btn:hover {
+  color: var(--text-primary);
+}
+
+.nf-compose-ampm-btn.is-selected {
+  background: var(--cypress-dark);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.15);
+}
+
+.nf-compose-ampm-btn.is-selected:hover {
+  color: #fff;
+}
+
+.nf-compose-ampm-btn:focus-visible {
+  outline: 2px solid var(--cypress);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-compose-ampm-btn {
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

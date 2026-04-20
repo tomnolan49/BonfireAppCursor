@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
-
 @layer base {
   * {
     box-sizing: border-box;
@@ -43,6 +41,17 @@
 
   .input {
     @apply w-full rounded-xl border border-border-primary bg-white px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-secondary outline-none transition-all duration-150 focus:border-cypress focus:ring-2 focus:ring-cypress/20;
+  }
+
+  /*
+   * Native OS chevrons often ignore horizontal padding and hug the border.
+   * Custom arrow + padding keeps long labels and the icon off the edge.
+   */
+  select.input {
+    @apply cursor-pointer appearance-none bg-no-repeat pr-11;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236e6b68' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.875rem center;
+    background-size: 1rem 1rem;
   }
 
   .label {

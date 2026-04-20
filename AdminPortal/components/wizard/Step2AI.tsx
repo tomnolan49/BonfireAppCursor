@@ -26,6 +26,8 @@ interface Step2Props {
   onDescriptionChange: (d: string) => void;
   onAmenitiesChange: (a: typeof MOCK_AMENITIES) => void;
   onViolationsChange: (v: ViolationCategory[]) => void;
+  /** Called once when document analysis finishes (residences identified for plan step). */
+  onAnalysisComplete?: () => void;
   onNext: () => void;
   onSkip: () => void;
 }
@@ -40,6 +42,7 @@ export function Step2AI({
   onDescriptionChange,
   onAmenitiesChange,
   onViolationsChange,
+  onAnalysisComplete,
   onNext,
   onSkip,
 }: Step2Props) {
@@ -115,8 +118,11 @@ export function Step2AI({
   }, [files]);
 
   useEffect(() => {
-    if (phase === "done") setActiveSection("description");
-  }, [phase]);
+    if (phase === "done") {
+      setActiveSection("description");
+      onAnalysisComplete?.();
+    }
+  }, [phase, onAnalysisComplete]);
 
   const toggleSnippet = (id: string) => {
     setExpandedSnippets((prev) => {

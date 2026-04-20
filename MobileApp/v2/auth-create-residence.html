@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bonfire" />
+    <meta name="theme-color" content="#d4cec7" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <script src="../bonfire-pwa-standalone.js"></script>
+    <meta name="view-transition" content="same-origin" />
+    <link rel="stylesheet" href="../bonfire-view-transitions.css" />
+    <script src="../bonfire-view-transition-types.js"></script>
+    <title>Bonfire — Create Residence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../auth-flow.css" />
+    <script src="../auth-form-validate.js" defer></script>
+    <link rel="stylesheet" href="../mobile-app-v2.css" />
+  </head>
+  <body>
+    <div class="device-preview">
+      <div class="device-frame">
+        <main class="screen screen--auth">
+          <header class="auth-header">
+            <a class="auth-back bf-header-glyph bf-nav-back" href="./auth-verify-success.html" aria-label="Back">
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11.1932 21.883C11.486 22.1759 11.486 22.6507 11.1932 22.9435C10.9004 23.2362 10.4255 23.2362 10.1327 22.9435L3.2196 16.0304L3.16785 15.9738C2.92763 15.6793 2.9452 15.2445 3.2196 14.9699L10.1327 8.05679C10.4256 7.76403 10.9004 7.76398 11.1932 8.05679C11.486 8.34966 11.486 8.82448 11.1932 9.11734L4.81042 15.5002L11.1932 21.883Z" fill="currentColor" /></svg>
+            </a>
+            <h1>Create Residence</h1>
+          </header>
+          <div class="auth-main auth-main--residence">
+            <p class="auth-page-lead">Now, let’s create your residence</p>
+            <form class="auth-form-residence auth-form--validate" action="./newsfeed-screen.html" method="get" novalidate>
+              <div class="auth-field">
+                <label for="family-profile-name">Family profile name</label>
+                <input
+                  id="family-profile-name"
+                  class="auth-input"
+                  name="family_profile_name"
+                  type="text"
+                  autocomplete="organization"
+                  placeholder="Nolan, Tom &amp; Janine"
+                  required
+                />
+              </div>
+              <div class="auth-field">
+                <label for="residence-address">Residence address</label>
+                <input
+                  id="residence-address"
+                  class="auth-input"
+                  name="residence_address"
+                  type="text"
+                  autocomplete="street-address"
+                  placeholder="123 Main St, Overland Park, KS"
+                  required
+                />
+              </div>
+              <div class="auth-field">
+                <span class="auth-label">Residence profile photo</span>
+                <button class="auth-upload" type="button">
+                  <img
+                    class="auth-upload__icon"
+                    src="../assets/icon-add-photo.svg"
+                    alt=""
+                    width="20"
+                    height="20"
+                    decoding="async"
+                  />
+                  <span>Add Residence Profile Pic</span>
+                </button>
+              </div>
+              <div class="auth-field">
+                <label for="children">Children <span class="auth-optional">(optional)</span></label>
+                <input
+                  id="children"
+                  class="auth-input"
+                  name="children"
+                  type="text"
+                  placeholder="Kaden, Bryson, Maddox"
+                />
+              </div>
+              <div class="auth-field">
+                <label for="pets">Pets <span class="auth-optional">(optional)</span></label>
+                <input id="pets" class="auth-input" name="pets" type="text" placeholder="Peanut" />
+              </div>
+
+              <h3 class="auth-section-title">Invite others in your residence to join</h3>
+              <div class="auth-field">
+                <label for="invite-spouse">Spouse/partner email or mobile phone number</label>
+                <input
+                  id="invite-spouse"
+                  class="auth-input"
+                  name="invite_contact"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Enter their email or mobile phone number"
+                />
+              </div>
+
+              <button class="btn-auth-primary auth-form-residence__submit" type="submit">Complete Setup</button>
+            </form>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

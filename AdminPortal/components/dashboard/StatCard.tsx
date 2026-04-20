@@ -49,7 +49,7 @@ export interface StatCardProps {
   sub?: ReactNode;
   /** If set, the whole card becomes a link and shows a chevron. */
   href?: string;
-  /** When true, highlights the card with an amber ring — useful for "needs attention" stats. */
+  /** Kept for backwards-compatibility — no longer draws a highlight ring. */
   alert?: boolean;
 }
 
@@ -60,16 +60,14 @@ export function StatCard({
   tone = "neutral",
   sub,
   href,
-  alert,
 }: StatCardProps) {
-  const ringCls = alert ? "ring-2 ring-amber-300/60" : "";
   const interactive = href
     ? "hover:shadow-card-hover transition-shadow duration-200"
     : "";
 
   const inner = (
     <div
-      className={`card px-3.5 py-3 flex items-center gap-3 ${ringCls} ${interactive}`}
+      className={`card px-3.5 py-3 flex items-center gap-3 ${interactive}`}
     >
       {icon && (
         <div

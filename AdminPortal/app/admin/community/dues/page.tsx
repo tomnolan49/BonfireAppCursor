@@ -4,6 +4,12 @@ import { useState, useMemo, useCallback } from "react";
 import { Topbar } from "@/components/dashboard/Topbar";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { MOCK_COMMUNITY_RESIDENCES } from "@/lib/mock-data";
+import {
+  BONFIRE_IN_APP_PAYMENT_FEES_COPY,
+  BONFIRE_IN_APP_PAYMENT_FEES_COPY_SHORT,
+  bonfireAchProcessingFeeUsd,
+  bonfireCardProcessingFeeUsd,
+} from "@/lib/payment-processing-fees";
 import { BonfireIcon } from "@/components/ui/BonfireIcon";
 import {
   Plus, X, Check, Search, ChevronDown, ChevronRight,
@@ -215,12 +221,20 @@ function DuesCard({ item, onView, onEdit }: { item: DuesItem; onView: () => void
             </div>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 flex-shrink-0">
-          <button type="button" onClick={onView} className="flex items-center gap-1.5 text-xs font-semibold text-cypress hover:underline">
-            View <ChevronRight size={12} />
+        <div className="flex items-center gap-1 flex-shrink-0">
+          <button
+            type="button"
+            onClick={onEdit}
+            className="flex items-center gap-1 text-xs font-semibold text-text-secondary hover:text-text-primary hover:bg-gray-lightest rounded-lg px-2 py-1 transition-colors"
+          >
+            <Edit3 size={11} /> Edit
           </button>
-          <button type="button" onClick={onEdit} className="w-7 h-7 rounded-lg hover:bg-gray-lightest flex items-center justify-center text-text-secondary">
-            <MoreHorizontal size={14} />
+          <button
+            type="button"
+            onClick={onView}
+            className="flex items-center gap-1 text-xs font-semibold text-cypress hover:bg-cypress/8 rounded-lg px-2 py-1 transition-colors"
+          >
+            View <ChevronRight size={12} />
           </button>
         </div>
       </div>
@@ -648,9 +662,7 @@ function DuesPanel({
           {/* ── Processing Fees ── */}
           <div className="px-5 py-5 space-y-4">
             <SectionDivider label="Processing fees" />
-            <p className="text-xs text-text-secondary leading-relaxed">
-              Bonfire allows payment with a credit card (3.4% + $0.50/transaction) or ACH bank transfer ($2/transaction). Choose how to handle fees.
-            </p>
+            <p className="text-xs text-text-secondary leading-relaxed">{BONFIRE_IN_APP_PAYMENT_FEES_COPY}</p>
             <div className="space-y-4">
               <div
                 onClick={() => setFeeHandling("absorb")}
@@ -662,7 +674,10 @@ function DuesPanel({
                 <div>
                   <p className="text-sm font-semibold text-text-primary">Absorb in dues payment</p>
                   <p className="text-xs text-text-secondary mt-0.5 leading-relaxed">
-                    Household pays only the set amount. Community receives {fmt(amtNum - 2)} for bank transfers and {fmt(amtNum * 0.966 - 0.5)} for credit card.
+                    Household pays only the set amount. The association nets the payment minus processor fees
+                    {amtNum > 0
+                      ? ` — about ${fmt(amtNum - bonfireAchProcessingFeeUsd(amtNum))} after a typical ACH payment, or ${fmt(amtNum - bonfireCardProcessingFeeUsd(amtNum))} after a card payment, when the household pays ${fmt(amtNum)}.`
+                      : " (examples appear after you enter an amount)."}
                   </p>
                 </div>
               </div>
@@ -676,7 +691,8 @@ function DuesPanel({
                 <div>
                   <p className="text-sm font-semibold text-text-primary">Add on top of dues payment</p>
                   <p className="text-xs text-text-secondary mt-0.5 leading-relaxed">
-                    Household pays the set amount plus processing fees. Community always receives {fmt(amtNum)}.
+                    Household pays the set amount plus Stripe fees at checkout (card or ACH). The community receives the
+                    full billed amount{amtNum > 0 ? ` (${fmt(amtNum)} before any late fees).` : " once you enter an amount."}
                   </p>
                 </div>
               </div>
@@ -815,7 +831,7 @@ function PaymentDetailsPanel({ item, onClose }: { item: DuesItem; onClose: () =>
 
         {/* Tabs + Search */}
         <div className="px-5 pt-4 pb-0 flex-shrink-0 space-y-3">
-          <div className="flex items-center gap-1 border-b border-border-primary">
+          <div className="flex items-center gap-1 border-b border-border-primary w-fit">
             {([
               { key: "unpaid", label: `Unpaid (${unpaid})` },
               { key: "late",   label: `Late (${late})` },
@@ -942,7 +958,10 @@ export default function DuesPage() {
           </div>
           <div className="flex-1">
             <p className="text-sm font-bold text-amber-900">Connect a bank account to start collecting payments</p>
-            <p className="text-xs text-amber-700 mt-0.5">Bonfire uses Stripe for secure payment processing. Link your community&apos;s bank account to receive dues payments.</p>
+            <p className="text-xs text-amber-700 mt-0.5">
+              Bonfire uses Stripe for secure payment processing. Link your community&apos;s bank account to receive dues
+              payments. {BONFIRE_IN_APP_PAYMENT_FEES_COPY_SHORT}
+            </p>
           </div>
           <button type="button" className="flex items-center gap-1.5 text-sm font-bold text-amber-700 hover:text-amber-900 flex-shrink-0">
             Connect via Stripe <ArrowRight size={13} />
