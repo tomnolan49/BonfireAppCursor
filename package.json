@@ -1,0 +1,7 @@
+{
+  "name": "bonfire",
+  "private": true,
+  "scripts": {
+    "build": "bash scripts/build-site.sh"
+  }
+}

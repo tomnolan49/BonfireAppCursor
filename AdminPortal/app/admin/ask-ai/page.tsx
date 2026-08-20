@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -128,6 +128,14 @@ function nowStamp() {
 }
 
 export default function AskAIAdminPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-bg-base" />}>
+      <AskAIAdminPageContent />
+    </Suspense>
+  );
+}
+
+function AskAIAdminPageContent() {
   const searchParams = useSearchParams();
   const queryParam = searchParams?.get("q") ?? undefined;
 
